@@ -1,0 +1,49 @@
+{
+  "brand_id": "cymbal-mobile",
+  "display_name": "Cymbal Mobile",
+  "displayName": "Cymbal Mobile",
+  "short_name": "Cymbal Mobile",
+  "shortName": "Cymbal Mobile",
+  "vertical": "telecommunications",
+  "default_language": "en-US",
+  "disclaimer": "Cymbal Mobile Wireless & Subscriber Care",
+  "customer_persona": {
+    "customer_name": "Alex Morgan",
+    "account_id": "MOB-44910",
+    "tier": "Unlimited Plus 3-line family plan"
+  },
+  "voice_config": {
+    "language_code": "en-US",
+    "voice_name": "en-US-Journey-D",
+    "sample_rate_hertz": 16000
+  },
+  "companion_agent_config": {
+    "name": "projects/cymbal-demo/locations/global/companionAgents/cymbal-mobile-companion",
+    "displayName": "Cymbal Mobile Companion Agent",
+    "skillTriggeringEvent": "END_OF_UTTERANCE",
+    "skillConfigs": [
+      {
+        "skillTriggeringEvent": "END_OF_UTTERANCE",
+        "guidanceSkillConfig": {
+          "overarchingGuidance": "Assist Cymbal Mobile wireless care specialists on live calls and chats. Quote exact billing, roaming, eSIM, and plan facts from tool outputs, obtain customer agreement before changing rate plans or billing credits, and read FCC and carrier terms verbatim."
+        }
+      }
+    ]
+  },
+  "publish_workflow_payload": {
+    "markLive": true
+  },
+  "tools": [
+    "lookup_subscriber",
+    "check_network_outage",
+    "apply_bill_credit",
+    "provision_international_pass",
+    "troubleshoot_esim",
+    "upgrade_plan"
+  ],
+  "workflows": [
+    "cymbal-mobile-billing-dispute",
+    "cymbal-mobile-roaming-pass",
+    "cymbal-mobile-esim-activation"
+  ]
+}

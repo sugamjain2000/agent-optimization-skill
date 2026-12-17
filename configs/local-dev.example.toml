@@ -1,0 +1,70 @@
+# Complete loopback starting point for `make dev` against live Agent Assist.
+# Copy this file outside Git, fill in the provider triple there, and run
+# `make dev` with CONSOLE_CONFIG pointed at the copy. Every surface flag and
+# runtime is flipped on so all audio controls, the paired seat, UIM and the
+# cue watermark are reachable from one browser session.
+# Requires: gcloud auth application-default login, and
+# CONSOLE_SESSION_SIGNING_KEY for the paired/UIM session cookies.
+
+[provider]
+project = ""
+location = "us"
+conversation_profile_id = ""
+
+[features]
+text = true
+voice = true
+
+# "chooser" exposes every caller-audio path (browser mic / paired browser /
+# phone) so the operator control can be exercised; "paired" seating keeps the
+# second-browser join open. composers = "both" mounts the two text composers —
+# switch to "none" for the audio-only surface where the Speak as Caller /
+# Speak as Agent press-to-talk legs are the only turn input.
+[surface]
+composers = "both"
+transport = "chooser"
+seating = "paired"
+
+[server]
+allowed_origin = "http://127.0.0.1:5173"
+
+[paired]
+enabled = true
+tenant_slug = "demo-tenant"
+room_slug = "demo-room"
+runtime_revision = 1
+room_generation = 1
+cookie_mode = "loopback"
+
+# Admits every presenter request without a deployment check; loopback only,
+# refused on any non-loopback allowed_origin.
+[presenter]
+enabled = true
+local_admission = true
+
+[storage]
+mode = "memory"
+namespace = "demo-console"
+firestore_project = ""
+firestore_database = "(default)"
+
+[uim]
+enabled = true
+
+# Phone leg stays off — it needs CONSOLE_TWILIO_* credentials. Flip on and
+# pick "Phone" in the transport chooser when a real number is armed.
+[telephony]
+enabled = false
+
+[replay]
+enabled = true
+library = "replay-library.json"
+
+# Authored cue fixtures live at <build>/live-companion/cue-bundles/. The
+# default scaffold ships only a template, so point CONSOLE_BUILD_DIR at
+# demo-build/demo-example/03-build (which carries a populated bundle) before
+# enabling library here — or leave unset to use the package's bundled
+# examples. The footer watermark toggles the service at runtime either way.
+[cues]
+# library = "cue-bundles"
+# default_bundle = "claims-substantiation"

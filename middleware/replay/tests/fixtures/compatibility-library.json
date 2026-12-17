@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "defaultReplayId": "72eb45d8-ec62-448f-8822-c44d380b9b34",
+  "packs": [
+    "google-compatibility",
+    "cymbal-compatibility"
+  ]
+}

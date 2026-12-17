@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "packageId": "cymbal-benefits-appointment",
+  "displayName": "Benefits consultation change",
+  "description": "A complete fictional member conversation showing workflow, knowledge, tools, reactive assistance and summary.",
+  "initialPosition": -1,
+  "disclaimer": "Scripted fictional demo. All member data, policy and tool results are authored examples; no appointment system is called.",
+  "replayId": "30380264-3005-4c2e-8d6d-082e4c145bd7",
+  "source": {
+    "kind": "authored",
+    "frames": "frames.json",
+    "checklist": "checklist.json"
+  },
+  "presentation": "playback.json",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Name",
+        "value": "Riley Okafor"
+      },
+      {
+        "label": "ID",
+        "value": "DEMO-001"
+      },
+      {
+        "label": "Current consultation",
+        "value": "Thursday 10:00 \u00b7 video"
+      },
+      {
+        "label": "Reason for contact",
+        "value": "Change consultation and clarify preparation"
+      }
+    ],
+    "activity": []
+  }
+}

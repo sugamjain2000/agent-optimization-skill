@@ -1,0 +1,170 @@
+{
+  "tools_on": [
+    {
+      "query": "What is the policy on documentation for a suspended card?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/2021f7c5e8d63dfb",
+      "submit_seconds": 7.12,
+      "published_after_seconds": 7.17,
+      "observed_after_seconds": 10.61,
+      "reactiveResponse": {
+        "response": "I cannot find the policy on documentation for a suspended card.",
+        "toolCalls": [
+          {
+            "toolCallInfo": {
+              "toolCall": {
+                "inputParameters": {
+                  "query": "What is the policy on documentation for a suspended card?",
+                  "rewrittenQueries": [
+                    "Documentation requirements for suspended card policy"
+                  ]
+                },
+                "createTime": "2026-09-04T19:58:32.751323282Z",
+                "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/bc3c878056543767",
+                "toolDisplayName": "optum_financial_policy_search",
+                "toolDisplayDetails": "Search only the private Optum Financial pilot corpus for synthetic or placeholder policy context. Never send member, tenant, call, instance, or fixture identifiers. Preserve knowledge_ref, source_identifier, and approval_status in the answer. Every reviewed record is still synthetic and not customer-approved. When approval_status is placeholder, identify the named source but provide no policy wording. If the corpus does not establish an answer, say so; never fill the gap from memory. This tool is read-only and cannot determine fraud, eligibility, adjudication, card restoration, or perform a production read or write.",
+                "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+              },
+              "toolCallResult": {
+                "content": "{}",
+                "createTime": "2026-09-04T19:58:34.926167028Z",
+                "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/bc3c878056543767",
+                "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+              }
+            }
+          }
+        ]
+      },
+      "guidances": null,
+      "other_traffic": [
+        {
+          "generateSuggestionsResponse": {
+            "generatorSuggestionAnswers": [
+              {
+                "generatorSuggestion": {
+                  "toolCallInfo": [
+                    {
+                      "toolCall": {
+                        "inputParameters": {
+                          "rewrittenQueries": [
+                            "Documentation requirements for suspended card policy"
+                          ],
+                          "query": "What is the policy on documentation for a suspended card?"
+                        },
+                        "createTime": "2026-09-04T19:58:32.948878151Z",
+                        "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/bc3c878056543767",
+                        "toolDisplayName": "optum_financial_policy_search",
+                        "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+                      },
+                      "toolCallResult": {
+                        "content": "{}",
+                        "createTime": "2026-09-04T19:58:34.679753562Z",
+                        "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/bc3c8780565431e0",
+                        "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+                      }
+                    }
+                  ]
+                },
+                "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/bc3c8780565431e0"
+              }
+            ]
+          }
+        },
+        {
+          "generateCompanionSuggestionsResponse": {
+            "companionSuggestion": {
+              "reactiveResponse": {
+                "response": "<tool_code>\nprint(search_kb(query=\"reasons card transaction declined\"))\nprint(search_web(query=\"common reasons credit card transaction declined\"))\n</tool_code>"
+              }
+            },
+            "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/1b0c69059f1184c6",
+            "latestMessage": "projects/losoya-demo-1/locations/us/conversations/1035nCZ7ZSPQGWZUJ_b-qlI0g/messages/ad3247f60cf4ed34"
+          }
+        }
+      ]
+    },
+    {
+      "query": "Pull up member M-4471982 and give me their card status.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/508e7538b2f1f8d4",
+      "submit_seconds": 4.23,
+      "published_after_seconds": 4.28,
+      "observed_after_seconds": 5.56,
+      "reactiveResponse": {
+        "response": "I am sorry, I am unable to retrieve the card status for member M-4471982. The system returned an error: \"Check the request and try again.\"",
+        "toolCalls": [
+          {
+            "toolCallInfo": {
+              "toolCall": {
+                "inputParameters": {
+                  "member_id": "M-4471982"
+                },
+                "createTime": "2026-09-04T19:58:45.311252606Z",
+                "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/54bae93f962825d5",
+                "toolDisplayName": "get_member_context",
+                "toolDisplayDetails": "Look up a member's whole bounded record \u2014 member, card, funds, and claim facts in one call \u2014 by the member id the caller states (format AB-12345). Do not supply session_id; it is filled in automatically from the conversation.\n\nCall this whenever you need any account facts for the member: prior\ncontacts, card status or denials, balances or pending deposits, or claims\nand documentation. One call returns everything, so you do not need a\nseparate lookup per topic. Leave card_ref / account_ref / claim_ref empty\nunless you are narrowing to a specific synthetic reference this same tool\nalready returned. Every item is labelled a verified fact, detected trend,\nprediction, recommendation, or unavailable result. An unknown member id\nreturns status not_available \u2014 surface that, never invent facts.",
+                "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+              },
+              "toolCallResult": {
+                "content": "{\"result\":{\"error\":{\"code\":\"INVALID_REQUEST\",\"correlationId\":\"8a1c775067ad543d807b0466fb463d3d\",\"message\":\"Check the request and try again.\"}}}",
+                "createTime": "2026-09-04T19:58:46.391604465Z",
+                "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/54bae93f962825d5",
+                "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+              }
+            }
+          }
+        ]
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Thanks. Now summarise that in one line for the member.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/b29de55130edc774",
+      "submit_seconds": 2.45,
+      "published_after_seconds": 2.51,
+      "observed_after_seconds": 3.79,
+      "reactiveResponse": {
+        "response": "I am sorry, I am unable to retrieve your card status at this moment."
+      },
+      "guidances": null,
+      "other_traffic": []
+    }
+  ],
+  "tools_off": [
+    {
+      "query": "Write one friendly sentence confirming we received a member's documentation.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/92a4e6e37ad3c863",
+      "submit_seconds": 1.69,
+      "published_after_seconds": 1.75,
+      "observed_after_seconds": 3.11,
+      "reactiveResponse": {
+        "response": "We've successfully received your documentation."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Make it shorter.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/6c22d6ca392a4989",
+      "submit_seconds": 1.83,
+      "published_after_seconds": 1.9,
+      "observed_after_seconds": 2.71,
+      "reactiveResponse": {
+        "response": "We received your documentation."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What did I ask you to write?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/cd7f4505558ff73a",
+      "submit_seconds": 4.99,
+      "published_after_seconds": 5.06,
+      "observed_after_seconds": 6.32,
+      "reactiveResponse": {
+        "response": "You asked me to write a friendly sentence confirming receipt of a member's documentation, which I then shortened."
+      },
+      "guidances": null,
+      "other_traffic": []
+    }
+  ]
+}

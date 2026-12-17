@@ -1,0 +1,13 @@
+{
+  "fields": [
+    { "label": "Member", "value": "Riley Okafor" },
+    { "label": "Member ID", "value": "CH-40218" },
+    { "label": "Plan", "value": "Choice Plus HDHP with HSA" },
+    { "label": "Card", "value": "•••• 4471" }
+  ],
+  "activity": [
+    "Rejected receipt — claim C-1042",
+    "Card decline at pharmacy terminal",
+    "Question about pending deposit"
+  ]
+}

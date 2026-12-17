@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-bank-fee-waiver",
+  "displayName": "Overdraft Fee Waiver & Protection Enrollment",
+  "description": "Guided workflow to verify fee waiver eligibility, confirm Overdraft Protection enrollment from High-Yield Savings, refund the $35.00 overdraft fee, and deliver the required Overdraft Protection terms.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer asks to waive, refund, or reverse an overdraft fee or account maintenance fee.",
+    "exampleQueries": [
+      "Can you waive the $35 overdraft fee that the unauthorized charge caused?",
+      "I need this $35 overdraft fee refunded before my rent comes out",
+      "Why was I charged an overdraft fee and can you remove it?"
+    ]
+  },
+  "steps": [
+    {
+      "name": "check_profile_fee_eligibility",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Look up the customer profile and savings balance to verify fee waiver eligibility and Overdraft Protection options.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/lookup_customer_profile",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "collect_overdraft_protection_consent",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Ask the customer if they want to link their High-Yield Savings account ending in 9012 for automatic fee-free Overdraft Protection while refunding the $35.00 fee.",
+      "exitCriteria": "The customer has confirmed whether to link High-Yield Savings 9012 for Overdraft Protection."
+    },
+    {
+      "name": "execute_fee_waiver",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Waive the $35.00 overdraft fee (FEE-3501) and update Overdraft Protection enrollment.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/waive_fee",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_overdraft_protection_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the Overdraft Protection transfer disclosure verbatim to the customer.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "We have refunded the $35.00 overdraft fee to your Platinum Checking account, restoring your available balance to $92.60 under confirmation FEE-661208. By linking your High-Yield Savings account ending in 9012 for Overdraft Protection, future checking shortfalls will transfer automatically in exact dollar amounts with zero transfer fees.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "annotate_fee_ledger_note",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Record confirmation FEE-661208 in the customer's relationship ledger as a Regulation E related fee reversal so it does not count against their annual courtesy waiver limit."
+    },
+    {
+      "name": "complete_fee_waiver_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm that the checking balance is restored to $92.60 and ask if there is anything else you can help with today."
+    }
+  ]
+}

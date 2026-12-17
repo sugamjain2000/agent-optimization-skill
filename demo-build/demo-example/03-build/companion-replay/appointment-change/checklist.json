@@ -1,0 +1,38 @@
+{
+  "workflowId": "benefits-consultation-change",
+  "displayName": "Change a benefits consultation",
+  "steps": [
+    {
+      "stepId": "understand",
+      "title": "Understand request",
+      "description": "Confirm the requested change using the existing context.",
+      "requiredVariables": [
+        "request"
+      ]
+    },
+    {
+      "stepId": "review-policy",
+      "title": "Review preparation",
+      "description": "Use the knowledge source and resolve the agent question before answering.",
+      "requiredVariables": [
+        "preparation"
+      ]
+    },
+    {
+      "stepId": "change-appointment",
+      "title": "Change appointment",
+      "description": "Look up availability, obtain agreement, confirm, and read the outcome.",
+      "requiredVariables": [
+        "agreedTime"
+      ]
+    },
+    {
+      "stepId": "review-summary",
+      "title": "Review summary",
+      "description": "Check for further questions, create the summary, and review the result.",
+      "requiredVariables": [
+        "resolution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+.DS_Store
+.codex/
+.claude/
+.env
+.env.*
+!.env.example
+.source/
+.venv/
+captures/
+node_modules/
+dist/
+dist-replay/
+coverage/
+test-results/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.log
+
+# Live provider config — real project/profile identifiers, never committed
+console.config.local.toml
+
+# Staged Companion pulls can be written beside any selected source YAML.
+.*.staged
+
+# Local publication evidence and locks may contain live guidance.
+.companion-publish/
+
+# Live build bindings stay local; only documented examples are portable.
+demo-build/03-build/live-companion/configure/environments/*
+!demo-build/03-build/live-companion/configure/environments/README.md
+!demo-build/03-build/live-companion/configure/environments/*.example.*
+demo-build/03-build/live-companion/configure/tools-app/environment.json
+demo-build/03-build/live-companion/configure/tools-app/environments/*
+!demo-build/03-build/live-companion/configure/tools-app/environments/*.example.*
+
+# The example follows the same environment boundary.
+demo-build/demo-example/03-build/live-companion/configure/environments/*
+!demo-build/demo-example/03-build/live-companion/configure/environments/README.md
+!demo-build/demo-example/03-build/live-companion/configure/environments/*.example.*
+demo-build/demo-example/03-build/live-companion/configure/tools-app/environment.json
+demo-build/demo-example/03-build/live-companion/configure/tools-app/environments/*
+!demo-build/demo-example/03-build/live-companion/configure/tools-app/environments/*.example.*
+
+# Deployment settings for each build; commit examples only.
+demo-build/**/05-deploy/environments/*.json
+!demo-build/**/05-deploy/environments/*.example.json
+
+# Local redacted live review reports.
+demo-build/04-review/results/
+
+# Browser verification output — reports are local evidence, never committed.
+verify/results/

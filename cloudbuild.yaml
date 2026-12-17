@@ -1,0 +1,36 @@
+substitutions:
+  _SERVICE: agent-assist-demo-console-1
+  _REGION: us-central1
+  _REPOSITORY: demo-apps
+  _COMMIT: local
+  _BUILD_DIR: demo-build/03-build
+  _ORIGIN: http://127.0.0.1:8080
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - BUILD_DIR=${_BUILD_DIR}
+      - --build-arg
+      - CANONICAL_ORIGIN=${_ORIGIN}
+      - --tag
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:${_COMMIT}
+      - .
+  - id: smoke
+    name: gcr.io/cloud-builders/docker
+    entrypoint: sh
+    args:
+      - -eu
+      - -c
+      - |
+        image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:${_COMMIT}'
+        docker run --detach --name console-smoke "$$image"
+        trap 'docker logs console-smoke; docker rm -f console-smoke' EXIT
+        docker cp repo-tooling/deployment/smoke.py console-smoke:/tmp/smoke.py
+        docker exec console-smoke python /tmp/smoke.py
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:${_COMMIT}
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

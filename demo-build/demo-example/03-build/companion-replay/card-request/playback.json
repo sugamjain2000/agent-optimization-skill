@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "eventDelayMs": 400,
+  "draftMs": 900,
+  "sendMs": 250,
+  "beats": [
+    {
+      "beat": 2,
+      "actions": [
+        {
+          "atMs": 1600,
+          "kind": "expand",
+          "target": "guidance"
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "actions": [
+        {
+          "atMs": 0,
+          "kind": "approve"
+        },
+        {
+          "atMs": 1800,
+          "kind": "expand",
+          "target": "tool"
+        }
+      ]
+    },
+    {
+      "beat": 6,
+      "actions": [
+        {
+          "atMs": 1000,
+          "kind": "tab",
+          "target": "summary"
+        }
+      ]
+    },
+    {
+      "beat": 7,
+      "actions": [
+        {
+          "atMs": 2400,
+          "kind": "scroll",
+          "target": "transcript",
+          "position": "bottom"
+        }
+      ]
+    }
+  ]
+}

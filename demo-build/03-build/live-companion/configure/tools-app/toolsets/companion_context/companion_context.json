@@ -1,0 +1,12 @@
+{
+  "name": "companion_context",
+  "displayName": "Companion context",
+  "openApiToolset": {
+    "openApiSchema": "toolsets/companion_context/open_api_toolset/open_api_schema.yaml",
+    "apiAuthentication": {
+      "serviceAgentIdTokenAuthConfig": {}
+    }
+  },
+  "executionType": "SYNCHRONOUS",
+  "description": "Check that the session maps to an active gateway call; returns mapping status and identifier format."
+}

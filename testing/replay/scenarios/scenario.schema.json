@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "testing/replay/scenario.schema.json",
+  "title": "Two-seat Agent Assist scenario script",
+  "description": "One scripted two-seat scenario driven against the console runtime. Combines a persona brief, the directory member_id stated in dialogue, and the turn script + surfacing expectations (cards, tools, kb_docs, and Guided Workflows).",
+  "type": "object",
+  "required": ["scenario_id", "persona", "member_id", "turns"],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable slug naming the results artifacts."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable scenario title."
+    },
+    "catalog_id": {
+      "type": "string",
+      "description": "Optional catalog scenario identifier."
+    },
+    "story": {
+      "type": "string",
+      "description": "Informative story and acceptance criteria exercised."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["data_backed", "knowledge_only", "behavioral_variant"],
+      "description": "Scenario category."
+    },
+    "persona": {
+      "type": "object",
+      "description": "Caller persona brief.",
+      "required": ["name", "opening", "goal"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "opening": {"type": "string", "minLength": 1},
+        "goal": {"type": "string", "minLength": 1},
+        "details_if_asked": {"type": "array", "items": {"type": "string"}},
+        "do_not_volunteer": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "member_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}-[0-9]{5,6}$",
+      "description": "Fictional directory ID stated by the caller in turns[0] (e.g. CY-40218 or CYM-100001)."
+    },
+    "instance": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional seating slot label."
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Scripted caller/agent turns: chat turns carry text; reactive queries carry inquiry.",
+      "items": {
+        "type": "object",
+        "required": ["speaker"],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {"type": "string", "enum": ["caller", "agent"]},
+          "text": {"type": "string", "minLength": 1},
+          "inquiry": {"type": "string", "minLength": 1},
+          "wait_ms": {"type": "integer", "minimum": 0}
+        },
+        "oneOf": [
+          {"required": ["text"]},
+          {"required": ["inquiry"]}
+        ]
+      }
+    },
+    "expect": {
+      "type": "object",
+      "description": "Surfacing expectations across guidance cards, tools, KB citations, and Guided Workflows.",
+      "additionalProperties": false,
+      "properties": {
+        "cards": {"type": "array", "items": {"type": "string"}},
+        "tools": {"type": "array", "items": {"type": "string"}},
+        "kb_docs": {"type": "array", "items": {"type": "string"}},
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["workflow_id"],
+            "additionalProperties": false,
+            "properties": {
+              "workflow_id": {"type": "string", "minLength": 1},
+              "state": {
+                "type": "string",
+                "enum": ["RUNNING", "COMPLETED", "FAILED", "PAUSED", "MANUALLY_EXITED"]
+              },
+              "step_ids": {"type": "array", "items": {"type": "string"}},
+              "step_variables": {
+                "type": "object",
+                "additionalProperties": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

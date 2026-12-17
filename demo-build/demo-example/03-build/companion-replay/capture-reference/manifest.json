@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "packageId": "companion-replay",
+  "displayName": "Companion Replay reference",
+  "description": "A customer-neutral authored example of the six admitted recording shapes.",
+  "initialPosition": 0,
+  "disclaimer": "Scripted rehearsal with fictional content. Tool outcomes are display previews; no account lookup, order, or provider handoff occurs.",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Customer",
+        "value": "Alex Example (fictional)"
+      },
+      {
+        "label": "Scenario",
+        "value": "Replacement card preview"
+      }
+    ],
+    "activity": [
+      "Scripted conversation",
+      "No connected customer account"
+    ]
+  },
+  "welcome": {
+    "title": "Review a replacement card request",
+    "description": "Advance the story to inspect guidance, the initial checklist, a confirmation preview, and a wrap-up summary."
+  },
+  "source": {
+    "kind": "authored",
+    "frames": "frames.json",
+    "checklist": "checklist.json"
+  }
+}

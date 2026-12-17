@@ -1,0 +1,10 @@
+{
+  "name": "companion-demo-tools",
+  "displayName": "Companion Demo Tools",
+  "description": "Neutral starter: check the active conversation mapping through the existing gateway. Add business tools from the demo requirements.",
+  "rootAgent": "companion_tools_agent",
+  "dataStoreSettings": {},
+  "timeZoneSettings": {
+    "timeZone": "America/Chicago"
+  }
+}

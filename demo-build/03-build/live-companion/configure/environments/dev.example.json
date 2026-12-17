@@ -1,0 +1,4 @@
+{
+  "app": "projects/PROJECT_ID/locations/LOCATION/apps/companion-demo-tools",
+  "server_url": "https://REPLACE_WITH_TOOL_ENDPOINT.example.com"
+}

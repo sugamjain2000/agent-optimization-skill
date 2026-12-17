@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-direct-late-delivery-refund",
+  "displayName": "Late Delivery Shipping Refund & Cymbal+ Loyalty Credit",
+  "description": "Guided workflow to verify carrier transit delay logs, confirm member compensation, refund the express shipping fee, apply a $20.00 Cymbal+ loyalty credit, and read the On-Time Delivery Guarantee.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer complains that their Cymbal Direct order arrived late or missed its promised delivery window and asks for a shipping refund or compensation.",
+    "exampleQueries": [
+      "My Next-Day Express package arrived 28 hours late and I paid $19.99 for shipping",
+      "Can you refund my express shipping fee and add a Cymbal+ late delivery credit?",
+      "Order #ORD-90214 missed its promised noon delivery window"
+    ]
+  },
+  "steps": [
+    {
+      "name": "verify_carrier_delay_telemetry",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Check carrier tracking telemetry on 1Z999AA10123456784 to verify the 28-hour transit delay and $19.99 shipping fee.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/check_carrier_tracking",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "confirm_loyalty_compensation",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm with the member that you will refund the $19.99 shipping fee to Visa ····8812 and add a $20.00 Cymbal+ wallet credit plus 500 bonus points.",
+      "exitCriteria": "The customer has accepted the $19.99 shipping refund and $20.00 Cymbal+ loyalty credit."
+    },
+    {
+      "name": "grant_cymbal_plus_loyalty_credit",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Apply the $20.00 Cymbal+ promotional wallet credit and 500 bonus points to account DIR-77204.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/apply_loyalty_credit",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_on_time_guarantee_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the Cymbal+ On-Time Delivery Guarantee terms verbatim to the member.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "Under the Cymbal+ On-Time Delivery Guarantee, we have applied a $20.00 promotional credit (reference LYL-448210) and 500 bonus points directly to your Cymbal+ wallet, bringing your available wallet balance to $35.00 with zero expiration while your membership remains active.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "flag_express_sla_breach",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Mark shipment 1Z999AA10123456784 as a verified Express SLA Breach in Carrier Scorecard Manager."
+    },
+    {
+      "name": "complete_late_delivery_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm loyalty credit reference LYL-448210 and ask if the member needs help returning any other item from order ORD-90214."
+    }
+  ]
+}

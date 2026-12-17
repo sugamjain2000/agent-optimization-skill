@@ -1,0 +1,42 @@
+name: CI
+
+# Pull requests only: main changes by merging one, and the merge carries what
+# the pull request proved. `make ci` installs, checks and builds only the lanes
+# the diff against the base branch touches (repo-tooling/checks/lanes.sh).
+on:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Lane selection diffs against the base branch; Replay provenance
+          # checks compare snapshots with pinned historical commits.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            middleware/client/package-lock.json
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: middleware/gateway/uv.lock
+      - name: Verify touched lanes
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          PYTEST_ADDOPTS: "-v -o faulthandler_timeout=60"
+        run: make ci

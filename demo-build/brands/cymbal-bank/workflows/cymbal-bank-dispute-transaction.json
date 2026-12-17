@@ -1,0 +1,71 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-bank-dispute-transaction",
+  "displayName": "Dispute Unauthorized Transaction (Reg E)",
+  "description": "Guided Regulation E workflow to verify an unrecognized transaction, look up ledger risk signals, file a formal dispute, post provisional credit, and read the mandatory federal Regulation E disclosure.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer reports an unauthorized, unrecognized, or fraudulent charge on their Cymbal Bank statement or debit card.",
+    "exampleQueries": [
+      "I don't recognize this $128.40 charge at QuickMart on my statement",
+      "Someone used my Visa Signature card in Tulsa and I need to dispute it",
+      "I got a fraud alert for a transaction I didn't make"
+    ]
+  },
+  "steps": [
+    {
+      "name": "verify_disputed_charge",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the merchant name, dollar amount, transaction date, and whether the customer still has their physical card ending in 4471.",
+      "exitCriteria": "The customer has confirmed the $128.40 QuickMart #182 charge is unauthorized and confirmed whether card 4471 is in their possession."
+    },
+    {
+      "name": "lookup_flagged_transactions",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Inspect the customer profile and recent card ledger transactions to verify fraud risk signals.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/lookup_transactions",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "submit_reg_e_dispute",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "File the Regulation E unauthorized transaction dispute and block the compromised card.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/file_transaction_dispute",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "post_provisional_credit",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Issue an immediate provisional credit for the disputed $128.40 amount to restore the checking balance.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/issue_provisional_credit",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_reg_e_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the federal Regulation E provisional credit disclosure verbatim to the customer.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "Your claim DSP-40592 is filed under federal Regulation E. We have posted an immediate $128.40 provisional credit to your Platinum Checking account while we complete our investigation within 45 calendar days, and we will notify you in writing of the final determination.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "log_case_acknowledgment",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Queue the written Regulation E dispute acknowledgment letter in Case Manager and verify the customer's mailing address on file."
+    },
+    {
+      "name": "complete_dispute_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm the updated $57.60 balance with the customer and ask if they would like to replace their blocked card or review the $35.00 overdraft fee."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "packageId": "replay-delivery-question",
+  "displayName": "Delivery questions",
+  "description": "Scripted customer conversation with local cockpit actions.",
+  "initialPosition": -1,
+  "disclaimer": "Scripted reference with fictional content and example citations. No customer account, provider session, or business write is connected.",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Customer",
+        "value": "Jordan Example (fictional)"
+      },
+      {
+        "label": "Scenario",
+        "value": "Replacement information rehearsal"
+      }
+    ],
+    "activity": [
+      "Fictional reference story",
+      "No account lookup or order submission"
+    ]
+  },
+  "welcome": {
+    "title": "Delivery questions",
+    "description": "Use Play to watch, or Next to present one beat at a time."
+  },
+  "source": {
+    "kind": "authored",
+    "frames": "frames.json",
+    "checklist": "checklist.json"
+  },
+  "replayId": "cff3b3dd-3418-47ba-91c0-b6ea0e01a548",
+  "presentation": "playback.json"
+}

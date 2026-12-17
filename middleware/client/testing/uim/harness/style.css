@@ -1,0 +1,6 @@
+/* Test-host geometry, not a production cockpit theme. Google owns widget styling. */
+body { font: 14px system-ui; margin: 16px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; }
+#widget { height: 780px; min-width: 0; }
+#transcript li { margin-bottom: 12px; }
+textarea { box-sizing: border-box; width: 100%; min-height: 90px; }

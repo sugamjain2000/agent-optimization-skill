@@ -1,0 +1,6 @@
+{
+  "_comment": "REQ-H1/H3: copy to environments/dev.json (gitignored) and fill in your project, tunnel hostname, and subscription pair. push.py renders environment.json from the chosen file and refuses an --app that does not match it. Real ids never go in git — this repo's check-repository guard enforces it.",
+  "app": "projects/<project>/locations/<location>/apps/cymbal-health-companion-tools",
+  "server_url": "https://gecx-<service>.<domain>",
+  "pull_subscriptions": "suggestion:projects/<project>/subscriptions/portal-dev-suggestions,conversation:projects/<project>/subscriptions/portal-dev-lifecycle"
+}

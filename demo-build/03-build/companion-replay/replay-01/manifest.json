@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "packageId": "customer-demo",
+  "displayName": "[Replay story name]",
+  "description": "Replace the starter with the approved demo story.",
+  "initialPosition": -1,
+  "disclaimer": "Demo build",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Customer",
+        "value": "[Customer persona]"
+      }
+    ],
+    "activity": []
+  },
+  "welcome": {
+    "title": "[Scenario title]",
+    "description": "[Describe the customer situation]"
+  },
+  "source": {
+    "kind": "authored",
+    "frames": "frames.json"
+  },
+  "replayId": "a3a6b0f8-f01b-4359-a121-5d6ddc36a454",
+  "presentation": "playback.json"
+}

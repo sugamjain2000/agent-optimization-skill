@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "appointment-policy": {
+      "title": "Cymbal Health benefits consultation policy — fictional",
+      "snippet": "Benefits consultations may be moved to an available time after member agreement. A video consultation needs no uploaded documents; members may bring benefit questions. Changing this consultation does not change other appointments."
+    }
+  },
+  "beats": [
+    {
+      "title": "Member asks to move a benefits consultation",
+      "highlight": "guidance",
+      "caller": "I need to move my benefits consultation. I cannot make Thursday morning.",
+      "guidance": {
+        "title": "Understand the request",
+        "action": "Use the existing member context and ask which day works.",
+        "cites": "appointment-policy",
+        "reply": "I can help with the benefits consultation. Would Friday work for you?"
+      },
+      "checklist": {
+        "step": "understand",
+        "state": "active",
+        "collect": {
+          "request": "Move the benefits consultation"
+        }
+      },
+      "smartReplies": []
+    },
+    {
+      "title": "Agent asks about the preferred day",
+      "highlight": "transcript",
+      "agent": "I can help with the benefits consultation. Would Friday work for you?"
+    },
+    {
+      "title": "Member asks how the change works",
+      "highlight": "guidance",
+      "caller": "Friday would be better. Will moving it affect my other appointments?",
+      "guidance": {
+        "title": "Explain the scope of the change",
+        "action": "The policy applies only to this consultation. Confirm that other appointments stay as they are.",
+        "cites": "appointment-policy"
+      }
+    },
+    {
+      "title": "Agent explains the scope",
+      "highlight": "transcript",
+      "agent": "This change would apply only to your benefits consultation. Your other appointments would stay as they are."
+    },
+    {
+      "title": "Member asks about preparation",
+      "highlight": "guidance",
+      "caller": "Do I need to upload any documents before the video call?",
+      "guidance": {
+        "title": "Check preparation guidance",
+        "action": "Review the consultation policy and clarify the document requirement before answering.",
+        "cites": "appointment-policy"
+      },
+      "checklist": {
+        "step": "understand",
+        "state": "done"
+      }
+    },
+    {
+      "title": "Agent asks Companion before answering",
+      "highlight": "reactive",
+      "ask": "Does the benefits consultation require uploaded documents, and what should the member prepare?",
+      "answer": "The consultation policy requires no uploaded documents for a video call. The member can bring a list of benefit questions. Moving this consultation does not change other appointments.",
+      "cites": "appointment-policy"
+    },
+    {
+      "title": "Agent answers using the reviewed source",
+      "highlight": "transcript",
+      "agent": "You do not need to upload documents. Bring any benefit questions you want to discuss."
+    },
+    {
+      "title": "Member requests a Friday morning slot",
+      "highlight": "guidance",
+      "caller": "Great. Can you check Friday morning?",
+      "guidance": {
+        "title": "Offer the returned appointment time",
+        "action": "The lookup returned Friday at 9:30 a.m. Offer that time and wait for agreement.",
+        "cites": "appointment-policy",
+        "reply": "Friday at 9:30 a.m. is available. Would you like me to move the consultation to that time?"
+      },
+      "checklist": {
+        "step": "review-policy",
+        "state": "done",
+        "collect": {
+          "preparation": "No uploaded documents; bring benefit questions"
+        }
+      },
+      "tool": {
+        "ref": "availability",
+        "pattern": "authored-tool",
+        "name": "lookup_consultation_availability",
+        "label": "Check consultation availability",
+        "state": "completed",
+        "inputs": {
+          "Member": "Riley Okafor · fictional DEMO-001",
+          "Requested day": "Friday morning"
+        },
+        "resultPreview": "Friday 09:30 video consultation is available. Current consultation: Thursday 10:00. No appointment has changed."
+      }
+    },
+    {
+      "title": "Agent offers the available time",
+      "highlight": "transcript",
+      "agent": "Friday at 9:30 a.m. is available. Would you like me to move the consultation to that time?"
+    },
+    {
+      "title": "Member agrees and agent reviews the change",
+      "highlight": "gate",
+      "caller": "Yes, please move it to Friday at 9:30.",
+      "guidance": {
+        "title": "Confirm the agreed change",
+        "action": "Confirm Friday at 9:30 a.m. for this consultation only.",
+        "cites": "appointment-policy"
+      },
+      "checklist": {
+        "step": "change-appointment",
+        "state": "active",
+        "collect": {
+          "agreedTime": "Friday 09:30"
+        }
+      },
+      "tool": {
+        "ref": "reschedule",
+        "pattern": "authored-confirmed-tool",
+        "name": "reschedule_consultation",
+        "label": "Move benefits consultation",
+        "state": "needs-confirmation",
+        "description": "Move the consultation after the member agrees to the returned time.",
+        "risk": "medium",
+        "inputs": {
+          "Member": "Riley Okafor · fictional DEMO-001",
+          "Current time": "Thursday 10:00",
+          "New time": "Friday 09:30",
+          "Agreement": "Member agreed to Friday 09:30"
+        }
+      }
+    },
+    {
+      "title": "Agent confirms the returned outcome",
+      "highlight": "tools",
+      "tool": {
+        "ref": "reschedule",
+        "pattern": "authored-confirmed-tool",
+        "name": "reschedule_consultation",
+        "label": "Move benefits consultation",
+        "state": "completed",
+        "resultPreview": "Authored result: benefits consultation moved to Friday 09:30. Other appointments unchanged. No live appointment system was called."
+      },
+      "agent": "Your benefits consultation is now Friday at 9:30 a.m. Your other appointments are unchanged.",
+      "checklist": {
+        "step": "change-appointment",
+        "state": "done",
+        "collect": {
+          "agreedTime": "Friday 09:30"
+        }
+      }
+    },
+    {
+      "title": "Agent checks for remaining questions",
+      "highlight": "transcript",
+      "agent": "Is there anything else I can help you with today?"
+    },
+    {
+      "title": "Member closes while the agent creates the summary",
+      "highlight": "summary",
+      "caller": "No, that is everything. Thank you.",
+      "checklist": {
+        "step": "review-summary",
+        "state": "done",
+        "collect": {
+          "resolution": "Consultation Friday 09:30; other appointments unchanged"
+        }
+      },
+      "guidance": {
+        "title": "Review the conversation summary",
+        "action": "Check that the summary matches the agreed time and returned result."
+      },
+      "summary": {
+        "sections": {
+          "situation": "Riley asked to move a benefits consultation from Thursday and asked about preparation.",
+          "action": "The agent reviewed the consultation policy with Companion, checked availability, and confirmed the change after Riley agreed.",
+          "resolution": "The authored result shows the consultation moved to Friday 09:30 with other appointments unchanged. No documents are required for the video consultation. Riley had no further questions."
+        }
+      },
+      "smartReplies": []
+    }
+  ]
+}

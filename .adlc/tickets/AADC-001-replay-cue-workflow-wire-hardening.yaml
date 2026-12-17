@@ -1,0 +1,31 @@
+id: AADC-001
+title: Harden Replay, Live Cue, and Guided Workflow wire delivery with demo build linter
+status: active
+kind: fix
+priority: high
+area: agent-desktop
+surfaces: [backend, replay, repo-tooling]
+spec: companion-workflows-and-uim-delivery
+roadmap: ""
+blocked_by: []
+code:
+  - middleware/gateway/src/companion_gateway/cues/
+  - middleware/replay/src/companion_replay/uim_runtime/
+  - repo-tooling/checks/lint_demo_build.py
+  - middleware/gateway/tests/test_replay_cue_hardening.py
+  - middleware/replay/tests/test_workflow_stepper_and_wire.py
+summary: >-
+  Emit protobuf-clean CompanionAgentWorkflow wire payloads across CueService and
+  companion_replay, preserve effective_cue_replies and verbatim booleans, split
+  completed workflow closing cards, support interactive workflow step reduction
+  and local-tool HITL confirmation, and add lint_demo_build.py while keeping
+  recording-shapes byte-identical.
+acceptance: >-
+  Replay and Live Cue workflows render active and completed UIM workflow cards
+  with intact reply chips, interactive step transitions, cross-cue stepVariables
+  persistence, byte-identical recording-shapes fixtures, and clean lint_demo_build
+  validation across demo-build and builtin cue bundles.
+notes: >-
+  Preserves AA_REPO YAML regex state-machine cue triggers (when.any_of, speaker,
+  fire_once, after_rule_id, multi-event emit) alongside all five RCA corner-case
+  guards.

@@ -1,0 +1,9 @@
+# Optional durable storage section. Start from leave-behind.example.toml in a
+# deployment-owned file outside Git, replace its [storage] section with this
+# one, and point CONSOLE_CONFIG at the complete file.
+
+[storage]
+mode = "firestore"
+namespace = "demo-console"
+firestore_project = "replace-with-safe-project-id"
+firestore_database = "(default)"

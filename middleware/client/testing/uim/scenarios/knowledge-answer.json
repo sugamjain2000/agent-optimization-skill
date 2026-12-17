@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "knowledge-answer",
+  "title": "Answer a private policy question",
+  "provenance": {
+    "kind": "constructed",
+    "note": "Synthetic compatibility fixture. Not customer policy, provider capture, or live execution proof."
+  },
+  "steps": [
+    {
+      "label": "Question context",
+      "speaker": "Caller",
+      "text": "What information do you need to check delivery?",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "active_text",
+          "modality": "text"
+        }
+      ]
+    },
+    {
+      "label": "Recorded private answer",
+      "events": [
+        {
+          "type": "companion_message",
+          "messageId": "knowledge-answer",
+          "role": "companion",
+          "operationId": "$operationId",
+          "parts": [
+            {
+              "type": "text",
+              "text": "Ask for the **order reference** and the item name.\n\n- Confirm the reference.\n- Check the recorded status."
+            },
+            {
+              "type": "citation",
+              "title": "Delivery reference guide",
+              "uri": "https://example.test/delivery-guide",
+              "snippet": "Use the order reference and item name to locate the record.",
+              "sourceKind": "retrieved_context"
+            }
+          ]
+        },
+        {
+          "type": "operation_update",
+          "operationId": "$operationId",
+          "state": "completed"
+        }
+      ]
+    },
+    {
+      "label": "Close",
+      "speaker": "Agent",
+      "text": "I have the information needed.",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "ended",
+          "modality": "text"
+        }
+      ]
+    }
+  ]
+}

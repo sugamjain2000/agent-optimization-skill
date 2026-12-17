@@ -1,0 +1,78 @@
+{
+  "characters": [
+    {
+      "id": "riley",
+      "name": "Riley Okafor",
+      "description": "A Cymbal Health member with a Choice Plus HDHP and HSA, calling about a card or account issue.",
+      "scenarios": [
+        {
+          "id": "declined-card",
+          "title": "My card was declined",
+          "opening": "My card got declined at the pharmacy and I don't know why.",
+          "details": [
+            "Your member id is CH-40218.",
+            "You tried to use your card for an $84.50 pharmacy purchase on August 30.",
+            "You want to know what to submit to clear it, and if it comes up, whether you need a replacement card."
+          ]
+        },
+        {
+          "id": "card-status-reissue",
+          "title": "Card status and reissue",
+          "opening": "Is my card active? I never got it in the mail.",
+          "details": [
+            "Your member id is CH-40218.",
+            "You're still waiting on a card you were told had already been sent.",
+            "If it isn't active, you want a replacement sent."
+          ]
+        },
+        {
+          "id": "balance-and-deposits",
+          "title": "Balance and deposits",
+          "opening": "What's my available balance, and when does my employer's contribution post?",
+          "details": [
+            "Your member id is CH-40218.",
+            "The app shows a pending amount you don't understand.",
+            "You want to know what's available now versus pending, and when the next contribution lands."
+          ]
+        },
+        {
+          "id": "claim-documentation",
+          "title": "Claim documentation",
+          "opening": "Why was my receipt rejected? I thought I already sent it in.",
+          "details": [
+            "Your member id is CH-40218.",
+            "You already submitted a receipt for the pharmacy purchase.",
+            "You want to know exactly what's missing and how to resubmit it correctly."
+          ]
+        },
+        {
+          "id": "suspension-fraud",
+          "title": "Suspension or fraud",
+          "opening": "Why is my card suspended? Is this about fraud?",
+          "details": [
+            "Your member id is CH-40218.",
+            "The message you got only said your card was on hold.",
+            "You want to know exactly what the record says before you assume the worst."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "casey",
+      "name": "Casey Whitfield",
+      "description": "A Cymbal Health member whose card was suspended for a suspected-fraud review.",
+      "scenarios": [
+        {
+          "id": "suspension-fraud",
+          "title": "Suspension or fraud",
+          "opening": "My card is suspended and I don't understand why. Was there fraud on my account?",
+          "details": [
+            "Your member id is CH-55182.",
+            "Your card stopped working without any warning from you.",
+            "You want to know what the flag is about and who picks it up next."
+          ]
+        }
+      ]
+    }
+  ]
+}

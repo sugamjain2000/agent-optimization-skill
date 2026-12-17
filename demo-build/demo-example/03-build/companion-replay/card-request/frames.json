@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "beats": [
+    {
+      "title": "The caller explains the request",
+      "highlight": "transcript",
+      "caller": "I cannot find my card. Can you explain how a replacement would work?"
+    },
+    {
+      "title": "Review the scripted context",
+      "highlight": "guidance",
+      "guidance": {
+        "title": "Confirm what the caller needs",
+        "action": "Confirm that the caller wants to review a replacement before any submission.",
+        "reply": "I can walk you through the replacement preview first.",
+        "steps": ["Read the request back.", "Explain that this rehearsal will not submit an order."],
+        "when": "The caller asks how a replacement would work."
+      },
+      "tool": {
+        "ref": "context-review",
+        "pattern": "readonly-tool",
+        "name": "review-context",
+        "label": "Scripted context review",
+        "state": "completed",
+        "description": "Recorded-shape context display with fictional content and masked input.",
+        "inputs": { "member_id": "•••" }
+      }
+    },
+    {
+      "title": "Start the review checklist",
+      "highlight": "workflow",
+      "agent": "I can walk you through a preview. This rehearsal does not submit a replacement order.",
+      "checklist": { "step": "confirm-request", "state": "active" }
+    },
+    {
+      "title": "Review the confirmation preview",
+      "highlight": "gate",
+      "caller": "Yes, please show me the preview.",
+      "guidance": {
+        "title": "Review before proceeding",
+        "action": "Review the proposed preview with the caller. Advance the replay to reveal the scripted result.",
+        "reply": "The preview will show the proposed next step. No order will be sent."
+      },
+      "tool": {
+        "ref": "replacement-preview",
+        "pattern": "confirmed-tool",
+        "name": "preview-replacement",
+        "label": "Replacement preview",
+        "state": "needs-confirmation",
+        "description": "Review a fictional replacement preview. This replay does not perform a business write.",
+        "inputs": { "member_id": "•••" }
+      }
+    },
+    {
+      "title": "Inspect the scripted result",
+      "highlight": "tools",
+      "tool": {
+        "ref": "replacement-preview",
+        "pattern": "confirmed-tool",
+        "name": "preview-replacement",
+        "label": "Replacement preview",
+        "state": "completed",
+        "result": { "status": "preview", "card_ref": "fictional-card", "reason": "Replacement preview prepared. No order was submitted." }
+      }
+    },
+    {
+      "title": "Review the conversation summary",
+      "highlight": "summary",
+      "summary": {
+        "sections": {
+          "situation": "The fictional caller asked how a replacement card would work.",
+          "action": "The replay displayed guidance, an initial checklist, and a confirmation preview.",
+          "resolution": "A scripted preview was shown. No replacement order was submitted.",
+          "customer_satisfaction": "Not assessed in this rehearsal.",
+          "entities/member ID": "Masked fictional identifier."
+        }
+      }
+    },
+    {
+      "title": "Explain what happens next",
+      "highlight": "transcript",
+      "agent": "That is the end of the preview. No replacement order has been submitted."
+    }
+  ]
+}

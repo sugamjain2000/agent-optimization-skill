@@ -1,0 +1,26 @@
+id: AADC-004
+title: Add solo-presenter duplex caller-turn TTS injection on PresenterVoiceComposer
+status: active
+kind: slice
+priority: high
+area: stage-and-voice
+surfaces: [frontend, backend]
+spec: duplex-caller-turn-tts
+roadmap: ""
+blocked_by: []
+code:
+  - middleware/gateway/src/companion_gateway/voice/
+  - frontend/src/cockpit/transcript/PresenterVoiceComposer.tsx
+summary: >-
+  Allow solo presenters on two-participant browser voice to play scripted caller
+  turns via POST /api/v1/voice/caller-turn-audio using Vertex AI
+  gemini-3.8-flash-tts (voice Charon, location="global") cascading to
+  gemini-3.8-flash-lite-tts and Cloud Text-to-Speech en-US-Chirp3-HD-Charon.
+acceptance: >-
+  During an active live voice session, triggering a caller turn resamples 24 kHz
+  PCM to 16 kHz LINEAR16 via stdlib array('h'), feeds 3,200-byte chunks plus
+  trailing silence and stream rotation into END_USER BidiStreamingAnalyzeContent,
+  plays caller audio in the browser, and restores the presenter mic to Agent.
+notes: >-
+  Remains hidden during Replay and disabled until the live Dialogflow binding,
+  browser microphone, and voice WebSocket are ready.

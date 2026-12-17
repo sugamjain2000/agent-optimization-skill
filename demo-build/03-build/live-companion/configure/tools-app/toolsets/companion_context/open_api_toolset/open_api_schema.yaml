@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Companion context starter
+  version: 1.0.0
+servers:
+- url: $env_var
+paths:
+  /api/v1/companion-tools/identity-probe:
+    post:
+      operationId: probe_companion_identity
+      summary: Confirm the session maps to an active call.
+      description: Returns conversation mapping status and identifier format. Does
+        not verify a customer or read a business record.
+      parameters:
+      - name: X-CES-Session-Id
+        in: header
+        description: Active conversation resource name, filled by the platform from
+          call metadata when available. Do not invent or guess it; omit it if you
+          do not have it.
+        required: false
+        schema:
+          type: string
+          minLength: 5
+          maxLength: 512
+      responses:
+        '200':
+          description: The session maps to an active call.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - mapped
+                - session_format
+                properties:
+                  mapped:
+                    type: boolean
+                    enum:
+                    - true
+                  session_format:
+                    type: string
+                    enum:
+                    - provider_uuid
+                    - provider_resource
+        default:
+          $ref: '#/components/responses/ToolError'
+components:
+  responses:
+    ToolError:
+      description: The request could not be completed.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - error
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required:
+                - code
+                - correlationId
+                - message
+                properties:
+                  code:
+                    type: string
+                  correlationId:
+                    type: string
+                  message:
+                    type: string

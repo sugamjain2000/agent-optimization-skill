@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "transaction-review": {
+      "title": "Synthetic transaction-review policy",
+      "url": "https://cloud.google.com/contact-center/ccai-platform/docs",
+      "snippet": "Demonstration-only guidance; no live customer policy was queried."
+    }
+  },
+  "beats": [
+    {
+      "title": "Recent charge support",
+      "caller": "I need help with a recent charge",
+      "guidance": {
+        "action": "Confirm the transaction date, amount, and merchant descriptor before deciding whether to begin the dispute flow.",
+        "reply": "I can help review that charge. First, let’s confirm the transaction details together.",
+        "cites": "transaction-review",
+        "steps": [
+          "Confirm the posted date, amount, and merchant name.",
+          "Ask whether another authorized user could have made the purchase."
+        ],
+        "when": "The customer reports a recent charge they may not recognize.",
+        "asks": [
+          {
+            "question": "What is the recommended transaction-review flow?",
+            "answer": "Confirm the transaction details. If the customer still does not recognize it, follow the approved verification and dispute workflow."
+          }
+        ],
+        "title": "Recent charge support"
+      },
+      "sentiment": {
+        "score": -0.25,
+        "label": "negative",
+        "magnitude": 0.25
+      },
+      "highlight": "guidance",
+      "smartReplies": []
+    },
+    {
+      "title": "Specialist handoff",
+      "caller": "I would like to speak with a specialist",
+      "guidance": {
+        "action": "Acknowledge the handoff and confirm that the earlier context is available.",
+        "reply": "You’re connected with a specialist now, and I have the earlier conversation context in front of me.",
+        "when": "The customer asks to speak with a person.",
+        "title": "Specialist handoff"
+      },
+      "sentiment": {
+        "score": 0.0,
+        "label": "neutral",
+        "magnitude": 0.0
+      },
+      "highlight": "guidance",
+      "smartReplies": []
+    }
+  ]
+}

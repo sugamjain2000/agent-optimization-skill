@@ -1,0 +1,24 @@
+{
+  "ingest": {
+    "query": "Why was the document on this case rejected, and who is the assigned analyst?",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/44916ae900e20e9f",
+    "submit_seconds": 5.04,
+    "answer_seconds": 26.09,
+    "reactiveResponse": {
+      "response": "Could you please provide the case ID or number?"
+    },
+    "guidances": null,
+    "other_traffic": []
+  },
+  "transcript": {
+    "query": "Why was the document on this case rejected, and who is the assigned analyst?",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/d5e4028a1396a4f7",
+    "submit_seconds": 2.04,
+    "answer_seconds": 22.62,
+    "reactiveResponse": {
+      "response": "The document was rejected because it was missing the provider's tax ID. The assigned analyst is Devin Okafor."
+    },
+    "guidances": null,
+    "other_traffic": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_comment": "REQ-H1/H3 placeholder. Copy to cloud-run.json (gitignored, or a new environments/<real-name>.json) and fill in the real Cloud Run service URL, app id, and subscription pair once that service exists (docs/deployment.md). push.py deliberately refuses this file's placeholder server_url (an RFC 2606 reserved domain) so it can never be pushed by accident — see docs/specs/04-environments.md H2.",
+  "app": "projects/<project>/locations/us/apps/cymbal-health-companion-tools-cr",
+  "server_url": "https://REPLACE_WITH_CLOUD_RUN_SERVICE_URL.example.com",
+  "pull_subscriptions": "suggestion:projects/<project>/subscriptions/portal-cloud-run-suggestions,conversation:projects/<project>/subscriptions/portal-cloud-run-lifecycle"
+}

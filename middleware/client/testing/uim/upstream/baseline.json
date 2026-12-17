@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reviewed": true,
+  "reviewedAt": "2026-10-19",
+  "scope": "The default loader pair: Common v1.17 and Companion v1.0. Additional runtime assets are recorded by browser tests.",
+  "evidence": "Five native UIM cases and the standalone v1.0/v1.1 comparison on 2026-10-19; .adlc/findings.md",
+  "observedAt": "2026-10-19T14:07:51.764Z",
+  "assets": [
+    {
+      "url": "https://www.gstatic.com/agent-assist-ui-modules/v1.17/common.js",
+      "finalUrl": "https://www.gstatic.com/agent-assist-ui-modules/v1.17/common.js",
+      "sha256": "43be1ca5df85209553d483e41d5351b585f63b81bd11c7c7a82a5a9f5630cff8",
+      "bytes": 406675,
+      "etag": null,
+      "lastModified": "Thu, 17 Sep 2026 22:28:35 GMT"
+    },
+    {
+      "url": "https://www.gstatic.com/agent-assist-ui-modules/v1.0/companion_agent.js",
+      "finalUrl": "https://www.gstatic.com/agent-assist-ui-modules/v1.0/companion_agent.js",
+      "sha256": "24091679c37162af09a5b5d23e00067b21a3d0345e9f06b861538a2a347eb9df",
+      "bytes": 1260010,
+      "etag": null,
+      "lastModified": "Thu, 27 Aug 2026 22:19:18 GMT"
+    }
+  ]
+}

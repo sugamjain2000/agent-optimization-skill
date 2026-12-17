@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "irops-ownership": {
+      "title": "Irregular operations — carrier-initiated cancellations",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only policy text; when the carrier cancels, the advocate owns the rebooking and the traveller is never redirected to self-service."
+    },
+    "rebooking-priority": {
+      "title": "Rebooking priority during irregular operations",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only policy text; disrupted travellers are rebooked on the earliest flight that meets their stated arrival need, in any available cabin."
+    },
+    "seat-holds": {
+      "title": "Same-day rebooking — seat holds",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only guidance; a seat on the chosen flight is held while the fare and fee adjustments are completed."
+    },
+    "fee-waiver": {
+      "title": "Change-fee waivers on carrier-initiated cancellations",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only policy text; change fees are waived in full when the carrier cancelled the original flight, and the waiver is applied before the rebooking is written."
+    },
+    "bag-tracking-outage": {
+      "title": "Baggage handling during a tracking outage",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only guidance; during a tracking outage the bag tag remains authoritative and the station counter reconciles the bag by hand."
+    },
+    "bag-tags": {
+      "title": "Bag tags during irregular operations",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only guidance; the printed tag is the system of record for a checked bag and a manual retag moves it to the new flight without a new drop-off."
+    },
+    "wrap-up": {
+      "title": "Synthetic disruption wrap-up checklist",
+      "url": "https://cloud.google.com/solutions",
+      "snippet": "Demonstration-only wrap-up guidance; no live reservation, payment, or baggage system was queried."
+    }
+  },
+  "beats": [
+    {
+      "title": "Caller names the missed deadline",
+      "caller": "The flight you put me on lands too late — I have to be in Chicago by nine in the morning",
+      "guidance": {
+        "action": "Booking 7QK2ZR, the cancellation, and the protected seat are already on file from the concierge — do not collect them again. Say the deadline back to the traveller and take ownership of the rebooking; never send him to the app or the airport counter.",
+        "reply": "I have booking 7QK2ZR right here, and I can see CY 418 was cancelled on our side, not yours. You need to be in Chicago by nine — let me find you something that lands before that.",
+        "cites": "irops-ownership",
+        "steps": [
+          "Confirm the booking and the cancelled flight already on file.",
+          "Repeat the arrival deadline back so the traveller hears it landed.",
+          "Own the rebooking — never redirect to self-service or the airport counter."
+        ],
+        "when": "The caller was transferred after a carrier-initiated cancellation and the protected flight misses their deadline.",
+        "asks": [
+          {
+            "question": "Who owns the rebooking after a carrier-initiated cancellation?",
+            "answer": "The advocate does. The traveller keeps their fare, the protected seat can be moved, and nothing is handed back to self-service."
+          }
+        ],
+        "title": "Caller names the missed deadline"
+      },
+      "sentiment": {
+        "score": -0.4,
+        "label": "negative",
+        "magnitude": 0.4
+      },
+      "chips": {
+        "bookingReference": "7QK2ZR",
+        "disruptedFlight": "CY 418 · 26 Aug 19:40 AUS→ORD"
+      },
+      "checklist": {
+        "step": "verify-booking",
+        "state": "done",
+        "collect": {
+          "bookingReference": "7QK2ZR"
+        }
+      },
+      "highlight": "guidance",
+      "smartReplies": []
+    },
+    {
+      "title": "Ask for earlier flights",
+      "caller": "Is there anything that gets in before nine?",
+      "guidance": {
+        "action": "Quote both options that beat the deadline, each with its trade-off — the 8:05 arrival has the margin, the 8:50 has a middle seat and thirty minutes of slack at most. Do not raise money yet; the fee question is the traveller's to ask.",
+        "reply": "I have two that land before nine — CY 226 arriving 8:05, or CY 118 arriving 8:50 with a middle seat. The earlier one gives you real margin before your keynote.",
+        "cites": "rebooking-priority",
+        "steps": [
+          "Read out every option that lands before the deadline.",
+          "Name each trade-off — arrival margin and seat — before recommending one."
+        ],
+        "when": "The traveller asks for anything that arrives before their deadline.",
+        "asks": [
+          {
+            "question": "Which flight should a disrupted traveller be offered first?",
+            "answer": "The earliest one that meets their stated arrival deadline. Seat quality is a trade-off to name out loud, not a reason to withhold the option."
+          }
+        ],
+        "title": "Ask for earlier flights"
+      },
+      "tool": {
+        "name": "search_flights",
+        "label": "Search alternate flights",
+        "state": "completed",
+        "inputs": {
+          "origin": "AUS",
+          "destination": "ORD",
+          "arriveBefore": "2026-08-27T09:00:00-05:00"
+        },
+        "ref": "tool-2",
+        "pattern": "authored-tool",
+        "resultPreview": "Two seats land before 09:00 — CY 226 departs 05:55 and arrives 08:05 (aisle 12C available); CY 118 departs 06:40 and arrives 08:50 (middle seat only)."
+      },
+      "smartReplies": [
+        {
+          "text": "Two of them land before nine: CY 226 gets in at 8:05, and CY 118 at 8:50 but middle seat only. I'd take the 8:05 for the margin.",
+          "confidence": 0.93
+        },
+        {
+          "text": "I can hold both for a moment — the 5:55 departure landing at 8:05, or the 6:40 landing at 8:50. Which one works better for you?",
+          "confidence": 0.78
+        }
+      ],
+      "sentiment": {
+        "score": -0.2,
+        "label": "negative",
+        "magnitude": 0.2
+      },
+      "chips": {
+        "mustArriveBy": "27 Aug 2026 · 09:00",
+        "optionsFound": "CY 226 arr 08:05 · CY 118 arr 08:50"
+      },
+      "checklist": {
+        "step": "confirm-need",
+        "state": "done",
+        "collect": {
+          "mustArriveBy": "27 Aug 2026 · 09:00"
+        }
+      },
+      "highlight": "replies",
+      "agent": "Two of them land before nine: CY 226 gets in at 8:05, and CY 118 at 8:50 but middle seat only. I'd take the 8:05 for the margin."
+    },
+    {
+      "title": "Caller takes the 05:55",
+      "caller": "Let's take the five fifty-five, even though it's painfully early",
+      "guidance": {
+        "action": "Hold the aisle seat on CY 226 straight away and acknowledge what the early departure costs him. Give him the airport-arrival time he needs so the 05:55 is a plan, not just a booking.",
+        "reply": "Done — I'm holding 12C on CY 226, departing 5:55 and landing 8:05. It's an early start, so plan to be at the airport by 4:45 and you'll be at the venue with time to spare.",
+        "cites": "seat-holds",
+        "steps": [
+          "Hold the seat on the chosen flight before anything else.",
+          "Acknowledge the early departure and give the airport-arrival time."
+        ],
+        "when": "The traveller picks one of the quoted options.",
+        "asks": [
+          {
+            "question": "When is the seat actually secured?",
+            "answer": "The hold goes on as soon as the traveller chooses; it is confirmed when the rebooking is written and the confirmation is sent."
+          }
+        ],
+        "title": "Caller takes the 05:55"
+      },
+      "sentiment": {
+        "score": 0.05,
+        "label": "neutral",
+        "magnitude": 0.05
+      },
+      "chips": {
+        "rebookOption": "CY 226 · 05:55 → 08:05",
+        "seat": "12C aisle"
+      },
+      "checklist": {
+        "step": "offer-options",
+        "state": "done",
+        "collect": {
+          "rebookOption": "CY 226 · 05:55 → 08:05"
+        }
+      },
+      "highlight": "workflow",
+      "smartReplies": []
+    },
+    {
+      "title": "Caller questions the change fee",
+      "caller": "Hang on — am I being charged a change fee for a flight you cancelled?",
+      "guidance": {
+        "action": "The $249 is the fare rule applying by default, not a decision anyone made about this traveller. Approve the waiver on the confirmation card before you promise it, then say the number out loud so he hears it is gone.",
+        "reply": "You're not paying a change fee for a flight we cancelled. The $249 the system quoted is coming off — I'm approving the waiver now.",
+        "cites": "fee-waiver",
+        "steps": [
+          "Explain that the fee is an automatic fare rule, not a judgement about this trip.",
+          "Approve the waiver on the confirmation card, then state the amount cleared.",
+          "Never ask the traveller to pay now and claim it back afterwards."
+        ],
+        "when": "The traveller is quoted a change fee after the airline cancelled their flight.",
+        "asks": [
+          {
+            "question": "Does a cancelled flight still carry a change fee?",
+            "answer": "No. The fee is quoted automatically by the fare rules and is waived in full when the cancellation was the carrier's."
+          }
+        ],
+        "title": "Caller questions the change fee"
+      },
+      "tool": {
+        "name": "waive_change_fee",
+        "label": "Waive the change fee",
+        "state": "needs-confirmation",
+        "risk": "high",
+        "inputs": {
+          "bookingReference": "7QK2ZR",
+          "newFlight": "CY 226 · 27 Aug 05:55",
+          "amount": "$249.00",
+          "reason": "carrier-initiated cancellation (crew shortage)"
+        },
+        "ref": "tool-4",
+        "pattern": "authored-confirmed-tool",
+        "description": "Waive the change fee"
+      },
+      "smartReplies": [
+        {
+          "text": "No — we cancelled the flight, so the $249 change fee comes off. I'm clearing it right now.",
+          "confidence": 0.96
+        },
+        {
+          "text": "The fee shows by default because the fare rules apply automatically, but on a cancellation like this I can waive it. Give me one second.",
+          "confidence": 0.74
+        }
+      ],
+      "sentiment": {
+        "score": -0.25,
+        "label": "negative",
+        "magnitude": 0.25
+      },
+      "chips": {
+        "changeFeeAmount": "$249.00",
+        "waiverReason": "Carrier-initiated cancellation"
+      },
+      "checklist": {
+        "step": "clear-fee",
+        "state": "active",
+        "collect": {
+          "changeFeeAmount": "$249.00"
+        }
+      },
+      "highlight": "gate"
+    },
+    {
+      "title": "Operator checks the waiver policy with the companion",
+      "ask": "Remind me — do we waive the change fee when Cymbal cancelled the flight?",
+      "answer": "Yes. When Cymbal Air cancels the flight, the $249 change fee is waived by policy. Confirm and apply the waiver on the call — don't quote it to the traveller as automatic before it's applied.",
+      "highlight": "reactive",
+      "cites": "fee-waiver",
+      "smartReplies": [],
+      "agent": "No — we cancelled the flight, so the $249 change fee comes off. I'm clearing it right now.",
+      "agentBeforeInquiry": true,
+      "tool": {
+        "ref": "tool-4",
+        "pattern": "authored-confirmed-tool",
+        "name": "waive_change_fee",
+        "label": "Waive the change fee",
+        "state": "completed",
+        "resultPreview": "Approved by the agent."
+      }
+    },
+    {
+      "title": "Caller asks about the checked bag",
+      "caller": "Okay, that's a relief. What happens to the bag I already checked?",
+      "guidance": {
+        "action": "Bag tracking came back partial and the station feed is down — say so plainly. Quote only the last confirmed scan, never a guess at where the bag is now, and move straight to what you can control.",
+        "reply": "Straight answer: our bag tracking for that station is down right now, so I can only see the check-in scan at Austin — I'm not going to guess where it is beyond that. What I can do is get it moved onto your new flight.",
+        "cites": "bag-tracking-outage",
+        "steps": [
+          "Name the limitation before the traveller discovers it.",
+          "Quote only the last confirmed scan, never an inferred location.",
+          "Move immediately to the action that is still available."
+        ],
+        "when": "A downstream system returns partial or unavailable data.",
+        "asks": [
+          {
+            "question": "What can be promised while bag tracking is down?",
+            "answer": "The last confirmed scan and the manual retag at the counter. A current location cannot be quoted and should not be implied."
+          }
+        ],
+        "title": "Caller asks about the checked bag"
+      },
+      "sentiment": {
+        "score": 0.2,
+        "label": "positive",
+        "magnitude": 0.2
+      },
+      "chips": {
+        "feeWaiverDecision": "Waived · $249.00"
+      },
+      "statuses": [
+        {
+          "stage": "tool",
+          "state": "truncated",
+          "message": "The baggage system returned the first scan only; the rest of the trace was cut short."
+        },
+        {
+          "stage": "reactive",
+          "state": "unavailable",
+          "message": "Live bag tracking is offline for this station, so no current location can be quoted."
+        }
+      ],
+      "checklist": {
+        "step": "clear-fee",
+        "state": "done",
+        "collect": {
+          "feeWaiverDecision": "Waived · $249.00"
+        }
+      },
+      "highlight": "notices",
+      "smartReplies": []
+    },
+    {
+      "title": "Caller presses on the bag's location",
+      "caller": "So nobody can actually tell me where my suitcase is right now?",
+      "guidance": {
+        "action": "Turn the outage into a plan: the tag number is authoritative whatever the feed says. Flag the bag for a manual retag onto CY 226 and give him a concrete time and place to check it, so the unknown has an end.",
+        "reply": "Tag CY442518 — that number is what the counter works from, tracking feed or not. I'm flagging it now to be retagged onto CY 226, and the Austin counter can confirm it in person when you arrive at 4:30.",
+        "cites": "bag-tags",
+        "steps": [
+          "Read the bag tag back as the authoritative record.",
+          "Flag the bag for a manual retag onto the new flight.",
+          "Give a specific time and counter where the bag is confirmed in person."
+        ],
+        "when": "The traveller is unsettled by data the airline cannot currently see.",
+        "asks": [
+          {
+            "question": "Does the traveller have to re-check the bag?",
+            "answer": "No. The existing tag is retagged onto the new flight at the counter; the bag is not collected and dropped again."
+          }
+        ],
+        "title": "Caller presses on the bag's location"
+      },
+      "sentiment": {
+        "score": 0.05,
+        "label": "neutral",
+        "magnitude": 0.05
+      },
+      "chips": {
+        "baggageTag": "CY442518",
+        "baggagePlan": "Manual retag at the AUS counter · 04:30"
+      },
+      "checklist": {
+        "step": "protect-bag-and-close",
+        "state": "active",
+        "collect": {
+          "baggageTag": "CY442518"
+        }
+      },
+      "highlight": "workflow",
+      "smartReplies": []
+    },
+    {
+      "title": "Caller confirms the new itinerary",
+      "caller": "That works — go ahead and confirm it",
+      "guidance": {
+        "action": "Read the whole itinerary back in one pass — flight, times, seat, the waived fee, and the bag — then say exactly how the confirmation reaches him. Leave nothing for the traveller to chase.",
+        "reply": "You're confirmed on CY 226 tomorrow, 5:55 out of Austin, landing 8:05, seat 12C. The $249 change fee is waived, and bag CY442518 is flagged for retag onto that flight. Your confirmation and boarding pass are on their way by email now.",
+        "cites": "wrap-up",
+        "steps": [
+          "Read back the flight, times, and seat.",
+          "Confirm the waived fee and the bag arrangement in the same breath.",
+          "Say when and how the confirmation and boarding pass arrive."
+        ],
+        "when": "The traveller approves the rebooking.",
+        "asks": [
+          {
+            "question": "What should the traveller expect after the rebooking is confirmed?",
+            "answer": "An emailed confirmation with the boarding pass, a waived change fee on the receipt, and the bag retagged at the counter — with nothing left for the traveller to arrange."
+          }
+        ],
+        "title": "Caller confirms the new itinerary"
+      },
+      "tool": {
+        "name": "confirm_rebooking",
+        "label": "Confirm the rebooking",
+        "state": "completed",
+        "inputs": {
+          "bookingReference": "7QK2ZR",
+          "flight": "CY 226",
+          "seat": "12C"
+        },
+        "ref": "tool-8",
+        "pattern": "authored-tool",
+        "resultPreview": "Confirmed: CY 226 on 27 Aug, departs 05:55 AUS, arrives 08:05 ORD, seat 12C. Change fee $249.00 waived. Bag CY442518 flagged for manual retag at the AUS counter."
+      },
+      "sentiment": {
+        "score": 0.5,
+        "label": "positive",
+        "magnitude": 0.5
+      },
+      "chips": {
+        "newItinerary": "CY 226 · 27 Aug 05:55 AUS → 08:05 ORD · seat 12C",
+        "confirmationSentTo": "mateo.rivera@example.test"
+      },
+      "checklist": {
+        "step": "protect-bag-and-close",
+        "state": "done",
+        "collect": {
+          "newItinerary": "CY 226 · 27 Aug 05:55 AUS → 08:05 ORD · seat 12C"
+        }
+      },
+      "highlight": "tools",
+      "smartReplies": []
+    }
+  ]
+}

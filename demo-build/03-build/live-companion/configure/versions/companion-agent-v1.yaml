@@ -1,0 +1,15 @@
+# Draft starter. Replace bracketed placeholders before any cloud push.
+# This file versions demo content; schemaVersion identifies the supported format.
+schemaVersion: companion_agent_v1
+displayName: "[Customer Name] Companion"
+description: "[Describe the assistance this demo provides.]"
+overarchingGuidance: >-
+  [Describe how the Companion should help the human agent, using the approved
+  demo requirements and supporting information.]
+skillTriggeringEvent: CUSTOMER_MESSAGE
+guidanceInstructions:
+  - displayName: "[Guidance title]"
+    displayDetails: "[What this guidance helps the human agent do.]"
+    condition: "[Describe the conversation condition from the relevant requirement.]"
+    actions:
+      - description: "[Describe the assistance the human agent should receive.]"

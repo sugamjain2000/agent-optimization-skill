@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-mobile-esim-activation",
+  "displayName": "Over-the-Air eSIM Activation & Provisioning",
+  "description": "Guided workflow to verify the device IMEI, check local 5G tower status, push a fresh SM-DP+ eSIM activation profile over Wi-Fi, and read the CPNI security notice.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the subscriber needs help activating, transferring, or troubleshooting an eSIM profile on their phone.",
+    "exampleQueries": [
+      "My new Cymbal Phone Pro says eSIM activation failed and has no cellular signal",
+      "Can you push a new eSIM profile to IMEI 356938035643809?",
+      "I need help activating the eSIM on my primary line"
+    ]
+  },
+  "steps": [
+    {
+      "name": "verify_imei_and_wifi_connection",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the 15-digit device IMEI (356938035643809) and verify that the phone is connected to a stable Wi-Fi network.",
+      "exitCriteria": "The subscriber has confirmed IMEI 356938035643809 and verified that the device is connected to Wi-Fi."
+    },
+    {
+      "name": "check_local_tower_registration",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Check 5G network status in the subscriber's ZIP code to rule out a local radio outage.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/check_network_outage",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "push_ota_esim_profile",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Run the eSIM diagnostic and push a fresh SM-DP+ eSIM profile to IMEI 356938035643809.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/troubleshoot_esim",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_esim_cpni_security_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the FCC SIM-swap and eSIM provisioning security notice verbatim to the subscriber.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "For your account security under FCC SIM-change protection rules, we have bound eSIM ICCID 8901260882310449105 to IMEI 356938035643809 under reference ESIM-902418 and sent a confirmation notice to your primary email. Please tap 'Download Cymbal Cellular Plan' on your screen now.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "verify_ims_volte_handshake",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Confirm in the IMS Registration Monitor that line (555) 010-4477 shows active 5G SA and VoLTE bearer registration after the subscriber installs the prompt."
+    },
+    {
+      "name": "complete_esim_activation_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm that 5G voice and data bars are active on the handset and ask if the subscriber needs anything else."
+    }
+  ]
+}

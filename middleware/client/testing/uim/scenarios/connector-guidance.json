@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "id": "connector-guidance",
+  "title": "Connector path guidance",
+  "steps": [
+    {
+      "label": "Conversation started (lifecycle push before the browser joins)",
+      "speaker": "Customer",
+      "text": "My card was declined at the pharmacy.",
+      "socketEvents": [
+        {
+          "data_type": "conversation-lifecycle-event",
+          "data": {
+            "type": "CONVERSATION_STARTED",
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Bind the conversation",
+      "bind": true
+    },
+    {
+      "label": "Relayed suggestion",
+      "socketEvents": [
+        {
+          "data_type": "human-agent-assistant-event",
+          "data": {
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call",
+            "participant": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/participants/customer",
+            "suggestionResults": [
+              {
+                "generateCompanionSuggestionsResponse": {
+                  "companionSuggestion": {
+                    "guidances": [
+                      {
+                        "suggestedReply": "Thanks. I am pulling up your record now.",
+                        "suggestedAction": "Ask for the member ID and pull up their record \u2014 card, funds, and claims come back together.",
+                        "instructionSource": {
+                          "displayName": "Start of call: pull up the member",
+                          "displayDetails": "Get the member's record on screen before answering from memory.",
+                          "condition": "The interaction begins or the member provides the first card, funds, claim, documentation, or follow-up detail.",
+                          "actions": [
+                            {
+                              "description": "Ask for the member ID and pull up their record \u2014 card, funds, and claims come back together."
+                            },
+                            {
+                              "description": "Scan their recent contacts \u2014 why they called before, what was resolved, and anything still open or flagged."
+                            },
+                            {
+                              "description": "Go with what the record shows over what anyone remembers. If something is not in the record, tell the member it is not available rather than guessing."
+                            }
+                          ]
+                        },
+                        "toolCalls": [
+                          {
+                            "toolCallInfo": {
+                              "toolCall": {
+                                "action": "get_member_context",
+                                "inputParameters": {
+                                  "X-CES-Session-Id": "gka_end_user_metadata",
+                                  "member_id": "OF-55182"
+                                },
+                                "createTime": "2026-09-11T10:56:29.519251517Z",
+                                "toolDisplayDetails": "Use the member id stated on this turn for account, card, funds, claim, or documentation facts. The server binds the result to the active call; it never selects a member from a session or numbered instance.",
+                                "cesToolset": "projects/cymbal-harness/locations/us-central1/apps/aa-companion-voice-tools/toolsets/optum_financial_context",
+                                "answerRecord": "projects/cymbal-harness/locations/us-central1/answerRecords/harness-rec-1"
+                              },
+                              "toolCallResult": {
+                                "action": "get_member_context",
+                                "content": "{\"error\":\"Error fetching from URL - {detail=Conversation binding not found}\",\"errorCode\":\"NOT_FOUND\",\"errorMessage\":\"Error fetching from URL - {detail=Conversation binding not found}\",\"status\":\"error\"}",
+                                "createTime": "2026-09-11T10:56:30.974764558Z",
+                                "cesToolset": "projects/cymbal-harness/locations/us-central1/apps/aa-companion-voice-tools/toolsets/optum_financial_context",
+                                "answerRecord": "projects/cymbal-harness/locations/us-central1/answerRecords/harness-rec-1"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "answerRecord": "projects/cymbal-harness/locations/us-central1/answerRecords/harness-rec-1",
+                  "latestMessage": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/messages/harness-msg-1"
+                }
+              }
+            ],
+            "originatingParticipant": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/participants/E3sY161YT_SmczWBK2ZWCQ"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Ready for next call",
+      "unbind": true
+    }
+  ]
+}

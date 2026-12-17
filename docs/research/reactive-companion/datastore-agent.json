@@ -1,0 +1,24 @@
+[
+  {
+    "query": "What documentation does a member need to substantiate an HSA claim?",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/492850719a54f3e7",
+    "submit_seconds": 2.19,
+    "answer_seconds": 24.04,
+    "reactiveResponse": {
+      "response": "<tool_code>\nprint(search_kb(query=\"HSA claim documentation requirements\"))\nprint(search_web(query=\"HSA claim documentation requirements\"))\n</tool_code>"
+    },
+    "guidances": null,
+    "other_traffic": []
+  },
+  {
+    "query": "What is the policy on a card suspended for missing documentation?",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/6b33d724e751598c",
+    "submit_seconds": 2.11,
+    "answer_seconds": 28.63,
+    "reactiveResponse": {
+      "response": "<tool_code>\nprint(search_kb(query=\"card suspended missing documentation policy\"))\nprint(search_web(query=\"card suspended missing documentation policy\"))\n</tool_code>"
+    },
+    "guidances": null,
+    "other_traffic": []
+  }
+]

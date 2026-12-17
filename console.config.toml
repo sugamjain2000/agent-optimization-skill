@@ -1,0 +1,124 @@
+# Typed checked-in configuration for the demo console.
+# Stable behavior only. Secrets, credentials, and real provider resource
+# identifiers never live in Git. Select a deployment-owned configuration
+# with CONSOLE_CONFIG; see configs/leave-behind.example.toml.
+
+[provider]
+project = ""
+location = "us"
+conversation_profile_id = ""
+
+# Customer content is read from demo-build/03-build/.
+
+[features]
+text = true
+voice = false
+
+# Mount-time surface composition (spec: uim-connector-transport). The gateway
+# stamps these into every served page as gecx:* meta tags; hosts read them
+# synchronously before hydration. composers selects which text composers the
+# presenter surface mounts ("both" is the standalone one-browser both-roles
+# console, "agent-only" mounts the agent composer alone, "none" is an
+# audio-only surface). transport pins the voice audio path — "browser" is the
+# presenter's BiDi microphone — or "chooser" exposes the runtime operator
+# control (browser microphone / paired browser / phone). seating decides
+# whether a caller may seat in a second paired browser ("paired") or one
+# presenter plays both roles ("single-player").
+[surface]
+composers = "both"
+transport = "browser"
+seating = "paired"
+
+[limits]
+max_turn_chars = 2000
+max_call_seconds = 1800
+max_pending_media_handshakes = 16
+new_sessions_per_ten_minutes = 20
+new_sessions_burst_per_minute = 12
+lifecycle_per_minute = 12
+messages_per_minute = 60
+messages_burst_per_ten_seconds = 10
+companion_per_minute = 12
+feedback_per_minute = 10
+
+[server]
+allowed_origin = "http://127.0.0.1:5173"
+
+# The two-browser runtime is an explicit deployment mode. Its signing key is
+# injected as CONSOLE_SESSION_SIGNING_KEY and is never stored in this file.
+[paired]
+enabled = false
+tenant_slug = "demo-tenant"
+room_slug = "demo-room"
+runtime_revision = 1
+room_generation = 1
+cookie_mode = "loopback"
+
+# The standalone presenter session boundary reuses the exact paired runtime
+# binding and cookie mode. Enabling it also requires a deployment-owned
+# admission adapter; missing admission fails application startup closed.
+[presenter]
+enabled = false
+
+# Companion events arrive here: the portal long-polls one or more Pub/Sub pull
+# subscriptions and needs no public endpoint or tunnel. Real subscription names
+# are a per-environment resource (REQ-H1/H3) and never belong in this checked-in
+# file — set CONSOLE_PROVIDER_PULL_SUBSCRIPTIONS instead, as
+# "<kind>:<subscription>" entries, e.g.
+# "suggestion:projects/p/subscriptions/a,conversation:projects/p/subscriptions/b".
+# Off when empty. Requires the provider placeholders above to be filled in
+# (by a deployment-owned CONSOLE_CONFIG) wherever pull is turned on.
+[provider_pull]
+subscriptions = []
+
+# The companion's tool operations at /api/v1/companion-tools/* (REQ-C3),
+# OIDC-gated to the CES service agent. The audience is effectively this deployment's own reachable base URL (or
+# the tunnel hostname CES was pointed at), which differs per environment, so
+# it is never checked in here. Enabling this requires
+# CONSOLE_COMPANION_TOOLS_AUDIENCE and
+# CONSOLE_COMPANION_TOOLS_SERVICE_ACCOUNT_EMAIL, and requires [paired] to be
+# enabled — companion tools resolve against the paired runtime's one live
+# call.
+[companion_tools]
+enabled = false
+
+# Repository-safe storage default. The paired runtime remains disabled above;
+# start a hosted leave-behind from configs/leave-behind.example.toml in a
+# deployment-owned CONSOLE_CONFIG file. Firestore is a separate explicit opt-in.
+[storage]
+mode = "memory"
+namespace = "demo-console"
+firestore_project = ""
+firestore_database = "(default)"
+
+# The Google UI Modules connector substrate (spec: uim-connector-transport):
+# a Socket.IO notifier relaying raw provider events to the bound conversation's
+# room, a session-bound token route, and an allow-listed Dialogflow proxy under
+# /api/v1/uim. Requires [paired], [features] text, and a configured provider;
+# join tokens are signed with a key derived from CONSOLE_SESSION_SIGNING_KEY.
+[uim]
+enabled = false
+
+# The Twilio phone-in leg (spec: uim-connector-transport). Only the switch
+# lives here; CONSOLE_TWILIO_ACCOUNT_SID, CONSOLE_TWILIO_AUTH_TOKEN,
+# CONSOLE_TWILIO_API_KEY_SID, CONSOLE_TWILIO_API_KEY_SECRET,
+# CONSOLE_TWILIO_NUMBER and CONSOLE_TWILIO_PUBLIC_ORIGIN arrive through the
+# environment. Requires the presenter runtime.
+[telephony]
+enabled = false
+
+# The full console composes Replay through its separate service interface.
+# Stories resolve within the current build, independently of live provider settings.
+[replay]
+enabled = true
+library = "replay-library.json"
+
+# Cue bundles are build fixtures like Replay packs: a directory of *.yaml
+# deterministic storyboards inside the current build
+# (<build>/live-companion/<library>/). The service is always wired and off by
+# default — the footer watermark activates it at runtime and switches bundles.
+# Unset falls back to the gateway package's bundled examples; default_bundle
+# picks the active bundle at boot.
+[cues]
+# library = "cue-bundles"
+# default_bundle = "claims-substantiation"

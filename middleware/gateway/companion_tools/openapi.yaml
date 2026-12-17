@@ -1,0 +1,217 @@
+openapi: 3.0.3
+info:
+  title: Reference Demo Companion Context
+  version: 1.0.0
+  description: >-
+    Read-only synthetic customer context for the Agent Assist Demo Console
+    reference leave-behind. CX Agent Studio injects the active session identity;
+    the model cannot select a tenant, instance, call, or customer profile.
+servers:
+  - url: https://demo.example.test
+paths:
+  /api/v1/companion-tools/identity-probe:
+    post:
+      operationId: probe_companion_identity
+      summary: Confirm that the Companion session maps to an active demo call.
+      parameters:
+        - &sessionIdentity
+          name: X-CES-Session-Id
+          in: header
+          description: Server-injected CX Agent Studio session identity.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      responses:
+        '200':
+          description: The session maps to an active call.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [mapped, session_format]
+                properties:
+                  mapped:
+                    type: boolean
+                    enum: [true]
+                  session_format:
+                    type: string
+                    enum: [provider_uuid, provider_resource]
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/order-context:
+    post:
+      operationId: get_order_context
+      summary: Read order and shipment facts for the current call.
+      parameters:
+        - *sessionIdentity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                order_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+      responses:
+        '200':
+          description: Order context for the synthetic caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PilotToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/delivery-context:
+    post:
+      operationId: get_delivery_context
+      summary: Read delivery status, carrier tracking, and delay exceptions for the current call.
+      parameters:
+        - *sessionIdentity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                tracking_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+      responses:
+        '200':
+          description: Delivery tracking context for the synthetic caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PilotToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/support-context:
+    post:
+      operationId: get_support_context
+      summary: Read support ticket, warranty, and return facts for the current call.
+      parameters:
+        - *sessionIdentity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                ticket_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+      responses:
+        '200':
+          description: Support context for the synthetic caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PilotToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+components:
+  responses:
+    ToolError:
+      description: The request could not be completed.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [error]
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required: [code, correlationId, message]
+                properties:
+                  code:
+                    type: string
+                  correlationId:
+                    type: string
+                  message:
+                    type: string
+  schemas:
+    OptionalReference:
+      type: string
+      pattern: '^[a-z]+[a-z0-9-]*$'
+      maxLength: 80
+    PilotToolResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - status
+        - as_of
+        - limits
+        - items
+        - missing_data
+        - source_refs
+      properties:
+        schema_version:
+          type: string
+          enum: [pilot_tool_result_v1]
+        status:
+          type: string
+          enum: [ok, not_found, not_available, blocked, dependency_retryable]
+        as_of:
+          type: string
+          format: date-time
+        limits:
+          type: object
+          additionalProperties: false
+          required: [history_window_days, record_cap]
+          properties:
+            history_window_days:
+              type: integer
+              minimum: 1
+              maximum: 365
+            record_cap:
+              type: integer
+              minimum: 1
+              maximum: 100
+        items:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            additionalProperties: false
+            required: [item_type, subject_ref, label, value, source_refs]
+            properties:
+              item_type:
+                type: string
+                enum: [fact, trend, prediction, recommendation, unavailable]
+              subject_ref:
+                type: string
+              label:
+                type: string
+              value: {}
+              source_refs:
+                type: array
+                maxItems: 20
+                items:
+                  type: string
+              qualification:
+                type: string
+                nullable: true
+        missing_data:
+          type: array
+          maxItems: 50
+          items:
+            type: string
+        source_refs:
+          type: array
+          maxItems: 50
+          items:
+            type: string
+        agent_action:
+          type: string
+          nullable: true

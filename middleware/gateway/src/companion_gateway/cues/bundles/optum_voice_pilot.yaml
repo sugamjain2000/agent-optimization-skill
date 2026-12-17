@@ -1,0 +1,168 @@
+bundle_id: optum-voice-pilot
+display_name: Optum Financial — Card Decline & Replacement
+description: Deterministic single-word live call cues for Dana Rivera's payment card decline, policy lookup, and expedited card replacement.
+rules:
+  - id: cue_decline_walgreens
+    label: "1. Initial Decline Assessment + Start SOP"
+    match:
+      word: walgreens
+      speaker: any
+      fire_once: true
+    emit:
+      - kind: guidance.upsert
+        payload:
+          title: "Card Decline: Initial Assessment"
+          suggested_action: "Acknowledge the $84.50 Walgreens decline on card ending 4412. Check the recorded decline reason in member context before explaining a cause, and ask if the terminal displayed a specific error message."
+          suggested_reply: "I can certainly help check why your card ending in 4412 was declined at Walgreens today. Did the register display a specific error message when you swiped?"
+          confidence: 0.96
+          sources:
+            - title: "SOP-104: Payment Card Decline Triage"
+              uri: "https://kb.optum.example/sop-104"
+      - kind: workflow.update
+        payload:
+          workflow_id: "wf_card_decline"
+          workflow_display_name: "Card Decline SOP"
+          execution_state: "RUNNING"
+          active_step_id: "ws_1"
+          run_id: "wf_card_decline:1"
+          steps:
+            - step_id: "ws_1"
+              title: "Verify transaction amount & merchant terminal message"
+              description: "Confirm purchase amount and terminal decline code"
+              state: "ACTIVE"
+              required_variables:
+                - "purchase_amount"
+            - step_id: "ws_2"
+              title: "Check plan eligibility & card restriction status"
+              description: "Review CYC/CCPlus vs. WEX/Health Advantage policy rules"
+              state: "NOT_STARTED"
+              required_variables: []
+            - step_id: "ws_3"
+              title: "Issue replacement card or resolve hold"
+              description: "Submit replacement card order with member confirmation"
+              state: "NOT_STARTED"
+              required_variables: []
+
+  - id: cue_policy_eligible
+    label: "2. Policy Guidance + Advance to Step 2"
+    match:
+      word: prescription
+      speaker: any
+      after_rule_id: cue_decline_walgreens
+      fire_once: true
+    emit:
+      - kind: guidance.upsert
+        payload:
+          title: "Payment Card Policy Guidance"
+          suggested_action: "Explain that pharmacy prescription copays are eligible under CYC/CCPlus HSA rules, but card ending 4412 shows a temporary magnetic-stripe security block after repeated terminal retries. Offer an expedited replacement card."
+          suggested_reply: "Your prescription copay is fully eligible under your plan. However, the terminal retries placed a security lock on card 4412's magnetic stripe. I can issue a replacement card right away."
+          confidence: 0.95
+          sources:
+            - title: "Optum Financial Card Policy: Eligible Pharmacy Expenses"
+              uri: "https://kb.optum.example/pol-pharmacy-2026"
+      - kind: workflow.update
+        payload:
+          workflow_id: "wf_card_decline"
+          workflow_display_name: "Card Decline SOP"
+          execution_state: "RUNNING"
+          active_step_id: "ws_2"
+          run_id: "wf_card_decline:1"
+          steps:
+            - step_id: "ws_1"
+              title: "Verify transaction amount & merchant terminal message"
+              description: "Confirm purchase amount and terminal decline code"
+              state: "DONE"
+              required_variables:
+                - "purchase_amount"
+              collected_variables:
+                purchase_amount: "$84.50"
+            - step_id: "ws_2"
+              title: "Check plan eligibility & card restriction status"
+              description: "Review CYC/CCPlus vs. WEX/Health Advantage policy rules"
+              state: "ACTIVE"
+              required_variables: []
+            - step_id: "ws_3"
+              title: "Issue replacement card or resolve hold"
+              description: "Submit replacement card order with member confirmation"
+              state: "NOT_STARTED"
+              required_variables: []
+
+  - id: cue_replacement_expedited
+    label: "3. Order Replacement Card Approval Gate"
+    match:
+      word: expedited
+      speaker: any
+      after_rule_id: cue_policy_eligible
+      fire_once: true
+    emit:
+      - kind: tool.execution
+        payload:
+          tool_call_id: "cue-tool-order-card-4412"
+          tool_name: "order_new_card"
+          display_name: "Order Replacement Payment Card"
+          state: "NEEDS_CONFIRMATION"
+          parameters:
+            member_id: "DR45167"
+            card_ending: "4412"
+            shipping_method: "EXPEDITED_2_DAY"
+      - kind: workflow.update
+        payload:
+          workflow_id: "wf_card_decline"
+          workflow_display_name: "Card Decline SOP"
+          execution_state: "RUNNING"
+          active_step_id: "ws_3"
+          run_id: "wf_card_decline:1"
+          steps:
+            - step_id: "ws_1"
+              title: "Verify transaction amount & merchant terminal message"
+              description: "Confirm purchase amount and terminal decline code"
+              state: "DONE"
+              required_variables:
+                - "purchase_amount"
+              collected_variables:
+                purchase_amount: "$84.50"
+            - step_id: "ws_2"
+              title: "Check plan eligibility & card restriction status"
+              description: "Review CYC/CCPlus vs. WEX/Health Advantage policy rules"
+              state: "DONE"
+              required_variables: []
+            - step_id: "ws_3"
+              title: "Issue replacement card or resolve hold"
+              description: "Submit replacement card order with member confirmation"
+              state: "ACTIVE"
+              required_variables: []
+
+  - id: cue_complete_resolved
+    label: "4. Complete Card Decline Workflow"
+    match:
+      word: tracking
+      speaker: any
+      after_rule_id: cue_replacement_expedited
+      fire_once: true
+    emit:
+      - kind: workflow.update
+        payload:
+          workflow_id: "wf_card_decline"
+          workflow_display_name: "Card Decline SOP"
+          execution_state: "COMPLETED"
+          active_step_id: null
+          run_id: "wf_card_decline:1"
+          steps:
+            - step_id: "ws_1"
+              title: "Verify transaction amount & merchant terminal message"
+              description: "Confirm purchase amount and terminal decline code"
+              state: "DONE"
+              required_variables:
+                - "purchase_amount"
+              collected_variables:
+                purchase_amount: "$84.50"
+            - step_id: "ws_2"
+              title: "Check plan eligibility & card restriction status"
+              description: "Review CYC/CCPlus vs. WEX/Health Advantage policy rules"
+              state: "DONE"
+              required_variables: []
+            - step_id: "ws_3"
+              title: "Issue replacement card or resolve hold"
+              description: "Submit replacement card order with member confirmation"
+              state: "DONE"
+              required_variables: []

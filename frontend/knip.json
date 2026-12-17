@@ -1,0 +1,34 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/hosts/catalog/main.tsx",
+    "src/demo-mode/director/main.tsx",
+    "src/hosts/guided/guided-main.tsx",
+    "src/hosts/replay/main.tsx",
+    "src/hosts/replay/ReplaySurface.tsx",
+    "src/hosts/replay/ReplayUimCockpit.tsx",
+    "src/hosts/guided/RecordingPlayer.tsx",
+    "src/hosts/replay/presentation/PresentationPlayer.tsx",
+    "src/hosts/paired/main.tsx",
+    "src/cockpit/assist/proactive/registry.ts",
+    "src/**/*.test.{ts,tsx}"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "build/**/*.ts",
+    "vite*.config.ts"
+  ],
+  "ignore": [
+    "src/baseline/**",
+    "src/api/contract.ts"
+  ],
+  "ignoreBinaries": [
+    "uv"
+  ],
+  "ignoreDependencies": [
+    "@gecx/companion-kit",
+    "tailwindcss",
+    "tw-shimmer",
+    "openapi-fetch"
+  ]
+}

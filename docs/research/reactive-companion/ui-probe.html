@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Companion widget — chat-only probe</title>
+  <style>
+    body { margin: 0; font: 13px system-ui, sans-serif; background: #f6f7f9; }
+    .row { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
+    .cell { background: #fff; border: 1px solid #d7dae0; border-radius: 8px; overflow: hidden;
+            width: 420px; height: 620px; display: flex; flex-direction: column; }
+    .cell h2 { margin: 0; padding: 8px 12px; font-size: 12px; font-weight: 600;
+               background: #eef1f5; border-bottom: 1px solid #d7dae0; }
+    .cell agent-assist-companion-agent { flex: 1; min-height: 0; }
+    #report { padding: 0 16px 16px; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  </style>
+  <script src="https://www.gstatic.com/agent-assist-ui-modules/v1/common.js"></script>
+  <script src="https://www.gstatic.com/agent-assist-ui-modules/v1/companion_agent.js"></script>
+</head>
+<body>
+  <div class="row">
+    <div class="cell">
+      <h2>A · no disabled-features (as shipped)</h2>
+      <agent-assist-companion-agent id="plain"
+        reactive-api="ANALYZE_CONTENT" channel="chat"></agent-assist-companion-agent>
+    </div>
+    <div class="cell">
+      <h2>B · disabled-features = everything but the chat</h2>
+      <agent-assist-companion-agent id="stripped"
+        reactive-api="ANALYZE_CONTENT" channel="chat"
+        disabled-features="CONVERSATION_SUMMARIZATION,TOOL,AGENT_COACHING,KNOWLEDGE_ASSIST,KNOWLEDGE_ASSIST_V2,KNOWLEDGE_SEARCH,LIVE_TRANSLATION,PROACTIVE_GENERATIVE_KNOWLEDGE_ASSIST,SMART_REPLY,DIALOGFLOW_ASSIST"></agent-assist-companion-agent>
+    </div>
+  </div>
+  <div id="report">booting…</div>
+
+<script>
+window._uiModuleEventTarget = window._uiModuleEventTarget || document.createElement('div');
+const bus = window._uiModuleEventTarget;
+const fire = (name, detail) => bus.dispatchEvent(new CustomEvent(name, { detail }));
+
+function boot(conversationName) {
+  fire('active-conversation-selected', { conversationName });
+  const participants = {
+    END_USER:    { name: conversationName + '/participants/eu', role: 'END_USER' },
+    HUMAN_AGENT: { name: conversationName + '/participants/ha', role: 'HUMAN_AGENT' },
+  };
+  fire('conversation-initialized', {
+    conversation: {
+      name: conversationName,
+      conversationProfile: 'projects/losoya-demo-1/locations/us/conversationProfiles/probe',
+      lifecycleState: 'IN_PROGRESS',
+      conversationStage: 'HUMAN_ASSIST_STAGE',
+    },
+    participants,
+  });
+
+  // One reactive round trip so the chat half has content in it.
+  const nonce = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==="x" ? r : (r&0x3|0x8)).toString(16); });
+  fire('analyze-content-requested', {
+    conversationName,
+    conversationId: conversationName.split('/').pop(),
+    participantRole: 'HUMAN_AGENT',
+    nonce,
+    request: { textInput: { companionQuery: 'Why was this member’s claim rejected?' } },
+  });
+  setTimeout(() => fire('analyze-content-response-received', {
+    conversationName,
+    payload: {
+      nonce,
+      response: {
+        humanAgentSuggestionResults: [{
+          generateCompanionSuggestionsResponse: {
+            answerRecord: 'projects/losoya-demo-1/locations/us/answerRecords/probe-1',
+            suggestionIndex: 0,
+            companionSuggestion: {
+              guidances: [],
+              reactiveResponse: {
+                response: 'The receipt was rejected because it was missing the provider’s tax id. Devin Okafor is the assigned analyst.',
+                groundingMetadata: {
+                  groundingChunks: [{ retrievedContext: {
+                    uri: 'kb://policies/substantiation', title: 'Substantiation policy',
+                    text: 'A valid receipt must carry the provider tax id.' } }],
+                  groundingSupports: [],
+                  webSearchQueries: [],
+                },
+              },
+            },
+          },
+        }],
+      },
+    },
+  }), 600);
+}
+
+window.addEventListener('load', () => setTimeout(() => {
+  boot('projects/losoya-demo-1/locations/us/conversations/probe-a');
+  setTimeout(report, 2500);
+}, 400));
+
+function tabsOf(id) {
+  const host = document.getElementById(id);
+  const buttons = host.querySelectorAll('[data-test-id="mode-button"]');
+  return Array.from(buttons).map(b => b.textContent.trim());
+}
+
+function report() {
+  const lines = [];
+  for (const id of ['plain', 'stripped']) {
+    const host = document.getElementById(id);
+    lines.push(`${id}: tabs = ${JSON.stringify(tabsOf(id))}`);
+    lines.push(`${id}: composer present = ${!!host.querySelector('textarea, input[type=text]')}`);
+    lines.push(`${id}: bubbles = ${host.querySelectorAll('[class*="message"]').length}`);
+  }
+  document.getElementById('report').textContent = lines.join('\n');
+  window.__probe = { plain: tabsOf('plain'), stripped: tabsOf('stripped') };
+}
+</script>
+</body>
+</html>

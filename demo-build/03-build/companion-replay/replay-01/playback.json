@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "eventDelayMs": 500,
+  "draftMs": 1200,
+  "sendMs": 250,
+  "beats": []
+}

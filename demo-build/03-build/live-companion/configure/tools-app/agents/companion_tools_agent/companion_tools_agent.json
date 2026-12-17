@@ -1,0 +1,16 @@
+{
+  "name": "companion_tools_agent",
+  "displayName": "Companion tools",
+  "instruction": "agents/companion_tools_agent/instruction.txt",
+  "tools": [
+    "end_session"
+  ],
+  "toolsets": [
+    {
+      "toolset": "companion_context",
+      "toolIds": [
+        "probe_companion_identity"
+      ]
+    }
+  ]
+}

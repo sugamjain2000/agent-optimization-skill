@@ -1,0 +1,337 @@
+openapi: 3.0.3
+info:
+  title: Cymbal Health Companion workflows
+  version: 1.0.0
+  description: >-
+    Call-bound guided SOP control for the Cymbal Health package —
+    start / advance / complete / capture-step. These ops emit a workflow
+    step-tracker event onto the active call's event log and genuinely need the
+    conversation session. As an OpenAPI toolset, CES evaluates
+    x-ces-session-context at the HTTP transport layer and injects the real
+    session (X-CES-Session-Id), so the BFF resolves the call and emits — no
+    sandbox placeholder, no feature flag. Returns a thin status ack, never
+    member data.
+servers:
+  - url: $env_var
+paths:
+  /api/v1/companion-tools/start-workflow:
+    post:
+      operationId: start_workflow
+      summary: >-
+        Start a guided SOP for the active call. Diverts a workflow snapshot to
+        the agent's event log; returns a status acknowledgement, never member
+        data.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Server-injected CX Agent Studio session identity for the active
+            conversation. Do not supply it from the model — CES fills it at the
+            transport layer.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [workflow_ref]
+              properties:
+                workflow_ref:
+                  $ref: '#/components/schemas/WorkflowRef'
+                seed_variables:
+                  $ref: '#/components/schemas/WorkflowVariables'
+                call_ref:
+                  $ref: '#/components/schemas/CallRef'
+      responses:
+        '200':
+          description: The workflow started; its first step is now active.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/advance-workflow:
+    post:
+      operationId: advance_workflow
+      summary: >-
+        Advance a running SOP past the step the companion just finished,
+        capturing any bounded facts. Re-emits the full workflow snapshot. Key
+        captured_variables by the names in the previous result's
+        active_step_required_variables for that step; a blocked result means
+        call advance_workflow again with those keys filled in.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Server-injected CX Agent Studio session identity for the active
+            conversation. Do not supply it from the model — CES fills it at the
+            transport layer.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [workflow_ref, completed_step_ref]
+              properties:
+                workflow_ref:
+                  $ref: '#/components/schemas/WorkflowRef'
+                completed_step_ref:
+                  $ref: '#/components/schemas/StepRef'
+                captured_variables:
+                  $ref: '#/components/schemas/WorkflowVariables'
+                call_ref:
+                  $ref: '#/components/schemas/CallRef'
+      responses:
+        '200':
+          description: The workflow advanced (or completed, if that was the last step).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/complete-workflow:
+    post:
+      operationId: complete_workflow
+      summary: >-
+        Close an SOP early, before it would finish on its own. Pass the last
+        step the companion actually finished; every later step is recorded as
+        not started, not as done. You may omit last_completed_step_ref — the
+        server then uses the workflow's current progress on this call,
+        counting a step that needs no captured values as finished. An
+        outcome_note is required only when steps genuinely remain, stating
+        why you are closing now (e.g. the member disconnected, the issue was
+        resolved at an earlier step, or the case was escalated). If the last
+        step is already finished, just call advance_workflow past it; that is
+        the normal way an SOP completes, not this tool.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Server-injected CX Agent Studio session identity for the active
+            conversation. Do not supply it from the model — CES fills it at the
+            transport layer.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [workflow_ref]
+              properties:
+                workflow_ref:
+                  $ref: '#/components/schemas/WorkflowRef'
+                last_completed_step_ref:
+                  $ref: '#/components/schemas/StepRef'
+                outcome_note:
+                  type: string
+                  maxLength: 500
+                call_ref:
+                  $ref: '#/components/schemas/CallRef'
+      responses:
+        '200':
+          description: The workflow completed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/capture-step:
+    post:
+      operationId: capture_workflow_step
+      summary: >-
+        Submit one agent-typed value for the active workflow step (the inline
+        capture round-trip). The BFF runs the advance gate and, on pass,
+        advances and re-emits the snapshot; on failure it returns the step
+        still active with a validation_error.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Server-injected CX Agent Studio session identity for the active
+            conversation. Do not supply it from the model — CES fills it at the
+            transport layer.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [workflow_ref, step_ref, variable_key, variable_value]
+              properties:
+                workflow_ref:
+                  $ref: '#/components/schemas/WorkflowRef'
+                step_ref:
+                  $ref: '#/components/schemas/StepRef'
+                variable_key:
+                  type: string
+                  pattern: '^[a-z][a-z0-9_]*$'
+                  maxLength: 80
+                variable_value:
+                  type: string
+                  maxLength: 200
+                call_ref:
+                  $ref: '#/components/schemas/CallRef'
+      responses:
+        '200':
+          description: The step advanced, or the gate blocked it (see validation_error).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowToolResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+components:
+  responses:
+    ToolError:
+      description: The request could not be completed.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [error]
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required: [code, correlationId, message]
+                properties:
+                  code:
+                    type: string
+                  correlationId:
+                    type: string
+                  message:
+                    type: string
+  schemas:
+    MemberId:
+      type: string
+      description: >-
+        The member id the caller states, when known. Optional — the workflow
+        can resolve to a call without it (e.g. the sole active call in the
+        environment). When supplied, it also helps attribute the tracker to
+        the right call by matching the transcript, which matters when the
+        session identity is not the real conversation.
+      pattern: '^[A-Z]{2}-[0-9]{5}$'
+      maxLength: 32
+    WorkflowRef:
+      type: string
+      description: >-
+        The SOP the companion selects — a key into the checked-in SOP catalog
+        (card-decline, claim-documentation). Not free text; any other value
+        is not found.
+      pattern: '^[a-z][a-z0-9-]*$'
+      enum: [card-decline, claim-documentation]
+      maxLength: 80
+    StepRef:
+      type: string
+      description: A step key within the running SOP (e.g. ws_1).
+      pattern: '^[a-z0-9][a-z0-9_-]*$'
+      maxLength: 128
+    CallRef:
+      type: string
+      description: >-
+        The call reference returned by get_member_context for this
+        conversation. Copy it verbatim; do not invent it. A value that does
+        not resolve is ignored, not an error.
+      maxLength: 500
+    WorkflowVariables:
+      type: object
+      description: >-
+        Bounded, deliberately captured facts (a claim reference, a confirmed
+        amount) — string values only. Never a member record. When advancing,
+        key these by the names listed in active_step_required_variables on
+        the previous start_workflow/advance_workflow/capture_workflow_step
+        result for that step, and give each the fact as stated on the call
+        (e.g. an amount as "112.00"). If a result comes back blocked, call
+        advance_workflow again with those same missing keys filled in. On
+        start_workflow there is no previous result yet: seed_variables may be
+        empty, and the started result names the first step's keys.
+      additionalProperties:
+        type: string
+    WorkflowToolResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - workflow_ref
+        - status
+        - remaining_steps
+      properties:
+        schema_version:
+          type: string
+          enum: [workflow_tool_result_v1]
+        workflow_ref:
+          $ref: '#/components/schemas/WorkflowRef'
+        status:
+          type: string
+          enum: [started, advanced, completed, not_found, blocked, disabled]
+        active_step_ref:
+          type: string
+          nullable: true
+          pattern: '^[a-z0-9][a-z0-9_-]*$'
+          maxLength: 128
+        active_step_title:
+          type: string
+          nullable: true
+          maxLength: 500
+        remaining_steps:
+          type: integer
+          minimum: 0
+          maximum: 100
+        validation_error:
+          type: string
+          nullable: true
+          maxLength: 500
+          description: >-
+            Set only when status is blocked: the server-side advance gate
+            refused and this names what was missing or wrong. The step stays
+            active and no snapshot was emitted.
+        active_step_required_variables:
+          type: array
+          description: >-
+            The exact keys the active step needs captured before it can be
+            advanced; pass them as the keys of captured_variables when you
+            advance past that step.
+          items:
+            type: string
+            maxLength: 80
+        captured_variable_keys:
+          type: array
+          description: >-
+            The keys of the variables the just-completed step actually
+            recorded, on an advanced or completed result.
+          items:
+            type: string
+            maxLength: 80

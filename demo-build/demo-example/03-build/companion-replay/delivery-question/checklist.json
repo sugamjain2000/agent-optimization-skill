@@ -1,0 +1,27 @@
+{
+  "workflowId": "request-review",
+  "displayName": "Scripted request review",
+  "steps": [
+    {
+      "stepId": "understand",
+      "title": "Understand the request",
+      "requiredVariables": [
+        "request"
+      ]
+    },
+    {
+      "stepId": "explain",
+      "title": "Explain the example policy",
+      "requiredVariables": [
+        "delivery"
+      ]
+    },
+    {
+      "stepId": "close",
+      "title": "Confirm the rehearsal outcome",
+      "requiredVariables": [
+        "outcome"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-direct-damaged-item-replacement",
+  "displayName": "Damaged Item Next-Day Replacement",
+  "description": "Guided workflow to inspect order fulfillment status and carrier damage exceptions, confirm replacement shipping speed, dispatch a Next-Day Air replacement, and read the Cymbal+ damaged-item guarantee.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer reports that an item in their Cymbal Direct order arrived damaged, broken, or defective and needs a replacement.",
+    "exampleQueries": [
+      "The Cymbal Pro Wireless Headphones in order #ORD-90214 arrived damaged in a crushed box",
+      "I need a Next-Day Air replacement for my broken headphones before my flight tomorrow",
+      "My item arrived damaged in transit and I need a replacement shipped right away"
+    ]
+  },
+  "steps": [
+    {
+      "name": "lookup_damaged_order",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Look up order ORD-90214 to verify SKU-HDPH-900 and Cymbal+ Member shipping address.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/lookup_order_status",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "confirm_replacement_preference",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the damaged item (Cymbal Pro Wireless Headphones, SKU-HDPH-900), delivery address (12 Birch Lane, Rivertown, WA), and that the member wants a free Next-Day Air replacement.",
+      "exitCriteria": "The customer has confirmed SKU-HDPH-900 and requested the Next-Day Air replacement to 12 Birch Lane."
+    },
+    {
+      "name": "dispatch_next_day_replacement",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Issue a no-cost Next-Day Air replacement order for SKU-HDPH-900 on order ORD-90214.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/issue_replacement_order",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_replacement_guarantee_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the Cymbal+ damaged-item replacement and return-waiver disclosure verbatim to the member.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "Your replacement Cymbal Pro Wireless Headphones (order RPL-551908) will ship today via Next-Day Air at no charge and arrive tomorrow by 12:00 PM. Under the Cymbal+ Damaged-in-Transit Guarantee, you will not be charged a restocking or return shipping fee; simply show the QR code in your Cymbal Direct app at any UPS drop-off within 30 days.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "attach_carrier_crush_claim",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Attach tracking exception 1Z999AA10123456784 to the Warehouse Carrier Claim queue so the fulfillment center recovers transit insurance from UPS."
+    },
+    {
+      "name": "complete_damaged_replacement_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm replacement order ID RPL-551908 and ask if the member would like to review the late delivery credit or another item on order ORD-90214."
+    }
+  ]
+}

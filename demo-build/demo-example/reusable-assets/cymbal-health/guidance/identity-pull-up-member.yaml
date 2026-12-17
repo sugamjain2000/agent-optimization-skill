@@ -1,0 +1,27 @@
+# module: identity-pull-up-member v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/identity-gate.xml.
+# Ties to docs/requirements/provider-contract.md REQ-B1 and
+# ../tools/member-lookup.md. Fill <package> placeholders from the
+# register; add no facts.
+- displayName: "Start of call: pull up the member"
+  displayDetails: >-
+    Surfaces the member lookup the moment the caller gives enough to run
+    it, so the agent never has to remember to ask.
+  condition: >-
+    The caller states a member id, or enough identifying detail, together
+    with an account, card, funds, or claim issue.
+  actions:
+  - description: >-
+      Run the member lookup on the identifier the caller gave. Confirm the
+      match back in one line before discussing anything on the account.
+  - description: >-
+      If the lookup returns no match, tell the agent to say the record
+      isn't coming up and ask for a different identifier — never proceed
+      on an unmatched or assumed identity.
+
+# When to copy it
+# Copy whenever the register has a row that opens on an identifier plus an
+# account-shaped ask (REQ-B1's own condition). If the package's member
+# lookup accepts something other than a member id (a policy number, a
+# claim number), rewrite the condition and the action's identifier noun —
+# never soften the 'confirm the match back' line.

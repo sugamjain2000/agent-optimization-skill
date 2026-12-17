@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "beat": 5,
+      "actions": [
+        {
+          "kind": "approve",
+          "atMs": 0
+        }
+      ]
+    }
+  ]
+}

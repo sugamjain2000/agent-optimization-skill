@@ -1,0 +1,48 @@
+{
+  "workflowId": "wf-cymbal-air-rebooking",
+  "displayName": "Irregular operations rebooking",
+  "steps": [
+    {
+      "stepId": "verify-booking",
+      "title": "Verify the traveller and the booking",
+      "description": "Confirm the booking reference already on file instead of asking the caller to repeat it.",
+      "requiredVariables": [
+        "bookingReference"
+      ]
+    },
+    {
+      "stepId": "confirm-need",
+      "title": "Confirm the arrival deadline",
+      "description": "Establish when the traveller must arrive.",
+      "requiredVariables": [
+        "mustArriveBy"
+      ]
+    },
+    {
+      "stepId": "offer-options",
+      "title": "Offer the flights that meet the deadline",
+      "description": "Quote every option that lands before the deadline, including its trade-off, then take the traveller's choice.",
+      "requiredVariables": [
+        "rebookOption"
+      ]
+    },
+    {
+      "stepId": "clear-fee",
+      "title": "Clear the change fee",
+      "description": "A carrier-initiated cancellation waives the change fee; the waiver is confirmed by the advocate, never assumed.",
+      "requiredVariables": [
+        "changeFeeAmount",
+        "feeWaiverDecision"
+      ]
+    },
+    {
+      "stepId": "protect-bag-and-close",
+      "title": "Protect the checked bag and confirm the itinerary",
+      "description": "Move the bag to the new flight, read the itinerary back, and say how the confirmation arrives.",
+      "requiredVariables": [
+        "baggageTag",
+        "newItinerary"
+      ]
+    }
+  ]
+}

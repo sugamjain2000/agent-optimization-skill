@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "packageId": "replay-card-request",
+  "displayName": "Card replacement",
+  "description": "Scripted customer conversation with local cockpit actions.",
+  "initialPosition": -1,
+  "disclaimer": "Scripted rehearsal with fictional content. Tool outcomes are display previews; no account lookup, order, or provider handoff occurs.",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Customer",
+        "value": "Alex Example (fictional)"
+      },
+      {
+        "label": "Scenario",
+        "value": "Replacement card preview"
+      }
+    ],
+    "activity": [
+      "Scripted conversation",
+      "No connected customer account"
+    ]
+  },
+  "welcome": {
+    "title": "Card replacement",
+    "description": "Use Play to watch, or Next to present one beat at a time."
+  },
+  "source": {
+    "kind": "authored",
+    "frames": "frames.json",
+    "checklist": "checklist.json"
+  },
+  "replayId": "cb5a4a73-c8f9-41e2-991b-e7a840c3b545",
+  "presentation": "playback.json"
+}

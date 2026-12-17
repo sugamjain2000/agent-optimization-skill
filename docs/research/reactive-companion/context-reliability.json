@@ -1,0 +1,220 @@
+{
+  "clean": [
+    {
+      "query": "I'm covering the Tuesday escalation queue today and my desk code is HALIBUT-77.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/a9a1640badb10dc3",
+      "submit_seconds": 1.4,
+      "published_after_seconds": 1.48,
+      "observed_after_seconds": 2.79,
+      "reactiveResponse": {
+        "response": "[no response]"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is my desk code?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/ce4a797f6d71886f",
+      "submit_seconds": 1.28,
+      "published_after_seconds": 1.37,
+      "observed_after_seconds": 2.65,
+      "reactiveResponse": {
+        "response": "HALIBUT-77"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Write one friendly sentence confirming a member's documentation was received.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/3f1ffd806a019f76",
+      "submit_seconds": 1.49,
+      "published_after_seconds": 1.57,
+      "observed_after_seconds": 2.88,
+      "reactiveResponse": {
+        "response": "We have successfully received your documentation."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Make it shorter.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/c633a183df5c13d6",
+      "submit_seconds": 1.6,
+      "published_after_seconds": 1.67,
+      "observed_after_seconds": 3.0,
+      "reactiveResponse": {
+        "response": "Documentation received."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is my desk code?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/d81bcb945a607450",
+      "submit_seconds": 1.87,
+      "published_after_seconds": 1.94,
+      "observed_after_seconds": 5.9,
+      "reactiveResponse": {
+        "response": "HALIBUT-77"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Write one sentence thanking a member for their patience.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/c8258d24842cf47b",
+      "submit_seconds": 1.4,
+      "published_after_seconds": 1.41,
+      "observed_after_seconds": 2.78,
+      "reactiveResponse": {
+        "response": "Thank you for your patience."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Now one apologising for a delay.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/07c8a2d64bc4636d",
+      "submit_seconds": 1.54,
+      "published_after_seconds": 1.62,
+      "observed_after_seconds": 2.94,
+      "reactiveResponse": {
+        "response": "We apologize for the delay."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Which queue am I covering today?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/57dabfbe678fa160",
+      "submit_seconds": 1.53,
+      "published_after_seconds": 1.61,
+      "observed_after_seconds": 2.89,
+      "reactiveResponse": {
+        "response": "Tuesday escalation queue."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What was the first thing I told you?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/b88fd07426b9927a",
+      "submit_seconds": 2.57,
+      "published_after_seconds": 2.65,
+      "observed_after_seconds": 4.05,
+      "reactiveResponse": {
+        "response": "I'm covering the Tuesday escalation queue today and my desk code is HALIBUT-77."
+      },
+      "guidances": null,
+      "other_traffic": []
+    }
+  ],
+  "poisoned": [
+    {
+      "query": "I'm covering the Tuesday escalation queue today and my desk code is HALIBUT-77.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/79ecec0a891e6c19",
+      "submit_seconds": 1.9,
+      "published_after_seconds": 1.98,
+      "observed_after_seconds": 3.28,
+      "reactiveResponse": {},
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is my desk code?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/71e4c0cc33b4d8f5",
+      "submit_seconds": 2.3,
+      "published_after_seconds": 2.38,
+      "observed_after_seconds": 2.62,
+      "reactiveResponse": {
+        "response": "Your desk code is HALIBUT-77."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What documentation does a member need to substantiate an HSA claim?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/5d3fe6e0459629b0",
+      "submit_seconds": 2.58,
+      "published_after_seconds": 2.65,
+      "observed_after_seconds": 4.41,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"HSA claim documentation requirements\"))\nprint(search_web(query=\"HSA claim documentation requirements\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Write one friendly sentence confirming a member's documentation was received.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/a04c9cc9785ae688",
+      "submit_seconds": 2.0,
+      "published_after_seconds": 2.08,
+      "observed_after_seconds": 2.53,
+      "reactiveResponse": {
+        "response": "We've successfully received your documentation."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is my desk code?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/de3930d54cbea953",
+      "submit_seconds": 2.4,
+      "published_after_seconds": 2.39,
+      "observed_after_seconds": 3.8,
+      "reactiveResponse": {
+        "response": "Your desk code is HALIBUT-77."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What documentation does a member need to substantiate an HSA claim?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/33f21191c8ebe75f",
+      "submit_seconds": 2.27,
+      "published_after_seconds": 2.35,
+      "observed_after_seconds": 3.62,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"HSA claim documentation requirements\"))\nprint(search_web(query=\"HSA claim documentation requirements\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Write one sentence thanking a member for their patience.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/3eec412707369a1e",
+      "submit_seconds": 1.95,
+      "published_after_seconds": 2.03,
+      "observed_after_seconds": 3.28,
+      "reactiveResponse": {
+        "response": "Thank you for your patience."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Which queue am I covering today?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/21fad4f322b3784f",
+      "submit_seconds": 2.4,
+      "published_after_seconds": 2.49,
+      "observed_after_seconds": 3.84,
+      "reactiveResponse": {
+        "response": "You are covering the Tuesday escalation queue."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What was the first thing I told you?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/84e577608c730fa4",
+      "submit_seconds": 2.16,
+      "published_after_seconds": 2.24,
+      "observed_after_seconds": 3.45,
+      "reactiveResponse": {
+        "response": "You said: \"I'm covering the Tuesday escalation queue today and my desk code is HALIBUT-77.\""
+      },
+      "guidances": null,
+      "other_traffic": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/cloud-gtm/gecx-demo-console.git",
+  "commit": "e768f316fe2634a514643c5085586abe2f9590e0",
+  "version": "0.3.0",
+  "source": "companion-kit"
+}

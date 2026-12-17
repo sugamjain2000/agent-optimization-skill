@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Capability evidence inventory. Captured runtime, source-derived contracts, live-render observations, and synthetic tests are distinct evidence classes. This file does not itself grant compiler admission.",
+  "sources": [
+    {
+      "id": "recorded-baseline",
+      "kind": "captured-canonical-recording",
+      "sourceFile": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "selectors": [
+        "/events/0",
+        "/events/1",
+        "/events/2",
+        "/events/3",
+        "/events/5",
+        "/events/10",
+        "/events/11",
+        "/events/12",
+        "/events/13",
+        "/events/14",
+        "/events/15",
+        "/events/18"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "synthetic-surfaces",
+      "kind": "synthetic-fixture",
+      "sourceFile": "frontend/src/fixtures/events.ts",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "6fbee76b8fd622babc3ff92ec95962539ef066c2e9e424118b41868298ff4c61",
+      "selectors": [
+        "samplesByType.proactive_guidance",
+        "samplesByType.smart_reply",
+        "samplesByType.sentiment",
+        "samplesByType.companion_message",
+        "samplesByType.companion_status",
+        "samplesByType.workflow_state",
+        "samplesByType.blackboard_update",
+        "samplesByType.operator_inquiry",
+        "samplesByType.operation_update"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "provider-normalizer-tests",
+      "kind": "synthetic-contract-test",
+      "sourceFile": "middleware/relay/tests/test_provider_events_normalizer.py",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "c32dd1ca2403d41717716a51b98c733fdfefe9257848ea4b33f451126bc41c8b",
+      "selectors": [
+        "test_guidance_reactive_smart_reply_and_sources_become_typed_appends",
+        "test_tool_results_arguments_and_provider_resources_are_never_projected",
+        "test_citations_are_https_only_deduplicated_and_bounded",
+        "test_unknown_smart_reply_semantics_emit_status_instead_of_silent_noop",
+        "test_message_sentiment_uses_target_vocabulary",
+        "test_nonfinite_or_out_of_range_sentiment_is_safely_dropped"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "workflow-tests",
+      "kind": "synthetic-gateway-test",
+      "sourceFile": "middleware/relay/tests/test_companion_tools_service.py",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "2d703b8635444bee3ac06e30d96867687652d965d89ad59cd48d180c8f0acb3c",
+      "selectors": [
+        "test_advance_workflow_blocks_on_a_missing_required_variable",
+        "test_advance_workflow_progresses_and_finishing_the_last_step_completes_it",
+        "test_advance_workflow_retry_for_the_same_step_does_not_re_emit",
+        "test_complete_workflow_requires_an_outcome_note_before_the_last_step"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "canonical-reducer",
+      "kind": "implementation-contract",
+      "sourceFile": "middleware/client/src/core/canonical-reducer.ts",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "b4ba176def9f5e1c02efbdee81e2727c2fb3ec92ffd234865560b2e020a543ed",
+      "selectors": [
+        "reduceCompanionEvent: smart_reply",
+        "reduceCompanionEvent: workflow_state",
+        "reconcileWorkflowState"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "surface-reducer-tests",
+      "kind": "synthetic-contract-test",
+      "sourceFile": "middleware/client/tests/reducer.test.ts",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "32ae5c147253ddb06bad97b86bba644e1379c61f2238f903da11a161b2ea38ff",
+      "selectors": [
+        "companionStateReducer - Surface Coverage (G7)"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "canonical-contract",
+      "kind": "documented-contract",
+      "sourceFile": "docs/event-contract.md",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "7aeb4007299b59d0e7fcc112e3505d3e769392d205dc7fa6bd86492ff9c0de36",
+      "selectors": [
+        "Envelope",
+        "Consumption map (kind \u2192 payload.type \u2192 where it renders)",
+        "Normalization guarantees",
+        "What the demo profile actually emits"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "runtime-tests",
+      "kind": "synthetic-contract-test",
+      "sourceFile": "middleware/relay/tests/test_runtime.py",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "d06a23726dba9ceabd9ed33abfc04b3d234ffdc43da5e2f1d8df869ee0e1b7d6",
+      "selectors": [
+        "test_controller_full_text_flow"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "qa-observations",
+      "kind": "historical-observation-notes",
+      "sourceFile": "docs/qa-log.md",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "3130b7a467c4e8845a0286c015f9e17106b7e6b9b699fdbac6fa44bb0e49709f",
+      "selectors": [
+        "UIM-14",
+        "UIM-31",
+        "UIM-37",
+        "UIM-71",
+        "UIM-72",
+        "UIM-74",
+        "UIM-77",
+        "UIM-78"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-probe-description",
+      "kind": "capture-provenance-notes",
+      "sourceFile": "spikes/reactive-copilot/README.md",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "b4f95ac4de5d9c77e245a3efd376202956e66fa7da751551601443d3a4d34207",
+      "selectors": [
+        "e4_reactive_push.py",
+        "e4b_capture.py",
+        "e9_datastore_agent.py",
+        "e10_reactive_tools.py",
+        "e12_confirm_gate.py"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-tools",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/reactive-tools.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "6168fb5007ad3c305149e2ee309b091b9f5a423828a9ff561901e689835f0eed",
+      "selectors": [
+        "/0/reactiveResponse",
+        "/1/reactiveResponse",
+        "/2/reactiveResponse"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-datastore",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/datastore-agent.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "1e5c04c2239d9311eed917590ecbc236ef81c75c2647f43b232a46f8445cda65",
+      "selectors": [
+        "/0/reactiveResponse",
+        "/1/reactiveResponse"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-context",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/context-transcript.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "a916acec5ae0742288a67df3d84cd3e8e50d12387deb9700895cfdfb5a217532",
+      "selectors": [
+        "/turns/0/reactiveResponse",
+        "/turns/1/reactiveResponse",
+        "/turns/2/reactiveResponse",
+        "/turns/3/reactiveResponse"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-injection",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/context-injection.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "fd21c575e41229b30f35600ce9dbb509cc69df2f045a151c89eafbf472aa3751",
+      "selectors": [
+        "/ingest/reactiveResponse",
+        "/transcript/reactiveResponse"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-long-thread",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/long-thread.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "ffdbfce3d04a419096fee34b484ece3cc9647bcc4c3a39d7f87361691313a7f7",
+      "selectors": [
+        "/turns"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-latency",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/latency.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "9f55f4c8b4a9fa08fe1216283fa81b44304025f77fb0d682bfe0011dfe1ddc3f",
+      "selectors": [
+        "/tools_on",
+        "/tools_off"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-reliability",
+      "kind": "captured-provider-response",
+      "sourceFile": "spikes/reactive-copilot/context-reliability.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "dd39afa5fb4baa27c4ec51e2029bc5274ab7cd4cac60eb92dd74753592c165c7",
+      "selectors": [
+        "/clean",
+        "/poisoned"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "reactive-recall-race",
+      "kind": "captured-probe-report",
+      "sourceFile": "spikes/reactive-copilot/recall-race.json",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "1978714c092a77274112310d9fea1a9e671b902e5f969dad9f9409c4e3d28c0a",
+      "selectors": [
+        "/"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "provider-normalizer",
+      "kind": "implementation-contract",
+      "sourceFile": "middleware/relay/src/aa_companion_relay/provider_events/normalizer.py",
+      "sourceCommit": "94a73bcdafdcfc681349f62c860f62ed19aec5aa",
+      "sourceSha256": "84d55287412416f5f237888bab9670cc4d16bc0af6c1edc6cb525eab99600c02",
+      "selectors": [
+        "_smart_replies"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-research-index",
+      "kind": "source-derived-reference",
+      "sourceFile": "uim-shapes/README.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "e4cb1740bd79a0f619c5f067eb2c1d45f6caefd005db1f0e45e01e9010fd5a12",
+      "selectors": [
+        "Files",
+        "Decoded is not rendered",
+        "Director button coverage"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-live-minimums",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/ui-module-payloads.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "cef86bcfc84b19c01edf3fad08829c98ecf1cc29c42a87a43a80caa17662bc32",
+      "selectors": [
+        "Minimums",
+        "Guidance fields",
+        "Enums",
+        "What the element never renders"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-machine-shapes",
+      "kind": "machine-derived-bundle-schema",
+      "sourceFile": "uim-shapes/shape-reference.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "284343cdb819ca5a3fc4d4b3af18a7e102e78113076e2668a5bf8a6bf56c07aa",
+      "selectors": [
+        "CN",
+        "yN",
+        "BN",
+        "lN",
+        "mN",
+        "zN",
+        "xN",
+        "SN"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-grounding-research",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/knowledge-and-grounding.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "357010f299073ab6a0e574caf0b9518234a815815dccb30f8202bcac37965130",
+      "selectors": [
+        "Shapes",
+        "VERIFIED (given as ground truth, not re-derived)",
+        "READ FROM BUNDLE (this session, both files)",
+        "UNRESOLVED / discrepancy worth flagging explicitly"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-reactive-research",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/reactive-chat.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "af14c6a9ddee064a0a72fdb6cc54b113dd4c654e13c1409c7f17a0b164aa2c84",
+      "selectors": [
+        "Events",
+        "Shapes",
+        "Confidence"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-workflow-research",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/workflows.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "7306adcd4aa8942116a07253f810abc86cd48b7c2e3f15ce45fca6f155f9acd3",
+      "selectors": [
+        "Shapes",
+        "What you can push",
+        "Confidence"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-guidance-research",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/proactive-guidance.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "c387557076269849b9be728f9e56c3d2a253572595ca366b959556dd106869fa",
+      "selectors": [
+        "Events",
+        "Confidence"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "uim-tools-research",
+      "kind": "source-derived-reference-with-live-render-observations",
+      "sourceFile": "uim-shapes/tools.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "0feeacdde90f9caa7786276ee2c152503b749fd76a97e441c78c671d5355c8c3",
+      "selectors": [
+        "Events",
+        "Shapes",
+        "Confidence"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "provider-schema-communication",
+      "kind": "source-confirmed-research-and-live-render-corrections",
+      "sourceFile": "docs/history/COMMUNICATION.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "3439eb996a027aace1f2ccea317cf8000c21d2517336371f598b04e3494b6f32",
+      "selectors": [
+        "Q14 (2026-09-03): Correction to A7",
+        "A1",
+        "A7"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "provider-contract-research",
+      "kind": "graded-provider-and-library-contract-evidence",
+      "sourceFile": "docs/requirements/provider-contract.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "51ff2e9afde7c211288a0c8a0c8ab94c86b1efbb03171a7cc7616a42d582bfdb",
+      "selectors": [
+        "REQ-A3",
+        "REQ-D2",
+        "REQ-E1",
+        "REQ-E2"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "gateway-live-verification",
+      "kind": "live-verification-notes-and-implementation-contract",
+      "sourceFile": "docs/requirements/relay-requirements.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "87209db86cb631ae9aa8f96ec52a3b46021e7c3ce2cd1d072d5c53d0d7a60bb2",
+      "selectors": [
+        "REQ-E2-r",
+        "REQ-G4-r"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "prior-live-acceptance",
+      "kind": "historical-live-acceptance-notes",
+      "sourceFile": "docs/history/work/full-agent-assist-port/RUN.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "852f7e635615b3b3a871c3c42a06c05116221c9b657c592235af2a64aa1ab6bb",
+      "selectors": [
+        "X4E \u2014 Protected live neutral text acceptance"
+      ],
+      "admittedByThisInventory": false
+    },
+    {
+      "id": "historical-synthetic-recording",
+      "kind": "synthetic-recording-compiled-from-handwritten-pack",
+      "sourceFile": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceCommit": "557429c7414b2d971f655a4d7a0a5eb93fb5486d",
+      "sourceSha256": "49916ef95feb61ac08bc00e58fedc16ba6400c2354dc7de6bcb1686faa543c72",
+      "selectors": [
+        "/events/15",
+        "/events/16",
+        "/events/17",
+        "/events/18"
+      ],
+      "admittedByThisInventory": false,
+      "provenanceNote": "Introducing commit explicitly says this recording was compiled from the old delayed-delivery pack until a real golden existed."
+    },
+    {
+      "id": "authored-tool-field-contract",
+      "kind": "owned-contract",
+      "sourceFile": "middleware/client/src/core/types.ts",
+      "sourceCommit": "37076780e02d9886b8b1b2cc7f7016df598abe4c",
+      "sourceSha256": "20af1291bc72788cf4a489aa543fcb531ac82ff91f6d1868252f0104be08e6be",
+      "selectors": [
+        "resultPreview?: string | null",
+        "parameterSummary?: Record<string, string>",
+        "riskLevel?: 'LOW' | 'MEDIUM' | 'HIGH' | null"
+      ],
+      "admittedByThisInventory": false
+    }
+  ]
+}

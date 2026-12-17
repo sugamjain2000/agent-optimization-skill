@@ -1,0 +1,52 @@
+schemaVersion: 1
+scope: Native agent-assist-companion-agent mounted by companion-kit/uim
+meaning: Replay does not qualify Google generation or business execution.
+capabilities:
+  - id: guidance
+    scenario: guided-assistance
+    status: automated
+    checks: [title, next-step text, suggested wording, successive guidance, reset]
+  - id: private-knowledge
+    scenario: knowledge-answer
+    status: automated
+    checks: [native inquiry HTTP request, replay answer, document citation, default collapse, expand]
+  - id: tool-approval
+    scenario: reviewed-action
+    status: automated
+    checks: [native Run, approval payload, recorded completion receipt]
+  - id: theme
+    scenario: guided-assistance
+    status: partial
+    checks: [host light-to-dark change]
+    remaining: [native-to-host change, System preference changes, unsent draft preservation]
+  - id: suggested-reply
+    status: planned
+    remaining: [native click, composer populated, no automatic send]
+  - id: edited-approval
+    scenario: connector-approval
+    status: partial
+    checks: [native parameter editing, exact edited values sent, cancel edit]
+    remaining: [native duplicate submission]
+  - id: tool-lifecycle
+    status: planned
+    remaining: [running, failure, retry, cancellation, reactive-owned tools]
+  - id: reactive-lifecycle
+    status: planned
+    remaining: [incremental updates, follow-up, timeout, error, recovery, no proactive leakage]
+  - id: citations
+    status: partial
+    remaining: [web source, multiple sources, disclosure choice survives updates, long labels]
+  - id: lifecycle
+    status: partial
+    remaining: [deduplication, out-of-order input, cursor reconnect, disposal during loading, inactive ownership]
+  - id: summary
+    scenario: connector-persistence
+    status: partial
+    checks: [native request, supplied summary, repeated snapshot deduplication, reset]
+    remaining: [generation error]
+  - id: workflow
+    status: contract-investigation
+    remaining: [establish native input and control contract before claiming coverage]
+  - id: other-google-modules
+    status: out-of-scope
+    note: Separate transcript, translation, smart-reply modules and container-v2 are not the mounted Companion component.

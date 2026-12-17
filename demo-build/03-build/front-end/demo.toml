@@ -1,0 +1,7 @@
+id = "customer-demo"
+display_name = "[Customer Name]"
+persona = { name = "[Customer persona]", member_id = "DEMO-001", plan = "[Customer context]" }
+
+[assist_view]
+default = "google-ui-modules"
+allow_switch = true

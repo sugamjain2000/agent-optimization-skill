@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "eventDelayMs": 500,
+  "draftMs": 1200,
+  "sendMs": 250,
+  "beats": [
+    {
+      "beat": 6,
+      "actions": [
+        {
+          "kind": "tab",
+          "target": "reactive",
+          "atMs": 500
+        }
+      ]
+    },
+    {
+      "beat": 8,
+      "actions": [
+        {
+          "kind": "tab",
+          "target": "proactive",
+          "atMs": 0
+        }
+      ]
+    },
+    {
+      "beat": 11,
+      "actions": [
+        {
+          "kind": "approve",
+          "atMs": 0
+        }
+      ]
+    },
+    {
+      "beat": 12,
+      "actions": [
+        {
+          "kind": "tab",
+          "target": "summary",
+          "atMs": 500
+        }
+      ]
+    },
+    {
+      "beat": 13,
+      "actions": [
+        {
+          "kind": "create-summary",
+          "atMs": 750
+        }
+      ]
+    }
+  ]
+}

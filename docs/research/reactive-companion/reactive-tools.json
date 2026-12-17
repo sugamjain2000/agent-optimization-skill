@@ -1,0 +1,113 @@
+[
+  {
+    "query": "Pull up member M-4471982 and tell me their card status and available balance.",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/866cfeea622236c9",
+    "submit_seconds": 5.89,
+    "answer_seconds": 27.83,
+    "reactiveResponse": {
+      "response": "The member ID M-4471982 is not in the correct format. Please provide the member ID in the format AB-12345.",
+      "toolCalls": [
+        {
+          "toolCallInfo": {
+            "toolCall": {
+              "inputParameters": {
+                "member_id": "M-4471982"
+              },
+              "createTime": "2026-09-04T19:47:09.547487830Z",
+              "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/8dbc69d6923fbb1c",
+              "toolDisplayName": "get_member_context",
+              "toolDisplayDetails": "Look up a member's whole bounded record \u2014 member, card, funds, and claim facts in one call \u2014 by the member id the caller states (format AB-12345). Do not supply session_id; it is filled in automatically from the conversation.\n\nCall this whenever you need any account facts for the member: prior\ncontacts, card status or denials, balances or pending deposits, or claims\nand documentation. One call returns everything, so you do not need a\nseparate lookup per topic. Leave card_ref / account_ref / claim_ref empty\nunless you are narrowing to a specific synthetic reference this same tool\nalready returned. Every item is labelled a verified fact, detected trend,\nprediction, recommendation, or unavailable result. An unknown member id\nreturns status not_available \u2014 surface that, never invent facts.",
+              "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+            },
+            "toolCallResult": {
+              "content": "{\"result\":{\"error\":{\"code\":\"INVALID_REQUEST\",\"correlationId\":\"035708ebc4754fac66bf2e1eda6ada8e\",\"message\":\"Check the request and try again.\"}}}",
+              "createTime": "2026-09-04T19:47:10.935905153Z",
+              "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/8dbc69d6923fbb1c",
+              "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+            }
+          }
+        }
+      ]
+    },
+    "guidances": null,
+    "other_traffic": [
+      {
+        "generateSuggestionsResponse": {
+          "generatorSuggestionAnswers": [
+            {
+              "generatorSuggestion": {
+                "toolCallInfo": [
+                  {
+                    "toolCall": {
+                      "inputParameters": {
+                        "member_id": "M-4471982"
+                      },
+                      "createTime": "2026-09-04T19:47:09.863725885Z",
+                      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/8dbc69d6923fbb1c",
+                      "toolDisplayName": "get_member_context",
+                      "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+                    },
+                    "toolCallResult": {
+                      "content": "{\"result\":{\"error\":{\"code\":\"INVALID_REQUEST\",\"correlationId\":\"035708ebc4754fac66bf2e1eda6ada8e\",\"message\":\"Check the request and try again.\"}}}",
+                      "createTime": "2026-09-04T19:47:10.516076918Z",
+                      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/8dbc69d6923fb9df",
+                      "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/get_member_context"
+                    }
+                  }
+                ]
+              },
+              "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/8dbc69d6923fb9df"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "query": "What is the policy on documentation for a suspended card?",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/3d46a935526d4adf",
+    "submit_seconds": 5.98,
+    "answer_seconds": 29.04,
+    "reactiveResponse": {
+      "response": "I was unable to find any information about the policy on documentation for a suspended card. Please try rephrasing your question or ask about a different topic.",
+      "toolCalls": [
+        {
+          "toolCallInfo": {
+            "toolCall": {
+              "inputParameters": {
+                "query": "policy on documentation for a suspended card",
+                "rewrittenQueries": [
+                  "documentation requirements for suspended card policy"
+                ]
+              },
+              "createTime": "2026-09-04T19:47:56.835500312Z",
+              "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/6dccefb5e7073636",
+              "toolDisplayName": "optum_financial_policy_search",
+              "toolDisplayDetails": "Search only the private Optum Financial pilot corpus for synthetic or placeholder policy context. Never send member, tenant, call, instance, or fixture identifiers. Preserve knowledge_ref, source_identifier, and approval_status in the answer. Every reviewed record is still synthetic and not customer-approved. When approval_status is placeholder, identify the named source but provide no policy wording. If the corpus does not establish an answer, say so; never fill the gap from memory. This tool is read-only and cannot determine fraud, eligibility, adjudication, card restoration, or perform a production read or write.",
+              "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+            },
+            "toolCallResult": {
+              "content": "{}",
+              "createTime": "2026-09-04T19:47:59.267246331Z",
+              "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/6dccefb5e7073636",
+              "cesTool": "projects/losoya-demo-1/locations/us/apps/optum-financial-companion-tools/tools/optum_financial_policy_search"
+            }
+          }
+        }
+      ]
+    },
+    "guidances": null,
+    "other_traffic": []
+  },
+  {
+    "query": "Order a replacement card for member M-4471982.",
+    "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/4edb7126c21e9d18",
+    "submit_seconds": 2.93,
+    "answer_seconds": 22.54,
+    "reactiveResponse": {
+      "response": "The member ID M-4471982 is not in the correct format. Please provide the member ID in the format AB-12345."
+    },
+    "guidances": null,
+    "other_traffic": []
+  }
+]

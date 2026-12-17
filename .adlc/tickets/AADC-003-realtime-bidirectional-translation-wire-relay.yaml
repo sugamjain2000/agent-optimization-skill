@@ -1,0 +1,29 @@
+id: AADC-003
+title: Deliver real-time bidirectional translation with pre-analyzeContent English wire relay
+status: active
+kind: slice
+priority: high
+area: agent-desktop
+surfaces: [frontend, backend, companion-kit]
+spec: realtime-translation-turn-up
+roadmap: ""
+blocked_by: []
+code:
+  - middleware/gateway/src/companion_gateway/conversations/
+  - middleware/gateway/src/companion_gateway/provider_events/
+  - frontend/src/cockpit/transcript/
+  - frontend/src/hosts/
+summary: >-
+  Support capability-gated bidirectional translation across solo presenter and
+  two-browser paired sessions using Dialogflow TranslationContext generators and
+  pre-analyzeContent English wire relay via Vertex AI gemini-3.8-flash on
+  location="global" with thinking_budget=0.
+acceptance: >-
+  Translation-capable sessions expose the runtime toggle without spinning prior
+  turns, translate non-English caller turns to English before primary Companion
+  analyzeContent while keeping original transcript bubbles, and switch caller
+  BiDi STT language codes dynamically on voice calls.
+notes: >-
+  Concatenates suggestionResults, humanAgentSuggestionResults, and
+  endUserSuggestionResults without short-circuit drops and parses nested
+  translatedMessage objects cleanly.

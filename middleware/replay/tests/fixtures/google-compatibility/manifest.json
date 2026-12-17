@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "packageId": "replay-google-compatibility",
+  "displayName": "Google Reference",
+  "description": "Scripted compatibility rehearsal of the existing EXEC starter story.",
+  "initialPosition": -1,
+  "disclaimer": "Scripted fictional replay. No live customer policy or provider handoff is requested.",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Scenario",
+        "value": "Recent charge support"
+      }
+    ],
+    "activity": [
+      "Scripted starter story",
+      "No connected customer account"
+    ]
+  },
+  "replayId": "72eb45d8-ec62-448f-8822-c44d380b9b34",
+  "source": {
+    "kind": "authored",
+    "frames": "click-thru.json",
+    "story": "companion-story.md"
+  },
+  "presentation": "presentation.json"
+}

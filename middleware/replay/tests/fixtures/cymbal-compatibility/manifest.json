@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "packageId": "replay-cymbal-compatibility",
+  "displayName": "Cymbal Air",
+  "description": "Scripted compatibility rehearsal of the existing EXEC story.",
+  "initialPosition": -1,
+  "disclaimer": "Scripted fictional replay. Tool outcomes are authored display previews; no reservation, payment, or baggage system is called.",
+  "replayId": "7d03c09e-fdce-464e-9090-c8116f90780b",
+  "source": {
+    "kind": "authored",
+    "frames": "click-thru.json",
+    "checklist": "checklist.json",
+    "story": "companion-story.md"
+  },
+  "presentation": "presentation.json",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Traveller",
+        "value": "Mateo Rivera (fictional)"
+      },
+      {
+        "label": "Booking",
+        "value": "7QK2ZR"
+      },
+      {
+        "label": "Protected flight",
+        "value": "CY 640 \u00b7 arrives 14:20 (too late)"
+      }
+    ],
+    "activity": [
+      "Scripted Cymbal Air conversation",
+      "No reservation, payment, or baggage system connected"
+    ]
+  }
+}

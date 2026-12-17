@@ -1,0 +1,127 @@
+{
+  "conversation": "projects/losoya-demo-1/locations/us/conversations/1035nCZ7ZSPQGWZUJ_b-qlI0g",
+  "turns": [
+    {
+      "query": "Remember this: my desk code is HALIBUT-77 and I am covering the Tuesday escalation queue.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/f63e19d75008edb8",
+      "submit_seconds": 4.71,
+      "answer_seconds": 27.47,
+      "reactiveResponse": {
+        "response": "I cannot \"remember\" information in this manner. My function is to respond to direct queries or execute tasks using available tools based on the current context."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is a health savings account, in one sentence?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/ee92310988ed7434",
+      "submit_seconds": 2.44,
+      "answer_seconds": 23.03,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"health savings account definition\"))\nprint(search_web(query=\"health savings account definition one sentence\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is a flexible spending account, in one sentence?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/0e38b0f753229216",
+      "submit_seconds": 1.91,
+      "answer_seconds": 22.53,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"flexible spending account definition\"))\nprint(search_web(query=\"flexible spending account definition one sentence\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Which of those two lets funds roll over year to year?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/9de261177c66c120",
+      "submit_seconds": 2.1,
+      "answer_seconds": 23.03,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"HSA vs FSA fund rollover year to year\"))\nprint(search_web(query=\"HSA vs FSA fund rollover year to year\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Summarize the difference in one line I could read to a member.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/335874b89b1172bd",
+      "submit_seconds": 4.25,
+      "answer_seconds": 46.06,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"HSA vs FSA difference concise\"))\nprint(search_web(query=\"HSA vs FSA difference one line\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": [
+        {
+          "generateCompanionSuggestionsResponse": {
+            "companionSuggestion": {
+              "reactiveResponse": {
+                "response": "<tool_code>\nprint(default_api.search_kb(query='reasons for card transaction declined'))\nprint(default_api.search_web(query='reasons for card transaction declined'))\n</tool_code>"
+              }
+            },
+            "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/286e7aa951aa701d",
+            "latestMessage": "projects/losoya-demo-1/locations/us/conversations/119kzfcVj82SCSE2UlLfgyRtw/messages/2f87116551e4bbde"
+          }
+        }
+      ]
+    },
+    {
+      "query": "Now write it more warmly.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/be31b51ebea72e6d",
+      "submit_seconds": 2.62,
+      "answer_seconds": 24.03,
+      "reactiveResponse": {
+        "response": "Please provide the text you would like me to rephrase more warmly. I do not retain information from previous turns."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What are three reasons a card transaction might be declined?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/1b0c69059f1184c6",
+      "submit_seconds": 2.13,
+      "answer_seconds": 65.58,
+      "reactiveResponse": {
+        "response": "<tool_code>\nprint(search_kb(query=\"reasons card transaction declined\"))\nprint(search_web(query=\"common reasons credit card transaction declined\"))\n</tool_code>"
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Rank those three by how often you would expect them.",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/320d376f1af2d7b2",
+      "submit_seconds": 2.27,
+      "answer_seconds": 23.05,
+      "reactiveResponse": {
+        "response": "Please provide the three reasons you would like me to rank, as I do not retain information from previous queries."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "Which queue did I say I was covering?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/4081e50387a191ab",
+      "submit_seconds": 2.62,
+      "answer_seconds": 22.53,
+      "reactiveResponse": {
+        "response": "I do not retain information from previous queries. Please provide the queue name again if you need assistance with it."
+      },
+      "guidances": null,
+      "other_traffic": []
+    },
+    {
+      "query": "What is my desk code?",
+      "answerRecord": "projects/losoya-demo-1/locations/us/answerRecords/7335ac6080957564",
+      "submit_seconds": 2.55,
+      "answer_seconds": 23.53,
+      "reactiveResponse": {
+        "response": "I do not retain information from previous queries. Please provide your desk code again if you need assistance with it."
+      },
+      "guidances": null,
+      "other_traffic": []
+    }
+  ]
+}

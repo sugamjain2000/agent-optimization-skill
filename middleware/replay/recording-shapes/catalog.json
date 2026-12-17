@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "shapes": [
+    {
+      "id": "transcript",
+      "origin": "provider",
+      "frameFields": [
+        "caller",
+        "agent"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        1,
+        4
+      ],
+      "allowedFields": [
+        "caller",
+        "agent"
+      ],
+      "fixedValues": {},
+      "substitutions": [
+        "messageId",
+        "text"
+      ]
+    },
+    {
+      "id": "guidance",
+      "origin": "provider",
+      "frameFields": [
+        "guidance"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        2,
+        7,
+        11,
+        19
+      ],
+      "allowedFields": [
+        "guidance.title",
+        "guidance.action",
+        "guidance.reply",
+        "guidance.steps",
+        "guidance.when"
+      ],
+      "fixedValues": {
+        "suggestedAction.state": "NOT_STARTED"
+      },
+      "substitutions": [
+        "guidanceId",
+        "contentId",
+        "title",
+        "suggestedReply.text",
+        "suggestedAction.guideline",
+        "instructionSource.actions",
+        "instructionSource.condition",
+        "instructionSource.playbookName"
+      ]
+    },
+    {
+      "id": "workflow-start",
+      "origin": "gateway",
+      "frameFields": [
+        "checklist"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        6
+      ],
+      "allowedFields": [
+        "checklist.step",
+        "checklist.state",
+        "checklist.collect"
+      ],
+      "fixedValues": {
+        "workflow.executionState": "RUNNING"
+      },
+      "substitutions": [
+        "workflow.workflowId",
+        "workflow.workflowDisplayName",
+        "workflow.steps",
+        "workflow.activeStepId"
+      ]
+    },
+    {
+      "id": "confirmed-tool",
+      "origin": "gateway",
+      "frameFields": [
+        "tool"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "allowedFields": [
+        "tool.ref",
+        "tool.pattern",
+        "tool.name",
+        "tool.label",
+        "tool.state",
+        "tool.description",
+        "tool.inputs",
+        "tool.result"
+      ],
+      "fixedValues": {
+        "gate.status": "PENDING",
+        "gate.riskLevel": null
+      },
+      "substitutions": [
+        "execution.executionId",
+        "execution.displayName",
+        "execution.action",
+        "execution.toolDescription",
+        "execution.parameterSummary",
+        "execution.resultPreview",
+        "execution.executedAt",
+        "gate.id",
+        "gate.gateId",
+        "gate.executionId",
+        "gate.actionDescription",
+        "gate.timestamp"
+      ],
+      "pattern": "confirmed-tool",
+      "stateTransitions": [
+        [
+          "NEEDS_CONFIRMATION",
+          "RUNNING"
+        ],
+        [
+          "RUNNING",
+          "COMPLETED"
+        ]
+      ],
+      "safeInputKeys": [
+        "member_id"
+      ],
+      "safeResultKeys": [
+        "card_ref",
+        "reason",
+        "status"
+      ],
+      "masking": "preserve-observed",
+      "attachedGuidance": true
+    },
+    {
+      "id": "readonly-tool",
+      "origin": "provider",
+      "frameFields": [
+        "tool"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        2,
+        3
+      ],
+      "allowedFields": [
+        "tool.ref",
+        "tool.pattern",
+        "tool.name",
+        "tool.label",
+        "tool.state",
+        "tool.description",
+        "tool.inputs"
+      ],
+      "fixedValues": {
+        "execution.state": "COMPLETED",
+        "execution.resultPreview": null
+      },
+      "substitutions": [
+        "execution.executionId",
+        "execution.displayName",
+        "execution.action",
+        "execution.toolDescription",
+        "execution.parameterSummary"
+      ],
+      "pattern": "readonly-tool",
+      "stateTransitions": [],
+      "safeInputKeys": [
+        "member_id"
+      ],
+      "safeResultKeys": [],
+      "masking": "preserve-observed",
+      "attachedGuidance": true
+    },
+    {
+      "id": "summary",
+      "origin": "provider",
+      "frameFields": [
+        "summary"
+      ],
+      "evidenceFile": "sources/declined-card.json",
+      "sourceCommit": "fa9ee4dec1fd39f2f26287b7e9df3ad99963a3c8",
+      "sourceRecording": "packages/cymbal-health/recordings/declined-card.json",
+      "sourceSha256": "107eb54bc2f7893f90d6efb5b7eb6f62bc68e4c428f6449310e3980617a38bc0",
+      "sequences": [
+        16
+      ],
+      "allowedFields": [
+        "summary.sections"
+      ],
+      "fixedValues": {
+        "generator": "agent-assist"
+      },
+      "substitutions": [
+        "summaryId",
+        "sections"
+      ]
+    }
+  ],
+  "contractSources": [
+    {
+      "id": "module-live",
+      "evidenceClass": "module-live-probe",
+      "evidenceFile": "sources/contracts/module-live.md",
+      "sourceFile": "uim-shapes/ui-module-payloads.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "cef86bcfc84b19c01edf3fad08829c98ecf1cc29c42a87a43a80caa17662bc32",
+      "selectors": [
+        "Verified 2026-09-03",
+        "Reactive answer",
+        "Failed tool",
+        "Workflow panel"
+      ]
+    },
+    {
+      "id": "grounding-shapes",
+      "evidenceClass": "module-bundle",
+      "evidenceFile": "sources/contracts/grounding-shapes.md",
+      "sourceFile": "uim-shapes/knowledge-and-grounding.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "357010f299073ab6a0e574caf0b9518234a815815dccb30f8202bcac37965130",
+      "selectors": [
+        "knowledgeArticleUrl",
+        "suggestedQueriesAndAnswers",
+        "groundingChunkIndices"
+      ]
+    },
+    {
+      "id": "owned-events",
+      "evidenceClass": "owned-contract",
+      "evidenceFile": "sources/contracts/owned-events.md",
+      "sourceFile": "docs/event-contract.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "7aeb4007299b59d0e7fcc112e3505d3e769392d205dc7fa6bd86492ff9c0de36",
+      "selectors": [
+        "operator_inquiry",
+        "operation_update",
+        "blackboard_update",
+        "smart_reply",
+        "sentiment",
+        "companion_status"
+      ]
+    },
+    {
+      "id": "gateway-workflow",
+      "evidenceClass": "owned-contract",
+      "evidenceFile": "sources/contracts/gateway-workflow.md",
+      "sourceFile": "docs/requirements/relay-requirements.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "87209db86cb631ae9aa8f96ec52a3b46021e7c3ce2cd1d072d5c53d0d7a60bb2",
+      "selectors": [
+        "REQ-E2-r",
+        "presence-only step validation",
+        "walkthrough to completion marks"
+      ]
+    },
+    {
+      "id": "kit-reducer",
+      "evidenceClass": "owned-contract",
+      "evidenceFile": "sources/contracts/kit-reducer.ts",
+      "sourceFile": "middleware/client/src/core/canonical-reducer.ts",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "737e41fda8c144d5894f4e787af26ded86638855b02a667bd48aa8910b814974",
+      "selectors": [
+        "case 'smart_reply':",
+        "nextState.smartReplies = payload.replies",
+        "case 'blackboard_update':"
+      ]
+    },
+    {
+      "id": "tool-contract",
+      "evidenceClass": "provider-probe",
+      "evidenceFile": "sources/contracts/tool-contract.md",
+      "sourceFile": "docs/requirements/provider-contract.md",
+      "sourceCommit": "b828f76568eaadb483c590fb5a55f2cc16279e8c",
+      "sourceSha256": "51ff2e9afde7c211288a0c8a0c8ab94c86b1efbb03171a7cc7616a42d582bfdb",
+      "selectors": [
+        "REQ-C2",
+        "REQ-C4",
+        "REQ-I9",
+        "REQ-I10"
+      ]
+    },
+    {
+      "id": "tool-display-fields",
+      "evidenceClass": "owned-contract",
+      "evidenceFile": "sources/contracts/tool-display-types.ts",
+      "sourceFile": "middleware/client/src/core/types.ts",
+      "sourceCommit": "37076780e02d9886b8b1b2cc7f7016df598abe4c",
+      "sourceSha256": "20af1291bc72788cf4a489aa543fcb531ac82ff91f6d1868252f0104be08e6be",
+      "selectors": [
+        "resultPreview?: string | null",
+        "parameterSummary?: Record<string, string>",
+        "riskLevel?: 'LOW' | 'MEDIUM' | 'HIGH' | null"
+      ]
+    }
+  ],
+  "contractShapes": [
+    {
+      "id": "guidance-details",
+      "origin": "module-contract",
+      "sourceIds": [
+        "module-live",
+        "grounding-shapes"
+      ],
+      "allowedFields": [
+        "guidance.cites",
+        "guidance.asks"
+      ]
+    },
+    {
+      "id": "reactive",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "module-live",
+        "grounding-shapes",
+        "owned-events"
+      ],
+      "allowedFields": [
+        "ask",
+        "answer",
+        "cites"
+      ]
+    },
+    {
+      "id": "workflow-progression",
+      "origin": "gateway-owned",
+      "sourceIds": [
+        "gateway-workflow",
+        "module-live"
+      ],
+      "allowedFields": [
+        "checklist.step",
+        "checklist.state",
+        "checklist.collect"
+      ]
+    },
+    {
+      "id": "blackboard",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "owned-events",
+        "kit-reducer"
+      ],
+      "allowedFields": [
+        "chips"
+      ]
+    },
+    {
+      "id": "smart-replies",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "owned-events",
+        "kit-reducer"
+      ],
+      "allowedFields": [
+        "smartReplies"
+      ]
+    },
+    {
+      "id": "sentiment",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "owned-events"
+      ],
+      "allowedFields": [
+        "sentiment"
+      ]
+    },
+    {
+      "id": "notices",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "owned-events"
+      ],
+      "allowedFields": [
+        "statuses"
+      ]
+    },
+    {
+      "id": "tool-failure",
+      "origin": "module-contract",
+      "sourceIds": [
+        "module-live",
+        "tool-contract"
+      ],
+      "allowedFields": [
+        "tool.error",
+        "tool.retryable",
+        "tool.state"
+      ]
+    },
+    {
+      "id": "reactive-tools",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "module-live",
+        "tool-contract",
+        "owned-events"
+      ],
+      "allowedFields": [
+        "ask",
+        "answer",
+        "tool"
+      ]
+    },
+    {
+      "id": "authored-tool-display",
+      "origin": "kit-owned",
+      "sourceIds": [
+        "tool-display-fields"
+      ],
+      "allowedFields": [
+        "tool.inputs",
+        "tool.resultPreview",
+        "tool.risk",
+        "tool.name"
+      ]
+    }
+  ]
+}

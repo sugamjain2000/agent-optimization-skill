@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "id": "connector-approval",
+  "title": "Connector path tool approval",
+  "steps": [
+    {
+      "label": "Conversation started (lifecycle push before the browser joins)",
+      "speaker": "Customer",
+      "text": "I never got my replacement card.",
+      "socketEvents": [
+        {
+          "data_type": "conversation-lifecycle-event",
+          "data": {
+            "type": "CONVERSATION_STARTED",
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Bind the conversation",
+      "bind": true
+    },
+    {
+      "label": "Guidance proposes a reviewed card replacement",
+      "socketEvents": [
+        {
+          "data_type": "human-agent-assistant-event",
+          "data": {
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call",
+            "participant": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/participants/customer",
+            "suggestionResults": [
+              {
+                "generateCompanionSuggestionsResponse": {
+                  "answerRecord": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/answerRecords/harness-rec-1",
+                  "companionSuggestion": {
+                    "guidances": [
+                      {
+                        "suggestedAction": "Confirm the mailing address, then order the replacement.",
+                        "instructionSource": {
+                          "displayName": "Missing replacement: reorder",
+                          "condition": "A replacement card was mailed but never arrived.",
+                          "actions": [
+                            {
+                              "description": "Confirm the mailing address, then order the replacement."
+                            }
+                          ]
+                        },
+                        "toolCalls": [
+                          {
+                            "toolCallInfo": {
+                              "toolCall": {
+                                "action": "order_new_card",
+                                "state": "NEEDS_CONFIRMATION",
+                                "toolDisplayName": "Request a replacement card",
+                                "inputParameters": {
+                                  "member_id": "OF-55182",
+                                  "card_last4": "7392",
+                                  "reason": "Original replacement never arrived"
+                                },
+                                "createTime": "2026-09-15T13:00:00Z",
+                                "cesToolset": "projects/cymbal-harness/locations/us-central1/apps/aa-companion-voice-tools/toolsets/optum_financial_context",
+                                "answerRecord": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/answerRecords/tool-exec-1"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

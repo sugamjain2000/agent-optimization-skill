@@ -1,0 +1,28 @@
+# module: documentation-and-claims v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/glossary-healthcare.xml,
+# retargeted at the claim-documentation SOP. Ties to
+# docs/requirements/provider-contract.md REQ-E2 and
+# ../tools/claim-documentation-sop.md. Fill <package> placeholders
+# from the register; add no facts.
+- displayName: "Claim documentation: what's missing"
+  displayDetails: >-
+    Surfaces the exact reason a submitted document was rejected and the
+    specific fields the claim still needs, in plain terms, instead of
+    leaving the agent to reread a denial letter live.
+  condition: >-
+    The caller asks why a submitted document or receipt was rejected, or
+    what's needed to resubmit a claim.
+  actions:
+  - description: >-
+      Start the claim-documentation SOP and read the recorded rejection
+      reason back to the agent in plain language before anything else.
+  - description: >-
+      Name the specific fields the next submission needs, one at a time,
+      as the SOP's own step names them — never a generic "resubmit your
+      documents."
+
+# When to copy it
+# Copy when the register includes a claim-documentation or
+# resubmission use case with its own SOP in the fixture's sops.json. Rename
+# the field list in the second action to the package's own SOP step names
+# — never leave the reference wording in place.

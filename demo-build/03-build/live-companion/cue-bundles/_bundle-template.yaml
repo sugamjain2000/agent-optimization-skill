@@ -1,0 +1,36 @@
+# Replace placeholders. Single-word anchors only — live STT rewrites
+# connecting words mid-utterance. Chain steps with after_rule_id so a caller
+# cannot fire a later beat early.
+bundle_id: "[kebab-case-id]"
+display_name: "[Demo — Storyboard name]"
+description: "[What this deterministic walkthrough shows.]"
+rules:
+  - id: "[cue_rule_id]"
+    label: "[1. Step title shown in the watermark menu]"
+    match:
+      word: "[anchor-word]"
+      speaker: any
+      fire_once: true
+    emit:
+      - kind: guidance.upsert
+        payload:
+          title: "[Card title]"
+          suggested_action: "[What the agent should do.]"
+          suggested_reply: "[What the agent could say.]"
+          confidence: 0.9
+          sources:
+            - title: "[Source title]"
+              uri: "[https://kb.example/article]"
+  - id: "[cue_rule_id_2]"
+    label: "[2. Step title]"
+    match:
+      word: "[anchor-word-2]"
+      speaker: any
+      after_rule_id: "[cue_rule_id]"
+      fire_once: true
+    emit:
+      - kind: guidance.upsert
+        payload:
+          title: "[Card title]"
+          suggested_action: "[What the agent should do.]"
+          confidence: 0.9

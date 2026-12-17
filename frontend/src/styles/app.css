@@ -1,0 +1,30 @@
+@import "../design-system-gecx/gecx-theme.css";
+@import "tailwindcss";
+@import "tw-shimmer";
+@import "./tokens.css";
+
+/* Human conversation: compact turns, no offscreen placeholder height or
+   virtual-assistant turn spacing. These rules are scoped to the human
+   thread marker only — never to Google UIM surfaces — and must stay
+   unlayered so they can override the vendored theme's turn margins. */
+.gecx-human-thread [data-slot="aui_message-group"] {
+  @apply gap-y-3;
+}
+.gecx-human-thread [data-slot="aui_assistant-message-root"],
+.gecx-human-thread [data-slot="aui_user-message-root"] {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+  margin-block-end: 0;
+}
+/* The stock user turn reserves a minmax(72px, 1fr) rail for the action
+   bar. Human agent turns drop the fixed gutter: a flex row keeps the copy
+   action's left inset and caps the bubble like the caller side. */
+.gecx-human-thread [data-slot="aui_user-message-root"] {
+  @apply flex justify-end pl-8 pr-0;
+}
+.gecx-human-thread .aui-user-message-content-wrapper {
+  @apply w-fit max-w-5/6;
+}
+.gecx-human-thread [data-slot="aui_assistant-message-root"] {
+  padding-block-end: 0;
+}

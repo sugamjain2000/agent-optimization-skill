@@ -1,0 +1,27 @@
+# module: fraud-and-suspension v1 — status: draft
+# New in the Companion edition — no direct CX source module; generalised
+# from the Optum pilot's US-11 (fraud suspension) and US-12
+# (unsubstantiated-claim suspension). Fill <package> placeholders from the
+# register; add no facts.
+- displayName: "Suspension: report what the record says"
+  displayDetails: >-
+    Keeps the agent from turning a suspension flag or an unresolved-item
+    label into an assertion the record doesn't support.
+  condition: >-
+    The member's record shows a card, account, or claim suspension, or the
+    caller asks why something was flagged or paused.
+  actions:
+  - description: >-
+      Tell the agent to state only what the record's own status says, and
+      to say a trend, recommendation, or unavailable item is exactly that
+      — never a settled fact or a confirmed reason.
+  - description: >-
+      Tell the agent never to name or suggest a cause the record doesn't
+      state, including fraud, and to route a substantiation question to
+      the case-review path instead of guessing at one.
+
+# When to copy it
+# Copy when the brief carries a suspension or fraud-adjacent use case
+# (Optum's US-11/US-12 pattern). This is the one card in the folder with no
+# direct CX ancestor — write its condition from the register's own
+# suspension row, not from this file's wording.

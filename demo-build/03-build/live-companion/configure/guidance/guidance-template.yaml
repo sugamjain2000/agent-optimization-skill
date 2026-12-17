@@ -1,0 +1,6 @@
+# Replace placeholders, then assemble selected entries into a version's guidanceInstructions.
+- displayName: "[Guidance title]"
+  displayDetails: "[What this guidance helps the human agent do.]"
+  condition: "[Describe the conversation condition from the relevant requirement.]"
+  actions:
+    - description: "[Describe the assistance the human agent should receive.]"

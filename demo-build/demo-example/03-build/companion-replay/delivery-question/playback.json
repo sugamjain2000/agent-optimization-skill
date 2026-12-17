@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "eventDelayMs": 400,
+  "draftMs": 900,
+  "sendMs": 250,
+  "beats": [
+    {
+      "beat": 2,
+      "actions": [
+        {
+          "atMs": 1200,
+          "kind": "expand",
+          "target": "guidance"
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "actions": [
+        {
+          "atMs": 1500,
+          "kind": "expand",
+          "target": "workflow"
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "actions": [
+        {
+          "atMs": 2600,
+          "kind": "tab",
+          "target": "reactive"
+        },
+        {
+          "atMs": 3000,
+          "kind": "expand",
+          "target": "sources"
+        }
+      ]
+    },
+    {
+      "beat": 10,
+      "actions": [
+        {
+          "atMs": 4000,
+          "kind": "scroll",
+          "target": "assist",
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "beat": 14,
+      "actions": [
+        {
+          "atMs": 1000,
+          "kind": "tab",
+          "target": "summary"
+        }
+      ]
+    }
+  ]
+}

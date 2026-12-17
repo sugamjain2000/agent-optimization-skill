@@ -1,0 +1,29 @@
+id: AADC-002
+title: Enforce same-project GCP boundaries, streaming-first assist relay, and Gemini 3.x model hygiene
+status: active
+kind: slice
+priority: high
+area: administration
+surfaces: [backend, frontend, repo-tooling]
+spec: customer-tenant-provisioning-and-hygiene
+roadmap: ""
+blocked_by: []
+code:
+  - middleware/gateway/src/companion_gateway/backplane/
+  - middleware/gateway/src/companion_gateway/uim/
+  - repo-tooling/deployment/
+  - repo-tooling/checks/check_model_hygiene.py
+  - repo-tooling/checks/check_public_hygiene.py
+summary: >-
+  Enforce same-project GCP resource validation, inline AnalyzeContent and BiDi
+  streaming suggestion relay to UIM and React, dual Cloud Run IAP or tenant
+  deployment defaults on location="global", and hard repository gates blocking
+  legacy Gemini 1.x, 2.0, and 2.5 model literals.
+acceptance: >-
+  Cross-project resource bindings fail closed in Backplane readiness checks,
+  inline streaming suggestions deliver without duplicate frames, check_public_hygiene
+  and check_model_hygiene pass with zero violations, and post-call QA evaluation
+  runs on gemini-3.8-flash in global.
+notes: >-
+  Keeps checked-in console.config.toml customer-neutral on memory storage with
+  paired mode disabled by default.

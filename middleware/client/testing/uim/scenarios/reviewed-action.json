@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "reviewed-action",
+  "title": "Review a follow-up case",
+  "provenance": {
+    "kind": "constructed",
+    "note": "Synthetic compatibility fixture. Not customer policy, provider capture, or live execution proof."
+  },
+  "steps": [
+    {
+      "label": "Request",
+      "speaker": "Caller",
+      "text": "Can you follow up on the delivery?",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "active_text",
+          "modality": "text"
+        }
+      ]
+    },
+    {
+      "label": "Proposal",
+      "speaker": "Agent",
+      "text": "I will prepare a follow-up for review.",
+      "events": [
+        {
+          "type": "proactive_guidance",
+          "contentId": "review-case",
+          "guidanceId": "review-case",
+          "title": "Review the follow-up",
+          "suggestedAction": {
+            "guideline": "When follow-up is needed, review the proposed case before creating it.",
+            "state": "ACTIVE"
+          }
+        },
+        {
+          "type": "tool_execution",
+          "execution": {
+            "executionId": "case-action",
+            "displayName": "Create follow-up case",
+            "action": "create_case",
+            "state": "NEEDS_CONFIRMATION",
+            "reviewParameters": {
+              "subject": "Delivery follow-up",
+              "description": "Check the recorded shipment status."
+            },
+            "confirmationPrompt": "Review the case before creating it."
+          }
+        },
+        {
+          "type": "gate_pending",
+          "gate": {
+            "id": "case-gate",
+            "gateId": "case-gate",
+            "executionId": "case-action",
+            "actionDescription": "Create a synthetic follow-up case",
+            "status": "PENDING",
+            "timestamp": "2026-09-14T12:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Recorded completion",
+      "events": [
+        {
+          "type": "tool_execution",
+          "execution": {
+            "executionId": "case-action",
+            "displayName": "Create follow-up case",
+            "action": "create_case",
+            "state": "COMPLETED",
+            "reviewParameters": {
+              "subject": "Delivery follow-up",
+              "description": "Check the recorded shipment status."
+            },
+            "confirmationPrompt": "Review the case before creating it.",
+            "resultReceipt": "Created synthetic case SAMPLE-CASE-001."
+          }
+        },
+        {
+          "type": "gate_pending",
+          "gate": {
+            "id": "case-gate",
+            "gateId": "case-gate",
+            "executionId": "case-action",
+            "actionDescription": "Create a synthetic follow-up case",
+            "status": "CONFIRMED",
+            "timestamp": "2026-09-14T12:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Close",
+      "speaker": "Agent",
+      "text": "The follow-up has been recorded.",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "ended",
+          "modality": "text"
+        }
+      ]
+    }
+  ]
+}

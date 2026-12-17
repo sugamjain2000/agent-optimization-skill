@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct",
+    "displayName": "Cymbal Direct — Virtual Agent & Cymbal+ Order Support",
+    "description": "Act 1 front-door CXAS virtual agent for Cymbal Direct that greets Cymbal+ members, verifies order and carrier tracking status, and escalates Tier-2 replacement, refund, and return workflows."
+  },
+  "rootAgent": {
+    "name": "Root_agent",
+    "displayName": "Root_agent",
+    "description": "Greets Cymbal Direct callers, verifies Cymbal+ member and order details, performs Tier-1 order and tracking lookups, and invokes end_session with session_escalated=true for Tier-2 specialist workflows.",
+    "instructionFile": "virtual_agent_instruction.txt",
+    "tools": [
+      "lookup_order_status",
+      "check_carrier_tracking",
+      "end_session"
+    ],
+    "escalationParams": [
+      "account_id",
+      "customer_name",
+      "verified",
+      "urgency",
+      "intent",
+      "handoff_summary"
+    ]
+  }
+}

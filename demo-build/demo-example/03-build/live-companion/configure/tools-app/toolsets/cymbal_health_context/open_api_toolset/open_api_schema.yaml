@@ -1,0 +1,418 @@
+openapi: 3.0.3
+info:
+  title: Cymbal Health Companion context
+  version: 1.0.0
+  description: >-
+    Identity probe, duplicate-case check, member context lookup, and a
+    preview-only card-reissue for the Cymbal Health package. As
+    an OpenAPI toolset, CES evaluates x-ces-session-context at the HTTP
+    transport layer, but the built-in $context.session_id sends the literal
+    "tool-execution-session-id" placeholder, not the real conversation
+    resource; the BFF maps that placeholder to the current call.
+    get_member_context returns a full member record; every other operation
+    here stays identity/duplicate-case/preview only and never writes.
+servers:
+  - url: $env_var
+paths:
+  /api/v1/companion-tools/identity-probe:
+    post:
+      operationId: probe_companion_identity
+      summary: Confirm the session maps to an active pilot call (scope and liveness).
+      description: >-
+        Confirm the session maps to an active pilot call (scope and
+        liveness) — use this to confirm the conversation session is live and
+        mapped before relying on other tools. Returns mapped/session_format
+        only, never member data.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Optional session header. CES sends it only when the schema
+            declares x-ces-session-context, and then as the literal
+            "tool-execution-session-id" placeholder, never the real
+            conversation resource. Do not invent or guess it; omit it if you
+            do not have it.
+          required: false
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+      responses:
+        '200':
+          description: The session maps to an active call.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [mapped, session_format]
+                properties:
+                  mapped:
+                    type: boolean
+                    enum: [true]
+                  session_format:
+                    type: string
+                    enum: [provider_uuid, provider_resource]
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/find-duplicate-cases:
+    post:
+      operationId: find_duplicate_cases
+      summary: >-
+        Surface prior cases whose topic overlaps a wrap-up summary
+        (preview-only; never merges).
+      description: >-
+        At wrap-up, before proposing a new case, check whether the member
+        already has a prior case on the same topic. The tool returns any
+        matching prior cases for the member (preview-only — it never merges
+        or creates anything). If a match comes back, surface it to the agent
+        so they can link to the existing case instead of creating a
+        duplicate.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Session header CES fills at the transport layer. The built-in
+            $context.session_id expression sends the literal
+            "tool-execution-session-id" placeholder, not the real
+            conversation resource; the BFF maps that placeholder to the
+            current call. Do not supply it from the model.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [member_id, summary]
+              properties:
+                member_id:
+                  $ref: '#/components/schemas/MemberId'
+                summary:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+      responses:
+        '200':
+          description: Matching prior cases (possibly none).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateCaseResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/member-context:
+    post:
+      operationId: get_member_context
+      summary: >-
+        Look up a member's whole bounded record — member, card, funds, and
+        claim facts in one call (never invents facts).
+      description: >-
+        Look up a member's whole bounded record — member, card, funds, and
+        claim facts in one call — by the member id the caller states (format
+        AB-12345). Do not supply session_id; it is filled in automatically
+        from the conversation.
+
+
+        Call this whenever you need any account facts for the member: prior
+        contacts, card status or denials, balances or pending deposits, or
+        claims and documentation. One call returns everything, so you do not
+        need a separate lookup per topic. Leave card_ref / account_ref /
+        claim_ref empty unless you are narrowing to a specific reference
+        this same tool already returned. Every item is labelled a
+        verified fact, detected trend, prediction, recommendation, or
+        unavailable result. An unknown member id returns status
+        not_available — surface that, never invent facts.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Session header CES fills at the transport layer. The built-in
+            $context.session_id expression sends the literal
+            "tool-execution-session-id" placeholder, not the real
+            conversation resource; the BFF maps that placeholder to the
+            current call. Do not supply it from the model.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [member_id]
+              properties:
+                member_id:
+                  $ref: '#/components/schemas/MemberId'
+                card_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+                account_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+                claim_ref:
+                  $ref: '#/components/schemas/OptionalReference'
+      responses:
+        '200':
+          description: The member's bounded record (or a not_found/not_available status).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberContextResult'
+        default:
+          $ref: '#/components/responses/ToolError'
+  /api/v1/companion-tools/order-new-card:
+    post:
+      operationId: order_new_card
+      summary: >-
+        Pre-fill a preview-only card-reissue proposal for the member
+        (performs NO write).
+      description: >-
+        Pre-fill a preview-only card-reissue action for the member, drawn
+        from their record.
+
+
+        Returns a pre-filled proposal (member id, card, reason, address on
+        file) with status "preview". This performs NO write — it prepares a
+        one-click action the agent reviews and confirms. Offer it only when
+        the member actually needs a replacement card; never state that a
+        card was ordered.
+      parameters:
+        - name: X-CES-Session-Id
+          in: header
+          description: >-
+            Session header CES fills at the transport layer. The built-in
+            $context.session_id expression sends the literal
+            "tool-execution-session-id" placeholder, not the real
+            conversation resource; the BFF maps that placeholder to the
+            current call. Do not supply it from the model.
+          required: true
+          schema:
+            type: string
+            minLength: 5
+            maxLength: 512
+          x-ces-session-context: $context.session_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [member_id]
+              properties:
+                member_id:
+                  $ref: '#/components/schemas/MemberId'
+                approval_reference:
+                  $ref: '#/components/schemas/ApprovalReference'
+      responses:
+        '200':
+          description: The pre-filled, preview-only card-reissue proposal.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderNewCardPreview'
+        default:
+          $ref: '#/components/responses/ToolError'
+components:
+  responses:
+    ToolError:
+      description: The request could not be completed.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [error]
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required: [code, correlationId, message]
+                properties:
+                  code:
+                    type: string
+                  correlationId:
+                    type: string
+                  message:
+                    type: string
+  schemas:
+    MemberId:
+      type: string
+      description: >-
+        The member id the caller states (read off their statement). The only
+        lookup key; the session identity does not select the member.
+      pattern: '^[A-Z]{2}-[0-9]{5}$'
+      maxLength: 32
+    ApprovalReference:
+      type: string
+      description: >-
+        Single-use approval reference issued by the gateway when the agent
+        confirmed the action. Required for execution.
+      pattern: '^appr_[A-Za-z0-9_-]+$'
+      maxLength: 120
+    OptionalReference:
+      type: string
+      pattern: '^[a-z]+[a-z0-9-]*$'
+      maxLength: 80
+    DuplicateCaseResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - matches
+        - preview_only
+      properties:
+        schema_version:
+          type: string
+          enum: [duplicate_case_result_v1]
+        matches:
+          type: array
+          maxItems: 20
+          items:
+            type: object
+            additionalProperties: false
+            required: [case_ref, summary, status]
+            properties:
+              case_ref:
+                $ref: '#/components/schemas/OptionalReference'
+              summary:
+                type: string
+                minLength: 1
+                maxLength: 500
+              status:
+                type: string
+                minLength: 1
+                maxLength: 80
+        preview_only:
+          type: boolean
+          enum: [true]
+    ToolResultLimits:
+      type: object
+      additionalProperties: false
+      required: [history_window_days, record_cap]
+      properties:
+        history_window_days:
+          type: integer
+          minimum: 1
+          maximum: 365
+        record_cap:
+          type: integer
+          minimum: 1
+          maximum: 100
+    ToolResultItem:
+      type: object
+      additionalProperties: false
+      required: [item_type, subject_ref, label, value, source_refs]
+      properties:
+        item_type:
+          type: string
+          enum: [fact, trend, recommendation, unavailable]
+        subject_ref:
+          type: string
+          pattern: '^[a-z]+[a-z0-9-]*$'
+          maxLength: 120
+        label:
+          type: string
+          minLength: 1
+          maxLength: 160
+        value:
+          description: A scalar fact value — string, number, boolean, or null.
+          nullable: true
+          oneOf:
+            - type: string
+            - type: number
+            - type: boolean
+        source_refs:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+        qualification:
+          type: string
+          nullable: true
+          maxLength: 500
+    MemberContextResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - status
+        - as_of
+        - items
+        - missing_data
+        - limits
+        - source_refs
+      properties:
+        schema_version:
+          type: string
+          enum: [member_context_result_v1]
+        status:
+          type: string
+          enum: [ok, not_found, not_available]
+        as_of:
+          type: string
+          format: date-time
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/ToolResultItem'
+        missing_data:
+          type: array
+          maxItems: 50
+          items:
+            type: string
+        agent_action:
+          type: string
+          nullable: true
+          maxLength: 500
+        limits:
+          $ref: '#/components/schemas/ToolResultLimits'
+        source_refs:
+          type: array
+          maxItems: 50
+          items:
+            type: string
+        call_ref:
+          type: string
+          nullable: true
+          maxLength: 500
+          description: >-
+            The conversation resource name this read is attributed to, when
+            resolvable. Copy it verbatim into a workflow's call_ref; do not
+            invent it.
+    OrderNewCardPreview:
+      type: object
+      additionalProperties: false
+      required: [schema_version, status, member_id, reason]
+      properties:
+        schema_version:
+          type: string
+          enum: [order_new_card_preview_v1]
+        status:
+          type: string
+          enum: [preview]
+        member_id:
+          $ref: '#/components/schemas/MemberId'
+        card_ref:
+          type: string
+          nullable: true
+          maxLength: 120
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 200
+        address_on_file:
+          type: string
+          nullable: true
+          maxLength: 200

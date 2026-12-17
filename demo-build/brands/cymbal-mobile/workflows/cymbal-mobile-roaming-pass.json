@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-mobile-roaming-pass",
+  "displayName": "International Roaming Pass & Border Lock Provisioning",
+  "description": "Guided workflow to verify subscriber travel destinations, provision an international roaming pass or SMS opt-in border lock, and read the required international roaming rate disclosure.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the subscriber asks to add an international travel pass, configure Mexico/Canada roaming, or prevent accidental border roaming charges.",
+    "exampleQueries": [
+      "Can you set up an international travel pass or border roaming lock on my lines?",
+      "I want to make sure my phone never auto-charges for roaming near the border",
+      "How do I enable Mexico and Canada roaming on my Unlimited Plus plan?"
+    ]
+  },
+  "steps": [
+    {
+      "name": "check_subscriber_plan_roaming",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Look up the subscriber's Unlimited Plus plan benefits and current roaming settings.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/lookup_subscriber",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "collect_travel_destination_and_guard",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the travel destination (such as Mexico & Canada) and whether the subscriber wants the SMS opt-in guard enabled for all rest-of-world roaming.",
+      "exitCriteria": "The subscriber has confirmed their destination region and requested the SMS opt-in roaming guard."
+    },
+    {
+      "name": "provision_roaming_pass_feature",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Provision the ROAMING_TRAVEL_PASS feature with the active SMS opt-in guard on account MOB-44910.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/provision_international_pass",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_international_roaming_terms",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the international roaming and SMS opt-in terms verbatim to the subscriber.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "Your International Travel Pass (reference CM-INTL-77301) is now active. Roaming in Mexico and Canada is included at $0.00 per day under your Unlimited Plus plan, and for all other international destinations a $10.00 24-hour pass will only activate if you reply YES to our arrival text message.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "verify_carrier_hlr_roaming_flag",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Verify in the Subscriber HLR portal that international data roaming barred-until-SMS-consent is active across all 3 family lines."
+    },
+    {
+      "name": "complete_roaming_pass_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm reference CM-INTL-77301 with the subscriber and check if they have any other travel questions."
+    }
+  ]
+}

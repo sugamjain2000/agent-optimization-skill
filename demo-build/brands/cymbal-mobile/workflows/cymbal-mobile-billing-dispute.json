@@ -1,0 +1,80 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-mobile-billing-dispute",
+  "displayName": "Border Roaming Billing Dispute & Plan Review",
+  "description": "Guided workflow to verify an unexpected roaming charge against border cell tower telemetry, apply a courtesy statement credit, and review family plan savings.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the subscriber disputes an unexpected charge or roaming fee on their Cymbal Mobile statement or asks to lower their monthly bill.",
+    "exampleQueries": [
+      "Why is there a $15 international roaming charge on my July statement?",
+      "I was in San Diego and never crossed the border, please remove this $15 fee",
+      "My Unlimited Plus bill jumped to $165 and I want to dispute the extra charge"
+    ]
+  },
+  "steps": [
+    {
+      "name": "lookup_subscriber_statement",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Retrieve the subscriber statement and verify courtesy credit eligibility for account MOB-44910.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/lookup_subscriber",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "verify_border_tower_telemetry",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Check network tower handoff telemetry in ZIP 92101 to verify accidental cross-border attachment.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/check_network_outage",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "confirm_credit_and_plan_preference",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Explain the 0.4 MB San Diego border tower attachment and ask the subscriber to confirm applying the $15.00 credit and whether they want the Unlimited Plus Saver loyalty rate ($135/mo).",
+      "exitCriteria": "The subscriber has agreed to the $15.00 bill credit and stated whether to apply the Unlimited Plus Saver plan update."
+    },
+    {
+      "name": "post_roaming_bill_credit",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Apply the $15.00 courtesy bill credit (CHG-1501) and enable Border Roaming Alerts.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/apply_bill_credit",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "apply_family_plan_upgrade",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Update the 3-line account to Unlimited Plus Saver to lock in $15.00/mo ongoing savings.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile/tools/upgrade_plan",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_billing_adjustment_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the FCC truth-in-billing credit and plan rate disclosure verbatim to the subscriber.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "We have applied a $15.00 courtesy credit under confirmation CM-CRD-884120, reducing your current statement balance to $150.00, and enabled Border Roaming Alerts so no international day pass can bill without an explicit YES text reply. Your 3-line Unlimited Plus Saver rate of $135.00 per month plus taxes takes effect today on a prorated basis.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "tag_border_tower_exception",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Log tower ID SAN-BORDER-019 in the RF Border Exception tracker for account MOB-44910."
+    },
+    {
+      "name": "complete_billing_dispute_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm the credit confirmation number CM-CRD-884120 and ask if the subscriber needs any further billing assistance."
+    }
+  ]
+}

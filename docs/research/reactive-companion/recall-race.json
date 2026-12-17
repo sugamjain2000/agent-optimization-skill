@@ -1,0 +1,74 @@
+[
+  {
+    "delay": 0,
+    "attempt": 1,
+    "turn1": "This is a statement, not a question. Please ask a question if you need assistance.",
+    "recall_1": "Your desk code is HALIBUT-77.",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  },
+  {
+    "delay": 0,
+    "attempt": 2,
+    "turn1": "[no output]",
+    "recall_1": "HALIBUT-77",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  },
+  {
+    "delay": 0,
+    "attempt": 3,
+    "turn1": "I cannot process this information. Please provide a direct question or command.",
+    "recall_1": "I cannot find information about your desk code in the provided context or through available tools.",
+    "recall_2": "I cannot find information about your desk code in the provided context or through available tools.",
+    "hit_1": false,
+    "hit_2": false
+  },
+  {
+    "delay": 0,
+    "attempt": 4,
+    "turn1": "There is no query for me to answer.",
+    "recall_1": "Your desk code is HALIBUT-77.",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  },
+  {
+    "delay": 5,
+    "attempt": 1,
+    "turn1": "I am an AI Copilot designed to answer your direct questions. Please provide a query I can assist with.",
+    "recall_1": "Your desk code is HALIBUT-77.",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  },
+  {
+    "delay": 5,
+    "attempt": 2,
+    "turn1": "[no output]",
+    "recall_1": "HALIBUT-77",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  },
+  {
+    "delay": 5,
+    "attempt": 3,
+    "turn1": "I cannot fulfill this request. I can only answer direct questions or execute commands.",
+    "recall_1": "I cannot find your desk code in the available information.",
+    "recall_2": "I cannot find your desk code in the available information.",
+    "hit_1": false,
+    "hit_2": false
+  },
+  {
+    "delay": 5,
+    "attempt": 4,
+    "turn1": "[no response]",
+    "recall_1": "Your desk code is HALIBUT-77.",
+    "recall_2": "",
+    "hit_1": true,
+    "hit_2": false
+  }
+]

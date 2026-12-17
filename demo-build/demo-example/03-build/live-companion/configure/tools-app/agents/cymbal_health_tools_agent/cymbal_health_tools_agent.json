@@ -1,0 +1,16 @@
+{
+  "name": "cymbal_health_tools_agent",
+  "displayName": "cymbal_health_tools_agent",
+  "instruction": "agents/cymbal_health_tools_agent/instruction.txt",
+  "tools": ["end_session"],
+  "toolsets": [
+    {
+      "toolset": "cymbal_health_workflows",
+      "toolIds": ["start_workflow", "advance_workflow", "complete_workflow", "capture_workflow_step"]
+    },
+    {
+      "toolset": "cymbal_health_context",
+      "toolIds": ["probe_companion_identity", "find_duplicate_cases", "get_member_context", "order_new_card"]
+    }
+  ]
+}

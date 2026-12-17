@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "declined-card",
+  "title": "Cymbal Health: declined card",
+  "turns": [
+    {
+      "speaker": "caller",
+      "text": "Hi, this is member CH-40218. My card was declined at the pharmacy and I don't know why."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks — let me pull up your account and see what's on file."
+    },
+    {
+      "speaker": "agent",
+      "inquiry": "What does the record show for this member's card status and the reason for the decline?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Okay, that matches what I saw at the register. What do I need to send in to clear it up?"
+    },
+    {
+      "speaker": "agent",
+      "inquiry": "What does the claim-documentation SOP say is needed before this member can resubmit?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Got it, I'll put that together. Can you also send me a new card since this one's suspended?"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can start that — let me read back the details before I confirm anything."
+    },
+    {
+      "speaker": "agent",
+      "inquiry": "What does the reissue preview show for this member before I confirm it?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, that address is right, go ahead and send it there."
+    },
+    {
+      "speaker": "agent",
+      "text": "Done — that's on its way. Is there anything else I can help with today?"
+    },
+    {
+      "speaker": "caller",
+      "text": "No, that covers everything. Thank you."
+    },
+    {
+      "speaker": "agent",
+      "inquiry": "Can you summarize what we covered on this call and check whether there's a duplicate case on file?"
+    }
+  ],
+  "requireEventTypes": [
+    "proactive_guidance",
+    "companion_message"
+  ]
+}

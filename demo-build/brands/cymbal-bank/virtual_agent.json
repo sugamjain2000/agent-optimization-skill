@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank",
+    "displayName": "Cymbal Bank — Virtual Agent & Card Services",
+    "description": "Act 1 front-door CXAS virtual agent for Cymbal Bank that greets callers, verifies identity, runs Tier-1 ledger lookups, and escalates Tier-2 specialist workflows with structured handoff parameters."
+  },
+  "rootAgent": {
+    "name": "Root_agent",
+    "displayName": "Root_agent",
+    "description": "Greets Cymbal Bank callers, verifies account identity, performs Tier-1 profile and transaction lookups, and invokes end_session with session_escalated=true for Tier-2 specialist workflows.",
+    "instructionFile": "virtual_agent_instruction.txt",
+    "tools": [
+      "lookup_customer_profile",
+      "lookup_transactions",
+      "end_session"
+    ],
+    "escalationParams": [
+      "account_id",
+      "customer_name",
+      "verified",
+      "urgency",
+      "intent",
+      "handoff_summary"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "workflowId": "replacement-review",
+  "displayName": "Replacement request review",
+  "steps": [
+    { "stepId": "confirm-request", "title": "Confirm the request", "description": "Read the requested action back to the caller." },
+    { "stepId": "review-preview", "title": "Review the preview", "description": "Check what the proposed action would do." },
+    { "stepId": "explain-next-step", "title": "Explain the next step", "description": "Tell the caller whether any action was actually submitted." }
+  ]
+}

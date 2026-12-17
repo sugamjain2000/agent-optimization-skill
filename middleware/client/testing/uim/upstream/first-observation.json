@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-14T15:15:34.583Z",
+  "assets": [
+    {
+      "url": "https://www.gstatic.com/agent-assist-ui-modules/v1/common.js",
+      "finalUrl": "https://www.gstatic.com/agent-assist-ui-modules/v1/common.js",
+      "sha256": "499987687ab0374a23e9d21852889c310ac78a26b9e409161db90757974be3d9",
+      "bytes": 392425,
+      "etag": null,
+      "lastModified": "Fri, 28 Aug 2026 13:36:24 GMT"
+    },
+    {
+      "url": "https://www.gstatic.com/agent-assist-ui-modules/v1/companion_agent.js",
+      "finalUrl": "https://www.gstatic.com/agent-assist-ui-modules/v1/companion_agent.js",
+      "sha256": "24091679c37162af09a5b5d23e00067b21a3d0345e9f06b861538a2a347eb9df",
+      "bytes": 1260010,
+      "etag": null,
+      "lastModified": "Thu, 27 Aug 2026 22:19:18 GMT"
+    }
+  ],
+  "browserSmoke": {
+    "passed": 3,
+    "failed": 0,
+    "allThreeLoadedMatchingHashes": true
+  },
+  "reviewScope": "Initial three replay cases only; not full UIM compatibility or discovery of new hooks."
+}

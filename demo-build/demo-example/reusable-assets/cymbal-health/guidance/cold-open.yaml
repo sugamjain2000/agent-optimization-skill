@@ -1,0 +1,19 @@
+# module: cold-open v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/cold-open.xml.
+# Fill <package> placeholders from the brief; add no facts.
+- displayName: "Cold open: greet before you pull anything up"
+  displayDetails: >-
+    Reminds the human agent to greet and disclose before asking for
+    anything identifying, the moment a call starts with no member found
+    yet.
+  condition: >-
+    The conversation has just started and no member has been identified in
+    this call yet.
+  actions:
+  - description: >-
+      Prompt the agent to open with the standard greeting and required
+      disclosure before asking for any identifying detail. Do not name or
+      assume who is calling.
+
+# When to copy it
+# Optional example: use only when the demo requirements call for this behavior.

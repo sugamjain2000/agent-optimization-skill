@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "guided-assistance",
+  "title": "Clarify a delivery question",
+  "provenance": {
+    "kind": "constructed",
+    "note": "Synthetic compatibility fixture. Not customer policy, provider capture, or live execution proof."
+  },
+  "steps": [
+    {
+      "label": "Greeting",
+      "speaker": "Agent",
+      "text": "Hello. How can I help?",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "active_text",
+          "modality": "text"
+        }
+      ]
+    },
+    {
+      "label": "First guidance",
+      "speaker": "Caller",
+      "text": "I want to check a delivery.",
+      "events": [
+        {
+          "type": "proactive_guidance",
+          "contentId": "delivery-details",
+          "guidanceId": "delivery-details",
+          "title": "Clarify the delivery",
+          "suggestedAction": {
+            "guideline": "When a caller asks about delivery, identify the item and order reference.",
+            "state": "ACTIVE"
+          },
+          "suggestedReply": {
+            "text": "Which item and order reference should we check?"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Follow-up guidance",
+      "speaker": "Caller",
+      "text": "The reference is SAMPLE123.",
+      "events": [
+        {
+          "type": "proactive_guidance",
+          "contentId": "check-status",
+          "guidanceId": "check-status",
+          "title": "Check recorded status",
+          "suggestedAction": {
+            "guideline": "When the reference is available, check the recorded status before promising a date.",
+            "state": "ACTIVE"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Close",
+      "speaker": "Agent",
+      "text": "Thank you. We have recorded the next step.",
+      "events": [
+        {
+          "type": "conversation_state",
+          "stage": "ended",
+          "modality": "text"
+        }
+      ]
+    }
+  ]
+}

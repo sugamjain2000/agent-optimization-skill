@@ -1,0 +1,211 @@
+{
+  "members": [
+    {
+      "member_id": "CH-40218",
+      "profile_id": "member-40218",
+      "account_type": "HSA",
+      "secondary_ids": {
+        "card_last4": "4471",
+        "card_ref": "CARD-2026-4471",
+        "account_ref": "account-40218",
+        "claim_ref": "clm-2026-0140"
+      },
+      "address_on_file": "412 Larkspur Ave, Apt 3, Springvale, ST 00000",
+      "case_history": [
+        {
+          "case_ref": "cs-2026-0140",
+          "summary": "Prior declined-card case opened after a pharmacy purchase was rejected.",
+          "keywords": ["declined", "pharmacy", "card"],
+          "status": "closed"
+        }
+      ],
+      "contexts": {
+        "member": {
+          "status": "ok",
+          "as_of": "2026-08-01T00:00:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "member-40218",
+              "label": "Member",
+              "value": "Riley Okafor",
+              "source_refs": ["directory-40218"]
+            },
+            {
+              "item_type": "fact",
+              "subject_ref": "member-40218",
+              "label": "Account type",
+              "value": "HSA",
+              "source_refs": ["directory-40218"]
+            }
+          ],
+          "missing_data": [],
+          "agent_action": "Start of call: pull up the member."
+        },
+        "card": {
+          "status": "ok",
+          "as_of": "2026-08-30T14:12:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "card-40218-primary",
+              "label": "Card status",
+              "value": "Suspended pending documentation",
+              "source_refs": ["card-ledger-40218"]
+            },
+            {
+              "item_type": "fact",
+              "subject_ref": "card-40218-primary",
+              "label": "Latest decline reason",
+              "value": "Transaction declined: pharmacy purchase of $84.50 on 2026-08-30",
+              "source_refs": ["card-ledger-40218"]
+            },
+            {
+              "item_type": "trend",
+              "subject_ref": "card-40218-primary",
+              "label": "Reissue pattern",
+              "value": "Two replacement cards issued for this member in the past 45 days",
+              "source_refs": ["card-ledger-40218"],
+              "qualification": "A pattern noted across recent events, not a confirmed cause."
+            }
+          ],
+          "missing_data": [],
+          "agent_action": null
+        },
+        "funds": {
+          "status": "ok",
+          "as_of": "2026-08-30T14:12:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "account-40218",
+              "label": "Available balance",
+              "value": "$612.40",
+              "source_refs": ["ledger-40218"]
+            },
+            {
+              "item_type": "fact",
+              "subject_ref": "account-40218",
+              "label": "Pending employer contribution",
+              "value": "$125.00, posts on the next payroll cycle",
+              "source_refs": ["ledger-40218"]
+            }
+          ],
+          "missing_data": [],
+          "agent_action": null
+        },
+        "claim": {
+          "status": "ok",
+          "as_of": "2026-08-30T14:12:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "clm-2026-0140",
+              "label": "Substantiation status",
+              "value": "Awaiting an itemized receipt",
+              "source_refs": ["claims-40218"]
+            }
+          ],
+          "missing_data": ["itemized_receipt"],
+          "agent_action": null
+        }
+      }
+    },
+    {
+      "member_id": "CH-55182",
+      "profile_id": "member-55182",
+      "account_type": "FSA",
+      "secondary_ids": {
+        "card_last4": "9902",
+        "account_ref": "account-55182",
+        "claim_ref": "clm-2026-0201"
+      },
+      "address_on_file": "78 Windmere Court, Unit 12, Brookhaven, ST 00000",
+      "case_history": [
+        {
+          "case_ref": "cs-2026-0201",
+          "summary": "Prior claim-documentation case opened after a rejected receipt.",
+          "keywords": ["documentation", "receipt", "claim"],
+          "status": "closed"
+        }
+      ],
+      "contexts": {
+        "member": {
+          "status": "ok",
+          "as_of": "2026-08-01T00:00:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "member-55182",
+              "label": "Member",
+              "value": "Casey Whitfield",
+              "source_refs": ["directory-55182"]
+            },
+            {
+              "item_type": "fact",
+              "subject_ref": "member-55182",
+              "label": "Account type",
+              "value": "FSA",
+              "source_refs": ["directory-55182"]
+            }
+          ],
+          "missing_data": [],
+          "agent_action": "Start of call: pull up the member."
+        },
+        "card": {
+          "status": "ok",
+          "as_of": "2026-08-29T09:05:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "card-55182-primary",
+              "label": "Card status",
+              "value": "Suspended",
+              "source_refs": ["card-ledger-55182"]
+            },
+            {
+              "item_type": "recommendation",
+              "subject_ref": "card-55182-primary",
+              "label": "Suspension flag",
+              "value": "Suspected-fraud review flagged by the fraud monitoring system",
+              "source_refs": ["fraud-monitor-55182"],
+              "qualification": "A monitoring flag awaiting case review, not a confirmed determination."
+            }
+          ],
+          "missing_data": [],
+          "agent_action": "Suspected-fraud suspension: route to a supervisor for case review; do not name a cause."
+        },
+        "funds": {
+          "status": "ok",
+          "as_of": "2026-08-29T09:05:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "account-55182",
+              "label": "Available balance",
+              "value": "$233.10",
+              "source_refs": ["ledger-55182"]
+            }
+          ],
+          "missing_data": [],
+          "agent_action": null
+        },
+        "claim": {
+          "status": "ok",
+          "as_of": "2026-08-29T09:05:00Z",
+          "items": [
+            {
+              "item_type": "fact",
+              "subject_ref": "clm-2026-0201",
+              "label": "Substantiation status",
+              "value": "Receipt rejected: missing provider name",
+              "source_refs": ["claims-55182"]
+            }
+          ],
+          "missing_data": ["corrected_receipt"],
+          "agent_action": null
+        }
+      }
+    }
+  ]
+}

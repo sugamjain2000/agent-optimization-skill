@@ -1,0 +1,19 @@
+{
+  "characters": [
+    {
+      "id": "customer",
+      "name": "[Customer persona]",
+      "description": "Replace with the demo customer context.",
+      "scenarios": [
+        {
+          "id": "opening",
+          "title": "[Scenario title]",
+          "opening": "[Customer opening message]",
+          "details": [
+            "[Relevant customer context]"
+          ]
+        }
+      ]
+    }
+  ]
+}

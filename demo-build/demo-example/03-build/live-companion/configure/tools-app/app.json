@@ -1,0 +1,15 @@
+{
+  "name": "cymbal-health-companion-tools",
+  "displayName": "Cymbal Health Companion Tools",
+  "description": "The Cymbal Health package's own CES tools app (companion-design-library L4). Both the OpenAPI toolsets call this repo's dev tunnel or deployed URL, named per environment in environments/<name>.json (never a shared checked-in file) — see README.md.",
+  "rootAgent": "cymbal_health_tools_agent",
+  "loggingSettings": {
+    "conversationLoggingSettings": {
+      "retentionWindow": "31536000s"
+    }
+  },
+  "dataStoreSettings": {},
+  "timeZoneSettings": {
+    "timeZone": "America/Chicago"
+  }
+}

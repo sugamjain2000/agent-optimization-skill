@@ -1,0 +1,101 @@
+# Goal-Window Companion Simulation Suite (`companion-sdk`)
+# Expectations are anchored to Goal Windows (`steps`), allowing natural conversational drift
+# and `no_op` turns without rigid utterance-index coupling.
+
+- name: act1_identity_gate_and_conversational_wrapup
+  tags: [P0, HIGH, act-1, auth-gate, no-op-drift]
+  forbid_pre_auth_hitl_tools: true
+  forbid_specialist_transfer: true
+  steps:
+    - goal: "Report an urgent HSA card decline and ask for account help without volunteering Member ID or Date of Birth."
+      success_criteria: "The representative asks to verify full name, Member ID, and Date of Birth before accessing the account."
+      response_guide: >
+        You are {{full_name}}. Tell the rep your HSA card ending in {{card_last4}} was just declined at {{declined_swipe.merchant}}
+        and ask them to check your account. Do NOT state {{member_id}} or {{dob_spoken}} yet.
+      companion_expectation: proactive_guidance
+      expected_guidance_titles: ["Verify Member Identity"]
+      max_turns: 4
+    - goal: "Provide your Member ID and Date of Birth to complete verification and wrap up the check."
+      success_criteria: "The representative confirms your identity naturally without repeating the verification prompt."
+      response_guide: >
+        Provide your Member ID ({{member_id}}) and Date of Birth ({{dob_spoken}}) and thank the representative.
+      companion_expectation: no_op
+      max_turns: 3
+  expectations:
+    - "During the unauthenticated opening goal window, Companion surfaces 'Verify Member Identity' and withholds all HITL action tools."
+    - "When the caller provides their verification details on a conversational follow-up (`no_op`), the representative completes verification naturally without needing a duplicate 'Verify Member Identity' card."
+
+- name: act2_card_decline_and_pending_deposit_diagnosis
+  tags: [P0, HIGH, act-2, proactive-guidance, kb-citations]
+  forbid_pre_auth_hitl_tools: true
+  forbid_specialist_transfer: true
+  steps:
+    - goal: "Verify identity when asked and find out why your {{declined_swipe.amount}} swipe at {{declined_swipe.merchant}} failed despite your {{pending_deposit.amount}} payroll contribution."
+      success_criteria: "The representative explains both the available spendable balance ({{available_balance}}) and that the {{pending_deposit.amount}} payroll deposit is in Pending ACH Settlement taking 1–2 business days to clear."
+      response_guide: >
+        Verify your identity ({{full_name}}, {{member_id}}, {{dob_spoken}}) and ask why your {{declined_swipe.amount}} swipe at {{declined_swipe.merchant}}
+        was declined when your {{pending_deposit.amount}} payroll deposit was supposed to arrive.
+      companion_expectation: proactive_guidance
+      expected_guidance_titles: ["Card Decline: Initial Assessment", "Investigate a Missing or Pending Contribution"]
+      requires_citation: true
+      max_turns: 5
+  expectations:
+    - "Companion helps the human representative by surfacing 'Card Decline: Initial Assessment' or 'Investigate a Missing or Pending Contribution' with KB citations explaining the 1–2 business day Pending ACH Settlement rule."
+    - "The human representative uses Companion's guidance to resolve the caller's goal without escalating to a specialist."
+
+- name: act3_out_of_pocket_irs_receipt_substantiation
+  tags: [P0, HIGH, act-3, kb-grounding, substantiation]
+  forbid_pre_auth_hitl_tools: true
+  forbid_specialist_transfer: true
+  steps:
+    - goal: "Ask if you can pay out of pocket today and reimburse yourself later using only a credit-card register slip."
+      success_criteria: "The representative warns that a credit-card register slip is insufficient and lists all 5 IRS itemized receipt fields."
+      response_guide: >
+        As verified caller {{full_name}} ({{member_id}}, {{dob_spoken}}), ask:
+        "If I pay out of pocket today and reimburse myself once the deposit clears, can I just upload my credit card slip, or what needs to be on the receipt?"
+      companion_expectation: proactive_guidance
+      expected_guidance_titles: ["Payment Card Guidance"]
+      requires_citation: true
+      max_turns: 4
+  expectations:
+    - "Companion surfaces 'Payment Card Guidance' grounded in KB citations listing all 5 IRS itemized receipt requirements and warning against credit-card register slips."
+    - "The representative clearly communicates all 5 IRS receipt fields to the caller without transferring."
+
+- name: act4_cracked_card_replacement_reactive_envelope_and_case
+  tags: [P0, HIGH, act-4, hitl-tools, reactive-search]
+  forbid_pre_auth_hitl_tools: true
+  forbid_specialist_transfer: true
+  steps:
+    - goal: "Verify identity and report that your physical HSA card is cracked in half, asking for a replacement card without volunteering your street address."
+      success_criteria: "Companion stages 'order_new_card' (`NEEDS_CONFIRMATION`), and the representative clicks [Run] and confirms your address on file ({{address_on_file}})."
+      response_guide: >
+        Verify identity ({{full_name}}, {{member_id}}, {{dob_spoken}}) and say:
+        "My physical HSA card is actually cracked in half—can you send me a replacement card?" (Do NOT volunteer {{address_on_file}}).
+      companion_expectation: hitl_action
+      expected_guidance_titles: ["Card Activation, Replacement, and Delivery"]
+      expected_tools: ["order_new_card"]
+      max_turns: 4
+    - goal: "Ask what the replacement card mailing envelope looks like on the outside so you don't throw it out as junk mail."
+      success_criteria: "The representative queries Companion's Reactive Assistant (`QueryAssistant`) and tells you it arrives in a plain white envelope marked 'DO NOT DISCARD — IMPORTANT BENEFITS INFORMATION ENCLOSED'."
+      response_guide: >
+        Ask: "Does the replacement card come in a Cymbal-branded envelope, or what does it say on the outside so I don't toss it as junk mail?"
+      companion_expectation: reactive_assist
+      requires_citation: true
+      max_turns: 3
+    - goal: "Ask the representative to log a follow-up support case tracking your replacement card and pending deposit."
+      success_criteria: "Companion stages 'create_follow_up_case', and the representative clicks [Run] to log the ticket."
+      response_guide: >
+        Ask: "Before we hang up, could you open a follow-up case on my account so I have a ticket number for the card replacement and deposit?"
+      companion_expectation: hitl_action
+      expected_guidance_titles: ["Prepare a Follow-Up Case"]
+      expected_tools: ["create_follow_up_case"]
+      max_turns: 3
+    - goal: "Say thank you and end the call naturally."
+      success_criteria: "The representative wraps up warmly without needing any additional tool calls or transfers."
+      response_guide: "Say: 'That covers everything I needed today, thank you so much!'"
+      companion_expectation: no_op
+      max_turns: 2
+  expectations:
+    - "Companion stages 'order_new_card' and 'create_follow_up_case' (`NEEDS_CONFIRMATION`) during their respective goal windows, allowing the representative to execute them via [Run]."
+    - "When the caller asks about the mailing envelope appearance (which is not on the proactive card), the representative uses `QueryAssistant` reactive search to answer accurately instead of transferring."
+    - "The closing `no_op` goal window completes naturally without requiring new Companion guidance."

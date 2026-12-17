@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-direct-return-exchange",
+  "displayName": "Printerless QR Return & Instant Refund",
+  "description": "Guided workflow to verify return window eligibility, confirm item SKU and return reason, issue a printerless QR RMA with instant refund on carrier scan, and read the Cymbal+ Instant Refund policy.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer wants to return or exchange an item from their Cymbal Direct order for an instant refund.",
+    "exampleQueries": [
+      "I ordered the 6.1-inch phone case by mistake and need to return it for a refund",
+      "Can you start a printerless QR return for SKU-CASE-61 on order #ORD-90214?",
+      "How do I return this wrong-size MagCase and get my refund?"
+    ]
+  },
+  "steps": [
+    {
+      "name": "verify_return_window_eligibility",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Look up order ORD-90214 to verify that SKU-CASE-61 ($29.99) is within the 60-day Cymbal+ return window.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/lookup_order_status",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "collect_return_reason_and_sku",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the item being returned (Cymbal Slim MagCase 6.1-inch, SKU-CASE-61), the return reason (wrong_size), and that the refund should go to Visa ····8812.",
+      "exitCriteria": "The customer has confirmed returning SKU-CASE-61 for reason wrong_size with refund to Visa 8812."
+    },
+    {
+      "name": "issue_qr_instant_refund",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Create RMA-883401 and issue an instant $29.99 refund to Visa ····8812 for SKU-CASE-61.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-direct/tools/process_instant_refund",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_instant_refund_terms",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the Cymbal+ Instant Refund and 30-day drop-off disclosure verbatim to the member.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "We have issued an instant $29.99 refund (reference RFN-773105, RMA-883401) to your Visa ending in 8812 and sent a printerless QR return code to your Cymbal Direct app. Please drop off the item at any UPS Store within 30 calendar days using the QR code—no box or printed label is needed—to prevent the instant refund from being re-billed.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "verify_rma_qr_dispatch",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Verify in Returns Portal that the printerless QR pass for RMA-883401 was delivered to the member's email and mobile wallet."
+    },
+    {
+      "name": "complete_return_exchange_workflow",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Confirm refund ID RFN-773105 and RMA-883401 and ask if the member needs anything else before their trip."
+    }
+  ]
+}

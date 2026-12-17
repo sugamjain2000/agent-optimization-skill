@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "projects/cymbal-demo/locations/us-central1/apps/cymbal-mobile",
+    "displayName": "Cymbal Mobile — Virtual Agent & Subscriber Care",
+    "description": "Act 1 front-door CXAS virtual agent for Cymbal Mobile that greets subscribers, verifies account identity, checks network telemetry, and escalates Tier-2 billing, roaming, and eSIM workflows."
+  },
+  "rootAgent": {
+    "name": "Root_agent",
+    "displayName": "Root_agent",
+    "description": "Greets Cymbal Mobile callers, verifies subscriber identity, performs Tier-1 subscriber and outage lookups, and invokes end_session with session_escalated=true for Tier-2 specialist workflows.",
+    "instructionFile": "virtual_agent_instruction.txt",
+    "tools": [
+      "lookup_subscriber",
+      "check_network_outage",
+      "end_session"
+    ],
+    "escalationParams": [
+      "account_id",
+      "customer_name",
+      "verified",
+      "urgency",
+      "intent",
+      "handoff_summary"
+    ]
+  }
+}

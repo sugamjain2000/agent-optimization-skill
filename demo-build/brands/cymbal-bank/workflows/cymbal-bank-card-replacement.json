@@ -1,0 +1,62 @@
+{
+  "name": "projects/cymbal-demo/locations/global/companionAgentWorkflows/cymbal-bank-card-replacement",
+  "displayName": "Replace Compromised or Lost Visa Signature Card",
+  "description": "Guided workflow to verify shipping address and delivery speed, lock and reissue the customer's Visa Signature debit card, and read the digital wallet activation disclosure.",
+  "skillTriggeringEvent": "END_OF_UTTERANCE",
+  "publishConfig": {
+    "markLive": true
+  },
+  "workflowTriggerConfig": {
+    "triggerInstruction": "Trigger when the customer requests a replacement debit card because their card was compromised, blocked, lost, or damaged.",
+    "exampleQueries": [
+      "Can you send me a new debit card with expedited shipping?",
+      "I need to replace my blocked Visa Signature card ending in 4471",
+      "How soon can I get a replacement card shipped to my address?"
+    ]
+  },
+  "steps": [
+    {
+      "name": "verify_profile_and_address",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Retrieve the customer profile to verify the active card ending in 4471 and the shipping address on file.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/lookup_customer_profile",
+        "confirmationRequirement": "NOT_REQUIRED"
+      }
+    },
+    {
+      "name": "confirm_shipping_preference",
+      "stepType": "INFORMATION_COLLECTION",
+      "instruction": "Confirm the customer's shipping address (88 Riverside Ave, Lakeview, TX) and whether they want 2-day expedited shipping with the fee waived.",
+      "exitCriteria": "The customer has confirmed the Lakeview, TX shipping address and requested delivery speed."
+    },
+    {
+      "name": "reissue_visa_signature_card",
+      "stepType": "SYSTEM_ACTION",
+      "instruction": "Reissue the Visa Signature card with 2-day expedited shipping and activate the digital wallet token.",
+      "systemActionConfig": {
+        "cesTool": "projects/cymbal-demo/locations/us-central1/apps/cymbal-bank/tools/reissue_card",
+        "confirmationRequirement": "REQUIRED"
+      }
+    },
+    {
+      "name": "read_card_replacement_disclosure",
+      "stepType": "INFORMATIONAL_MESSAGE",
+      "instruction": "Read the card replacement and recurring billing disclosure verbatim to the customer.",
+      "messageSuggestionConfig": {
+        "suggestedMessage": "Your previous card ending in 4471 is permanently deactivated, and your new Visa Signature card ending in 8839 will arrive within 2 business days with the expedited fee waived. Your digital card is active now in the Cymbal Bank app, and pre-authorized recurring bill payments will transfer automatically.",
+        "verbatim": true
+      }
+    },
+    {
+      "name": "verify_wallet_provisioning_flag",
+      "stepType": "MANUAL_ACTION",
+      "instruction": "Verify in Card Token Manager that Apple Pay and Google Pay push-provisioning tokens are enabled for card 8839."
+    },
+    {
+      "name": "complete_card_replacement",
+      "stepType": "END_WORKFLOW",
+      "instruction": "Provide order reference CRD-992014 and confirm if the customer needs any further card assistance."
+    }
+  ]
+}

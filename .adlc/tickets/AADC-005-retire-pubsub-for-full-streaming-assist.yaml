@@ -1,0 +1,28 @@
+id: AADC-005
+title: Retire Cloud Pub/Sub notificationConfig once proactive HITL and UIM streams run fully in-band
+status: triage
+kind: slice
+priority: medium
+area: agent-desktop
+surfaces: [backend, frontend, companion-kit]
+spec: companion-workflows-and-uim-delivery
+roadmap: ""
+blocked_by: []
+code:
+  - middleware/gateway/src/companion_gateway/uim/
+  - middleware/gateway/src/companion_gateway/backplane/
+  - middleware/client/src/uim/
+summary: >-
+  Eliminate required Cloud Pub/Sub suggestion topics once UIM proactive tool
+  confirmations (CONFIRM, REVISE, CANCEL), chat-mode async tool completions, and
+  customer-facing UIM proactive events travel end-to-end over
+  BidiStreamingAnalyzeContent and WebChannel.
+acceptance: >-
+  Proactive tool confirmations and async tool completions deliver in-band to
+  both Google UI Modules and the React cockpit without notificationConfig.topic
+  configured on the ConversationProfile, and Backplane check A8 downgrades
+  cleanly when streaming delivery is active.
+notes: >-
+  Reactive Assistant streaming and in-band BiDi proactive guidance already run
+  off Pub/Sub; unary UIM tool confirmations and SocketIoConnector proactive push
+  remain the final bridge gaps.

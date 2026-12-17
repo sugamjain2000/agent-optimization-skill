@@ -1,0 +1,13 @@
+{
+  "name": "cymbal_health_context",
+  "displayName": "cymbal_health_context",
+  "openApiToolset": {
+    "openApiSchema": "toolsets/cymbal_health_context/open_api_toolset/open_api_schema.yaml",
+    "apiAuthentication": {
+      "serviceAgentIdTokenAuthConfig": {
+      }
+    }
+  },
+  "executionType": "SYNCHRONOUS",
+  "description": "Identity probe, duplicate-case check, member context lookup, and a preview-only card-reissue for the Cymbal Health package. An OpenAPI toolset egresses as the CES service agent, so CES injects the real conversation session on the X-CES-Session-Id header and the BFF resolves it. get_member_context returns a full member record; every other operation stays identity/duplicate-case/preview only and never writes."
+}

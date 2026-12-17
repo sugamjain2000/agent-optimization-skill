@@ -1,0 +1,8 @@
+id = "cymbal-health"
+display_name = "Cymbal Health"
+persona = { name = "Riley Okafor", member_id = "CH-40218", plan = "Choice Plus HDHP with HSA" }
+golden = "declined-card.json"
+
+[assist_view]
+default = "google-ui-modules"
+allow_switch = true

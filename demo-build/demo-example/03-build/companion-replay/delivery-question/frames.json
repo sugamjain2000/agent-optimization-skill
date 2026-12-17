@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "reference-policy": {
+      "title": "Fictional replacement policy — demo reference",
+      "url": "https://example.com/replay/replacement-policy",
+      "snippet": "A fictional reference for displaying citations. No real service commitment is implied."
+    }
+  },
+  "beats": [
+    {
+      "title": "Hear the fictional request",
+      "highlight": "transcript",
+      "caller": "I cannot find my card and I am worried about getting a replacement.",
+      "sentiment": {
+        "score": -0.7,
+        "label": "negative",
+        "magnitude": 0.7
+      }
+    },
+    {
+      "title": "Inspect guidance details and sources",
+      "highlight": "guidance",
+      "guidance": {
+        "title": "Explain the replacement rehearsal",
+        "action": "Acknowledge the concern and explain the fictional policy.",
+        "reply": "I can explain the example replacement process. This rehearsal will not submit an order.",
+        "steps": [
+          "Acknowledge the concern.",
+          "Explain that no real order will be placed."
+        ],
+        "when": "The caller asks about replacement information.",
+        "asks": [
+          {
+            "question": "Is an order being placed?",
+            "answer": "No. This is a scripted explanation only."
+          }
+        ],
+        "cites": "reference-policy"
+      }
+    },
+    {
+      "title": "Collect the request in the workflow",
+      "highlight": "workflow",
+      "checklist": {
+        "step": "understand",
+        "state": "active",
+        "collect": {
+          "request": "Replacement information only"
+        }
+      },
+      "chips": {
+        "request": "Replacement information only"
+      }
+    },
+    {
+      "title": "Inspect suggested replies",
+      "highlight": "replies",
+      "smartReplies": [
+        {
+          "text": "I can explain the example policy.",
+          "confidence": 0.9
+        },
+        {
+          "text": "This rehearsal will not place an order.",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "title": "Inspect a reactive answer with a source",
+      "highlight": "reactive",
+      "ask": "What does the example policy say about delivery?",
+      "answer": "The fictional reference uses standard delivery for the rehearsal. It does not represent a real delivery promise.",
+      "cites": "reference-policy"
+    },
+    {
+      "title": "Complete the first workflow step",
+      "highlight": "workflow",
+      "checklist": {
+        "step": "understand",
+        "state": "done"
+      }
+    },
+    {
+      "title": "Clear the suggested reply batch",
+      "highlight": "transcript",
+      "agent": "I have explained the example policy, so those suggested replies are no longer needed.",
+      "smartReplies": []
+    },
+    {
+      "title": "Inspect a typed assistance notice",
+      "highlight": "notices",
+      "statuses": [
+        {
+          "stage": "proactive",
+          "state": "unavailable",
+          "message": "Scripted notice example: proactive assistance is temporarily unavailable."
+        }
+      ]
+    },
+    {
+      "title": "Complete the policy explanation",
+      "highlight": "workflow",
+      "checklist": {
+        "step": "explain",
+        "state": "done",
+        "collect": {
+          "delivery": "Standard delivery (fictional example)"
+        }
+      },
+      "chips": {
+        "delivery": "Standard delivery (fictional example)"
+      }
+    },
+    {
+      "title": "Inspect a reactive answer without a source",
+      "highlight": "reactive",
+      "ask": "Has this rehearsal submitted a replacement?",
+      "answer": "No. The story displays assistance only; it has no business-write connection.",
+      "tool": {
+        "ref": "reactive-context",
+        "pattern": "readonly-tool",
+        "name": "review-context",
+        "label": "Scripted reactive context review",
+        "state": "completed",
+        "description": "A masked context example attached to this recorded answer. No live lookup occurs.",
+        "inputs": {
+          "member_id": "•••"
+        }
+      }
+    },
+    {
+      "title": "Complete the scripted workflow",
+      "highlight": "workflow",
+      "checklist": {
+        "step": "close",
+        "state": "done",
+        "collect": {
+          "outcome": "Information reviewed; no order submitted"
+        }
+      },
+      "chips": {
+        "outcome": "Information reviewed; no order submitted"
+      }
+    },
+    {
+      "title": "Inspect a safe tool failure",
+      "highlight": "tools",
+      "guidance": {
+        "title": "Explain the scripted lookup failure",
+        "action": "Explain the recorded failure without promising an account result."
+      },
+      "tool": {
+        "ref": "failed-context",
+        "pattern": "readonly-tool",
+        "name": "review-context",
+        "label": "Scripted lookup failure",
+        "state": "failed",
+        "description": "A fictional failure example with masked input.",
+        "inputs": {
+          "member_id": "•••"
+        },
+        "error": "Scripted failure: the context preview could not be retrieved.",
+        "retryable": true
+      }
+    },
+    {
+      "title": "Inspect the changed sentiment",
+      "highlight": "sentiment",
+      "caller": "Thanks, I understand that no order has been placed.",
+      "sentiment": {
+        "score": 0.7,
+        "label": "positive",
+        "magnitude": 0.7
+      }
+    },
+    {
+      "title": "Review the scripted summary",
+      "highlight": "summary",
+      "summary": {
+        "sections": {
+          "situation": "A fictional caller requested replacement information.",
+          "action": "The story displayed source-linked guidance, reactive answers, reply clearing, workflow variables and a safe failure.",
+          "resolution": "The scripted checklist completed. No replacement order was submitted.",
+          "customer_satisfaction": "Sentiment values are authored examples, not a live assessment."
+        }
+      }
+    },
+    {
+      "title": "End the information rehearsal",
+      "highlight": "transcript",
+      "agent": "That completes the explanation. No replacement order has been submitted."
+    }
+  ]
+}

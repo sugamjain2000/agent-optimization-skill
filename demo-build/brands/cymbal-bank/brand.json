@@ -1,0 +1,49 @@
+{
+  "brand_id": "cymbal-bank",
+  "display_name": "Cymbal Bank",
+  "displayName": "Cymbal Bank",
+  "short_name": "Cymbal Bank",
+  "shortName": "Cymbal Bank",
+  "vertical": "financial_services",
+  "default_language": "en-US",
+  "disclaimer": "Cymbal Bank Retail & Card Services",
+  "customer_persona": {
+    "customer_name": "Jordan Lee",
+    "account_id": "ACCT-88412",
+    "tier": "Platinum Checking & Visa Signature"
+  },
+  "voice_config": {
+    "language_code": "en-US",
+    "voice_name": "en-US-Journey-F",
+    "sample_rate_hertz": 16000
+  },
+  "companion_agent_config": {
+    "name": "projects/cymbal-demo/locations/global/companionAgents/cymbal-bank-companion",
+    "displayName": "Cymbal Bank Companion Agent",
+    "skillTriggeringEvent": "END_OF_UTTERANCE",
+    "skillConfigs": [
+      {
+        "skillTriggeringEvent": "END_OF_UTTERANCE",
+        "guidanceSkillConfig": {
+          "overarchingGuidance": "Assist Cymbal Bank card-services specialists on live calls and chats. Use only verified account facts returned by tools, never guess balances or case numbers, require customer confirmation before modifying cards or balances, and read Regulation E disclosures verbatim."
+        }
+      }
+    ]
+  },
+  "publish_workflow_payload": {
+    "markLive": true
+  },
+  "tools": [
+    "lookup_customer_profile",
+    "lookup_transactions",
+    "file_transaction_dispute",
+    "issue_provisional_credit",
+    "reissue_card",
+    "waive_fee"
+  ],
+  "workflows": [
+    "cymbal-bank-dispute-transaction",
+    "cymbal-bank-card-replacement",
+    "cymbal-bank-fee-waiver"
+  ]
+}

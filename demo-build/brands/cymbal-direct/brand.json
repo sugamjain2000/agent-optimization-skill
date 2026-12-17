@@ -1,0 +1,48 @@
+{
+  "brand_id": "cymbal-direct",
+  "display_name": "Cymbal Direct",
+  "displayName": "Cymbal Direct",
+  "short_name": "Cymbal Direct",
+  "shortName": "Cymbal Direct",
+  "vertical": "retail_ecommerce",
+  "default_language": "en-US",
+  "disclaimer": "Cymbal Direct Commerce & Cymbal+ Member Support",
+  "customer_persona": {
+    "customer_name": "Sam Rivera",
+    "account_id": "DIR-77204",
+    "tier": "Cymbal+ Member"
+  },
+  "voice_config": {
+    "language_code": "en-US",
+    "voice_name": "en-US-Journey-O",
+    "sample_rate_hertz": 16000
+  },
+  "companion_agent_config": {
+    "name": "projects/cymbal-demo/locations/global/companionAgents/cymbal-direct-companion",
+    "displayName": "Cymbal Direct Companion Agent",
+    "skillTriggeringEvent": "END_OF_UTTERANCE",
+    "skillConfigs": [
+      {
+        "skillTriggeringEvent": "END_OF_UTTERANCE",
+        "guidanceSkillConfig": {
+          "overarchingGuidance": "Assist Cymbal Direct order support specialists on live calls and chats. Quote verified warehouse pack-scan, carrier tracking, SKU, and refund amounts from tool results, confirm whether the member wants Next-Day Air replacement or instant refund before executing order changes, and read Cymbal+ return and guarantee disclosures verbatim."
+        }
+      }
+    ]
+  },
+  "publish_workflow_payload": {
+    "markLive": true
+  },
+  "tools": [
+    "lookup_order_status",
+    "check_carrier_tracking",
+    "issue_replacement_order",
+    "process_instant_refund",
+    "apply_loyalty_credit"
+  ],
+  "workflows": [
+    "cymbal-direct-damaged-item-replacement",
+    "cymbal-direct-late-delivery-refund",
+    "cymbal-direct-return-exchange"
+  ]
+}

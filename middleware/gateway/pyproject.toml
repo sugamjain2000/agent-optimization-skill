@@ -1,0 +1,70 @@
+[project]
+name = "companion-gateway"
+version = "0.1.0"
+description = "FastAPI gateway for the single-operator Agent Assist demo console"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "companion-replay",
+    "fastapi>=0.115.6",
+    "uvicorn[standard]>=0.32.1",
+    "pydantic>=2.10.6",
+    "google-auth[requests]>=2.57.0",
+    "google-cloud-dialogflow>=2.47.0",
+    "httpx>=0.28.1",
+    "google-cloud-firestore>=2.16.0",
+    "pyyaml==6.0.3",
+    "python-socketio>=5.17.0",
+    "pyjwt>=2.14.0",
+    "twilio>=9.10,<10",
+    "audioop-lts>=0.2.2 ; python_full_version >= '3.13'",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/companion_gateway"]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+companion-replay = { path = "../replay", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28.1",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "types-pyyaml>=6.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+    "E501",   # line length — owned by ruff format
+    "B008",   # function call in arg default — FastAPI Depends() idiom
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+exclude = ["\\.venv"]
+
+# The Twilio, gRPC, and Protobuf SDKs ship partial/missing py.typed markers;
+# boundaries are validated at the service/transport layer instead.
+[[tool.mypy.overrides]]
+module = ["twilio.*", "grpc", "grpc.*", "google.protobuf.*"]
+ignore_missing_imports = true

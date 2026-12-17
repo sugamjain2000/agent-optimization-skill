@@ -1,0 +1,27 @@
+# module: consequential-action-confirmation v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/consequential.xml.
+# Ties to docs/requirements/provider-contract.md REQ-C4 and
+# ../tools/card-action-confirm-gated.md. Fill <package> placeholders
+# from the register; add no facts.
+- displayName: "Confirm before a consequential action"
+  displayDetails: >-
+    Reminds the agent to read the action back and get a yes before running
+    anything that changes a record, moves money, or reissues something —
+    the card only shows once the tool itself is already waiting on
+    confirmation.
+  condition: >-
+    A proposed action on the member's account — a card reissue, a case
+    creation, a change to a record — is awaiting confirmation.
+  actions:
+  - description: >-
+      Tell the agent to read back exactly what will happen and its effect,
+      then confirm with the caller before approving the pending action.
+  - description: >-
+      After the caller says yes, tell the agent to report back only what
+      the action's result actually returned — never what was planned.
+
+# When to copy it
+# Copy once per package that has any tool wired with confirmationRequirement:
+# REQUIRED (demo-build/demo-example/reusable-assets/cymbal-health/tools/card-action-confirm-gated.md). One card can cover
+# every such tool; don't write a separate card per action unless the
+# register gives each a genuinely different read-back.

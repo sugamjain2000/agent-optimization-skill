@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "packageId": "companion-replay-coverage",
+  "displayName": "Companion Replay capability reference",
+  "description": "An authored reference for source-confirmed Kit and Google module contracts.",
+  "initialPosition": 0,
+  "disclaimer": "Scripted reference with fictional content and example citations. No customer account, provider session, or business write is connected.",
+  "customerCard": {
+    "fields": [
+      {
+        "label": "Customer",
+        "value": "Alex Example (fictional)"
+      },
+      {
+        "label": "Scenario",
+        "value": "Replacement information rehearsal"
+      }
+    ],
+    "activity": [
+      "Fictional reference story",
+      "No account lookup or order submission"
+    ]
+  },
+  "welcome": {
+    "title": "Inspect the supported assistance surfaces",
+    "description": "Compare guidance details, workflow variables, reactive sources, reply clearing and failure presentation in both views."
+  },
+  "source": {
+    "kind": "authored",
+    "frames": "click-thru.json",
+    "checklist": "checklist.json",
+    "story": "companion-story.md"
+  }
+}

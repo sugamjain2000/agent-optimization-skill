@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "id": "connector-persistence",
+  "title": "Connector path guidance persistence",
+  "steps": [
+    {
+      "label": "Conversation started (lifecycle push before the browser joins)",
+      "speaker": "Customer",
+      "text": "Does that mean somebody stole my card?",
+      "socketEvents": [
+        {
+          "data_type": "conversation-lifecycle-event",
+          "data": {
+            "type": "CONVERSATION_STARTED",
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Bind the conversation",
+      "bind": true
+    },
+    {
+      "label": "Proactive guidance fires",
+      "socketEvents": [
+        {
+          "data_type": "human-agent-assistant-event",
+          "data": {
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call",
+            "participant": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/participants/customer",
+            "suggestionResults": [
+              {
+                "generateCompanionSuggestionsResponse": {
+                  "answerRecord": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/answerRecords/harness-rec-1",
+                  "companionSuggestion": {
+                    "guidances": [
+                      {
+                        "suggestedReply": "It may be flagged — let me check.",
+                        "suggestedAction": "Restricted status can mean a fraud flag. Verify the recent transactions before explaining.",
+                        "instructionSource": {
+                          "displayName": "Restricted card: verify before fraud claims",
+                          "condition": "The member's card shows a restricted or prohibited status.",
+                          "actions": [
+                            {
+                              "description": "Restricted status can mean a fraud flag. Verify the recent transactions before explaining."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "A second proactive event arrives after the private answer",
+      "socketEvents": [
+        {
+          "data_type": "human-agent-assistant-event",
+          "data": {
+            "conversation": "projects/cymbal-harness/locations/us-central1/conversations/harness-call",
+            "participant": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/participants/customer",
+            "suggestionResults": [
+              {
+                "generateCompanionSuggestionsResponse": {
+                  "answerRecord": "projects/cymbal-harness/locations/us-central1/conversations/harness-call/answerRecords/harness-rec-2",
+                  "companionSuggestion": {
+                    "guidances": [
+                      {
+                        "suggestedAction": "If the flag is confirmed, walk through the verification request next.",
+                        "instructionSource": {
+                          "displayName": "Restricted card: verification path",
+                          "condition": "The member's card shows a restricted or prohibited status.",
+                          "actions": [
+                            {
+                              "description": "If the flag is confirmed, walk through the verification request next."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

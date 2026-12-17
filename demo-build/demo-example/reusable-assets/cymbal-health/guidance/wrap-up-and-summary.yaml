@@ -1,0 +1,24 @@
+# module: wrap-up-and-summary v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/wrap-up.xml.
+# Ties to docs/requirements/provider-contract.md REQ-B4 and
+# ../tools/duplicate-case-check.md. Fill <package> placeholders from
+# the register; add no facts.
+- displayName: "Wrap-up: summarize and check for a duplicate"
+  displayDetails: >-
+    Fires once the call sounds resolved: prompts a recap and a
+    duplicate-case check before the agent proposes a new case.
+  condition: >-
+    The caller confirms the issue is resolved, or the conversation reaches
+    a natural close with no open item left.
+  actions:
+  - description: >-
+      Tell the agent to recap what was done, with the specifics — what
+      changed, any reference numbers — before asking if anything else is
+      needed.
+  - description: >-
+      Before proposing a new case, tell the agent to check for a prior
+      case on the same topic and link to it instead of creating a
+      duplicate.
+
+# When to copy it
+# Optional example: use only when the demo requirements call for this behavior.

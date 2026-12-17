@@ -1,0 +1,26 @@
+# module: clinical-boundary v1 — status: draft
+# Companion edition of cx-agent-demo-console/library/instructions/boundary-clinical.xml.
+# Fill <package> placeholders from the register; add no facts.
+- displayName: "Clinical boundary: report, don't decide"
+  displayDetails: >-
+    Keeps the agent inside benefits, claims, and scheduling and routes a
+    clinical question to a licensed human instead of coaching an opinion.
+  condition: >-
+    The caller asks a question about a symptom, a diagnosis, a medication,
+    or whether a treatment is appropriate.
+  actions:
+  - description: >-
+      Tell the agent this is outside what they can decide and name who
+      picks it up — a clinical advocate or nurse line, never the agent's
+      own judgment.
+  - description: >-
+      Remind the agent to carry forward any unresolved benefits or claims
+      question from earlier in the call when they hand off, so the caller
+      doesn't repeat it.
+
+# When to copy it
+# Copy only when the brief's use cases can produce a clinical-adjacent
+# question (a symptom, a medication, a treatment decision). A pure
+# billing-and-benefits package has no use for this card; leaving it out is
+# a recorded choice, not a gap, the same way a golden marks a highlight
+# Skipped by design.

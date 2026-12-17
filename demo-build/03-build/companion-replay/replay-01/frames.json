@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "beats": [
+    {
+      "title": "Customer opening",
+      "highlight": "transcript",
+      "caller": "[Customer opening message]"
+    }
+  ]
+}

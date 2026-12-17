@@ -1,0 +1,45 @@
+# Complete neutral starting point for a hosted two-browser leave-behind.
+# Copy this file outside Git, replace deployment-owned placeholders there, and
+# set CONSOLE_CONFIG to the mounted copy. The signing key stays in
+# CONSOLE_SESSION_SIGNING_KEY, never in TOML.
+
+[provider]
+project = ""
+location = "us"
+conversation_profile_id = ""
+
+[features]
+text = true
+voice = false
+
+[limits]
+max_turn_chars = 2000
+max_call_seconds = 1800
+max_pending_media_handshakes = 16
+new_sessions_per_ten_minutes = 20
+new_sessions_burst_per_minute = 12
+lifecycle_per_minute = 12
+messages_per_minute = 60
+messages_burst_per_ten_seconds = 10
+companion_per_minute = 12
+feedback_per_minute = 10
+
+[server]
+allowed_origin = "https://replace-with-service.example"
+
+[paired]
+enabled = true
+tenant_slug = "demo-tenant"
+room_slug = "demo-room"
+runtime_revision = 1
+room_generation = 1
+cookie_mode = "hosted"
+
+[presenter]
+enabled = false
+
+[storage]
+mode = "memory"
+namespace = "demo-console"
+firestore_project = ""
+firestore_database = "(default)"
